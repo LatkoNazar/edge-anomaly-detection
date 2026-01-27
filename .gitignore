@@ -1,0 +1,18 @@
+﻿# MLflow
+mlruns/
+.trash/
+mlartifacts/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Models (щоб випадково не закомітити важкі файли)
+*.pth
+*.pt
+*.onnx
+
+# Data
+/data
+dataset.csv
+mvtec_anomaly_detection/
