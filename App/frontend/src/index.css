@@ -1,13 +1,14 @@
-/* Remove all browser defaults */
 html, body, #root {
   margin: 0;
   padding: 0;
   width: 100vw;
   height: 100vh;
-  overflow: hidden; /* Prevents all scrollbars */
-  background-color: #021024; /* Match your app background */
+  overflow: hidden;
+  background-color: #05070A; /* Deep Space Black */
+  color: #FFFFFF;
+  font-family: 'Inter', -apple-system, sans-serif;
 }
 
 * {
-  box-sizing: border-box; /* Ensures padding doesn't add to width/height */
+  box-sizing: border-box;
 }
