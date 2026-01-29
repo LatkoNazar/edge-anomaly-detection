@@ -16,3 +16,4 @@ __pycache__/
 /data
 dataset.csv
 mvtec_anomaly_detection/
+datasets

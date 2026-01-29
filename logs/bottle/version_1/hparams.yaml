@@ -1,0 +1,11 @@
+pre_processor: true
+post_processor: true
+evaluator: true
+visualizer: true
+imagenet_dir: ./datasets/imagenette
+teacher_out_channels: 384
+model_size: S
+lr: 0.0001
+weight_decay: 1.0e-05
+padding: false
+pad_maps: true
