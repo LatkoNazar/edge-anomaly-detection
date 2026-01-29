@@ -39,13 +39,13 @@ def load_config(config_path="config.yaml"):
 class StudentTeacherAD(nn.Module):
     def __init__(self):
         super().__init__()
-        print("🏗️ Loading Teacher (EfficientNet-B4)...")
-        self.teacher_base = efficientnet_b2(weights=EfficientNet_B2_Weights.DEFAULT)
+        print("🏗️ Loading Teacher (EfficientNet-B0)...")
+        self.teacher_base = efficientnet_b0(weights=EfficientNet_B0_Weights.DEFAULT)
         self.teacher_base.eval()
         for param in self.teacher_base.parameters():
             param.requires_grad = False
 
-        print("🏗️ Loading Student (EfficientNet-B2)...")
+        print("🏗️ Loading Student (EfficientNet-B0)...")
         self.student_base = efficientnet_b0(weights=None)
 
         self.return_nodes = {
@@ -111,11 +111,12 @@ class StudentTeacherAD(nn.Module):
 def save_checkpoint(model, optimizer, epoch, metric, path="best_model.pth"):
     torch.save({
         'epoch': epoch,
-        'model_state': model.state_dict(),
+        'model_state': model.state_dict(), # Зберігаємо ПОВНУ систему
         'optimizer_state': optimizer.state_dict(),
         'best_roc_auc': metric
     }, path)
-    print(f"💾 Model saved! Epoch {epoch} | ROC AUC: {metric:.4f}")
+    mlflow.log_artifact(path)
+    print(f"💾 Checkpoint saved! ROC AUC: {metric:.4f}")
 
 def benchmark_model(model, device, input_shape=(1, 3, 224, 224)):
     # Тестуємо тільки студента
