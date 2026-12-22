@@ -1,5 +1,7 @@
 # Acceptance checks against the inspection brief
 
+These measurements refer to the 96 px pilot. See the [updated study](../paper/quality.pdf) for 256 px models and the separate 560 px GPU reference.
+
 | Check | Measurement | Outcome |
 |---|---|---|
 | CPU latency below 200 ms | Rebuilt PatchCore INT8, p50 5.26 ms, p95 7.58 ms, maximum 24.13 ms | Met in this run |

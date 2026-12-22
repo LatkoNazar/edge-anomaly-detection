@@ -1,8 +1,20 @@
 # Edge anomaly detection
 
-[**Open the inspection station**](https://latkonazar.github.io/edge-anomaly-detection/) · [Paper (PDF)](paper/inspection.pdf) · [Conveyor video](docs/inspection-line.mp4) · [Українською](README.uk.md)
+[**Open the inspection station**](https://latkonazar.github.io/edge-anomaly-detection/) · [Paper (PDF)](paper/quality.pdf) · [Conveyor video](docs/inspection-line.mp4) · [Українською](README.uk.md)
 
-Can a laptop spot a damaged part before it leaves the camera’s field of view? We tested three compact detectors across all **15 MVTec AD categories**, from bottle rims to screw threads. PatchCore was fast enough for the requested latency budget. The largest remaining problem was missed defects on small or textured products.
+**New study.** The 560 px DINOv2 retrieval reference correctly classified 1,641 of 1,725 test images. In the browser, choose a product and click **Run all three** to compare the compact models and their heatmaps on one frame.
+
+| Model | Image AUROC | Pooled accuracy | GPU median |
+|---|---:|---:|---:|
+| Student–Teacher 256 | 0.868 | 68.93% | 2.04 ms |
+| EfficientAD 256 | 0.871 | 72.17% | 2.69 ms |
+| PatchCore 256 | 0.960 | 88.52% | 1.89 ms |
+| DINOv2 448 | 0.988 | 94.26% | 17.66 ms |
+| DINOv2 560 | 0.990 | **95.13%** | 31.09 ms |
+
+[Full benchmark](benchmarks/quality/overall.csv) · [GPU quick start and protocol](quality/README.md) · [Earlier report](paper/inspection.pdf)
+
+DINOv2 exceeds the 15 MB budget and runs separately on CUDA. It missed 39 defects, including 23 screws. Physical camera validation remains open. The conveyor and measurements below describe the original 96 px fast profile.
 
 [![Conveyor replay with bottle inspection, pass and reject lanes](docs/line.jpg)](docs/inspection-line.mp4)
 
@@ -12,7 +24,7 @@ Select a category and choose **INT8** or **FP32**. Click a sample, run a 12-item
 
 The [30-second video](docs/inspection-line.mp4) replays actual native INT8 decisions for bottles, metal nuts and hazelnuts. Belt speed is illustrative. The live app runs fresh PatchCore inference in WebAssembly with a bank calibrated for that runtime.
 
-### What the experiment found
+### Earlier 96 px results
 
 | Native model | Image AUROC | Pixel AUROC | F1 | CPU median |
 |---|---:|---:|---:|---:|

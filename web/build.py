@@ -88,6 +88,26 @@ def build(out, modules):
             else:
                 onnx.save(m, path)
     (out / "manifest.json").write_text(json.dumps(meta))
+    if meta and all(
+        (Path("artifacts/quality") / cat / (model + "_" + mode + ".npz")).is_file()
+        for cat in meta
+        for model in ("student_teacher", "efficientad", "patchcore")
+        for mode in ("fp32", "int8")
+    ):
+        from quality.site import build as layer
+
+        layer(out)
+    else:
+        page = out / "index.html"
+        html = page.read_text()
+        html = (
+            html.replace('<select id="detector"', '<select hidden id="detector"')
+            .replace('<option value="fast">', '<option selected value="fast">')
+            .replace(
+                '<section class="comparison">', '<section hidden class="comparison">'
+            )
+        )
+        page.write_text(html)
     print("Categories:", len(meta))
 
 

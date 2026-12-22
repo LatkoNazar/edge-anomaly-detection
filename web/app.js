@@ -12,6 +12,10 @@ const image = async (src) => {
   return im;
 };
 const text = (key, value) => ($(key).textContent = value);
+let chosen,
+  encoder,
+  scale,
+  custom = null;
 let manifest,
   session,
   bank,
@@ -97,26 +101,90 @@ function inspectMap(data) {
   }
   return { score, box, bad: score > threshold };
 }
+const labels = {
+  patchcore: "PatchCore",
+  student_teacher: "Student–Teacher",
+  efficientad: "EfficientAD",
+  fast: "PatchCore · 96",
+};
+function qualityMap(data, weights, limit) {
+  const values = Array.from(data, (v, i) => v * weights[i]);
+  if (!values.every(Number.isFinite)) throw Error("Non-finite map");
+  const top = [...values].sort((a, b) => b - a).slice(0, 4);
+  const score = top.reduce((a, b) => a + b, 0) / 4,
+    cut = Math.max(limit, top[3] * 0.92);
+  const box = [96, 96, 0, 0];
+  values.forEach((v, i) => {
+    if (v >= cut) {
+      const x = (i % 32) * 3,
+        y = Math.floor(i / 32) * 3;
+      box[0] = Math.min(box[0], x);
+      box[1] = Math.min(box[1], y);
+      box[2] = Math.max(box[2], x + 2);
+      box[3] = Math.max(box[3], y + 2);
+    }
+  });
+  return { score, bad: score > limit, box, values };
+}
+function tensor(input, n) {
+  tiny.width = tiny.height = n;
+  tc.imageSmoothingQuality = "high";
+  tc.drawImage(input, 0, 0, n, n);
+  const rgba = tc.getImageData(0, 0, n, n).data,
+    vals = new Float32Array(n * n * 3);
+  for (let c = 0; c < 3; c++)
+    for (let i = 0; i < n * n; i++)
+      vals[c * n * n + i] =
+        (Math.fround(rgba[i * 4 + c] / 255) -
+          Math.fround([0.485, 0.456, 0.406][c])) /
+        Math.fround([0.229, 0.224, 0.225][c]);
+  return new ort.Tensor("float32", vals, [1, 3, n, n]);
+}
+const graph = (path) =>
+  ort.InferenceSession.create(path, { executionProviders: ["wasm"] });
+async function weights(tag) {
+  const response = await fetch(cat + "/" + tag + ".bin");
+  if (!response.ok) throw Error("Missing feature data");
+  return new Float32Array(await response.arrayBuffer());
+}
+async function runQuality(model, kind, mode, input, w) {
+  const start = performance.now();
+  const x = tensor(input, 256);
+  let feeds = { image: x };
+  if (mode === "fp32") {
+    const features = await encoder.run(feeds);
+    feeds = kind === "patchcore" ? features : { ...features, image: x };
+  }
+  const out = await model.run(feeds);
+  const limit = manifest[cat][kind + "_" + mode];
+  return {
+    ...qualityMap(out.map.data, w, limit),
+    elapsed: performance.now() - start,
+    limit,
+  };
+}
 async function infer(picture, input, source, reference, id) {
   if (id !== token) return;
-  tc.drawImage(input, 0, 0, 96, 96);
-  const rgba = tc.getImageData(0, 0, 96, 96).data,
-    vals = new Float32Array(27648);
-  for (let c = 0; c < 3; c++)
-    for (let i = 0; i < 9216; i++)
-      vals[c * 9216 + i] =
-        (rgba[i * 4 + c] / 255 - [0.485, 0.456, 0.406][c]) /
-        [0.229, 0.224, 0.225][c];
-  const start = performance.now();
-  const out = await session.run({
-    image: new ort.Tensor("float32", vals, [1, 3, 96, 96]),
-    bank,
-    square,
-  });
-  const elapsed = performance.now() - start;
+  let prediction;
+  if (chosen === "fast") {
+    const x = tensor(input, 96),
+      start = performance.now();
+    const out = await session.run({ image: x, bank, square });
+    prediction = {
+      ...inspectMap(out.map.data),
+      elapsed: performance.now() - start,
+    };
+  } else
+    prediction = await runQuality(
+      session,
+      chosen,
+      $("mode").value,
+      input,
+      scale,
+    );
   if (id !== token) return;
-  const { score, box, bad } = inspectMap(out.map.data);
-  current = { picture, box, bad };
+  const { score, box, bad, elapsed } = prediction;
+  current = { picture, box, bad, input, source, reference };
   draw();
   const color = bad ? "#b43519" : "#066d4d";
   text("verdict", bad ? "Reject" : "Pass");
@@ -127,6 +195,8 @@ async function infer(picture, input, source, reference, id) {
   text(
     "status",
     "●  " +
+      labels[chosen] +
+      " / " +
       cat.replace("_", " ").toUpperCase() +
       "  /  " +
       $("mode").value.toUpperCase(),
@@ -147,10 +217,12 @@ async function sample(n, id) {
   const row = manifest[cat].samples[n];
   const [view, im] = await Promise.all([
     image(cat + "/view" + n + ".png"),
-    image(cat + "/" + n + ".png"),
+    image(cat + "/" + (chosen === "fast" ? "" : "input") + n + ".png"),
   ]);
   if (id !== token) return;
   index = n;
+  custom = null;
+  $("comparison").replaceChildren();
   [...$("samples").children].forEach((el, i) =>
     el.setAttribute("aria-current", String(i === n)),
   );
@@ -175,6 +247,20 @@ function updateLine() {
     }),
   );
 }
+const lock = (busy) => {
+  for (const k of [
+    "camera",
+    "upload",
+    "play",
+    "mode",
+    "category",
+    "detector",
+    "save",
+    "compare",
+  ])
+    $(k).disabled = busy;
+  $("samples").inert = busy;
+};
 async function load() {
   stop();
   const id = token;
@@ -186,24 +272,47 @@ async function load() {
   current = null;
   ctx.clearRect(0, 0, 480, 480);
   text("status", "LOADING MODEL");
+  text("ms", "—");
+  text("score", "—");
+  text("truth", "Loading input…");
+  text("limit", "");
+  $("fill").style.width = "0%";
   text("verdict", "Preparing…");
-  const controls = ["camera", "upload", "play", "mode", "category", "save"];
+  chosen = $("detector").value;
+  const controls = [
+    "camera",
+    "upload",
+    "play",
+    "mode",
+    "category",
+    "save",
+    "compare",
+    "detector",
+  ];
+  $("comparison").replaceChildren();
   controls.forEach((k) => ($(k).disabled = true));
   try {
-    if (session) await session.release();
-    const path = mode === "int8" ? cat + "/int8.onnx" : "fp32.onnx";
-    const [model, buf] = await Promise.all([
-      ort.InferenceSession.create(path, { executionProviders: ["wasm"] }),
-      fetch(cat + "/" + mode + ".bin").then((r) => r.arrayBuffer()),
-    ]);
-    session = model;
-    const w = new Float32Array(buf),
-      sq = new Float32Array(w.length);
-    for (let i = 0; i < 384; i++)
-      for (let j = 0; j < 256; j++) sq[j * 384 + i] = w[i * 256 + j] ** 2;
-    bank = new ort.Tensor("float32", w, [384, 256]);
-    square = new ort.Tensor("float32", sq, [256, 384]);
-    threshold = manifest[cat][mode];
+    if (session) {
+      await session.release();
+      session = null;
+    }
+    if (chosen === "fast") {
+      const path = mode === "int8" ? cat + "/int8.onnx" : "fp32.onnx";
+      session = await graph(path);
+      const w = await weights(mode),
+        sq = new Float32Array(w.length);
+      for (let i = 0; i < 384; i++)
+        for (let j = 0; j < 256; j++) sq[j * 384 + i] = w[i * 256 + j] ** 2;
+      bank = new ort.Tensor("float32", w, [384, 256]);
+      square = new ort.Tensor("float32", sq, [256, 384]);
+      threshold = manifest[cat][mode];
+    } else {
+      if (mode === "fp32" && !encoder) encoder = await graph("encoder.onnx");
+      const tag = chosen + "_" + mode;
+      session = await graph(cat + "/" + tag + ".onnx");
+      scale = await weights(tag);
+      threshold = manifest[cat][tag];
+    }
     manifest[cat].samples.forEach((s, i) => {
       const b = document.createElement("button"),
         img = new Image();
@@ -216,11 +325,15 @@ async function load() {
       };
       $("samples").append(b);
     });
-    await sample(index, id);
+    if (custom) await infer(custom, custom, "LOCAL IMAGE", "Unlabelled", id);
+    else await sample(index, id);
     controls.forEach((k) => ($(k).disabled = false));
   } catch (e) {
     failure(e);
-    $("category").disabled = $("mode").disabled = false;
+    $("detector").disabled =
+      $("category").disabled =
+      $("mode").disabled =
+        false;
   }
 }
 $("play").onclick = async () => {
@@ -249,6 +362,7 @@ $("play").onclick = async () => {
 };
 $("camera").onclick = async () => {
   if (stream) {
+    custom = current?.picture;
     stop();
     return;
   }
@@ -264,6 +378,8 @@ $("camera").onclick = async () => {
       media.getTracks().forEach((t) => t.stop());
       return;
     }
+    custom = null;
+    $("comparison").replaceChildren();
     stream = media;
     video.srcObject = media;
     await video.play();
@@ -307,6 +423,9 @@ $("file").onchange = async (e) => {
   const url = URL.createObjectURL(file);
   try {
     const im = await image(url);
+    if (id !== token) return;
+    custom = im;
+    $("comparison").replaceChildren();
     text("count", "LOCAL");
     await infer(im, im, "LOCAL IMAGE", "Unlabelled", id);
   } catch (e) {
@@ -328,8 +447,77 @@ $("category").onchange = () => {
   load();
 };
 $("mode").onchange = load;
+$("detector").onchange = load;
+$("compare").onclick = async () => {
+  if (!current) return;
+  const camera = !!stream;
+  if (camera) {
+    const frozen = document.createElement("canvas");
+    frozen.width = frozen.height = 480;
+    frozen.getContext("2d").drawImage(current.picture, 0, 0);
+    current.picture = frozen;
+  }
+  stop();
+  lock(true);
+  const panel = $("comparison");
+  panel.replaceChildren();
+  try {
+    const mode = $("mode").value;
+    let input = current.input;
+    if (camera) {
+      custom = current.picture;
+      input = custom;
+    }
+    if (!custom) input = await image(cat + "/input" + index + ".png");
+    if (mode === "fp32" && !encoder) encoder = await graph("encoder.onnx");
+    for (const kind of ["patchcore", "student_teacher", "efficientad"]) {
+      const tag = kind + "_" + mode,
+        card = document.createElement("div");
+      panel.append(card);
+      card.textContent = labels[kind] + " · Loading…";
+      const m =
+        kind === chosen ? session : await graph(cat + "/" + tag + ".onnx");
+      try {
+        const r = await runQuality(m, kind, mode, input, await weights(tag));
+        const title = document.createElement("b"),
+          score = document.createElement("strong"),
+          timing = document.createElement("small");
+        title.textContent = labels[kind];
+        score.textContent =
+          (r.bad ? "Reject" : "Pass") +
+          " · " +
+          (r.score / r.limit).toFixed(2) +
+          "× limit";
+        score.style.color = r.bad ? "#b43519" : "#066d4d";
+        timing.textContent =
+          mode.toUpperCase() + " / " + r.elapsed.toFixed(1) + " ms";
+        const view = document.createElement("canvas");
+        view.width = view.height = 320;
+        view.setAttribute("aria-label", labels[kind] + " anomaly map");
+        const v = view.getContext("2d");
+        v.drawImage(current.picture, 0, 0, 320, 320);
+        const heat = document.createElement("canvas");
+        heat.width = heat.height = 32;
+        const h = heat.getContext("2d");
+        r.values.forEach((val, i) => {
+          const a = Math.max(0, Math.min(0.8, (val / r.limit - 0.4) * 1.1));
+          h.fillStyle = "rgba(255,72,0," + a + ")";
+          h.fillRect(i % 32, Math.floor(i / 32), 1, 1);
+        });
+        v.drawImage(heat, 0, 0, 320, 320);
+        card.replaceChildren(title, view, score, timing);
+      } finally {
+        if (m !== session) await m.release();
+      }
+    }
+  } catch (e) {
+    panel.textContent = e.message;
+  } finally {
+    lock(false);
+  }
+};
 window.addEventListener("pagehide", stop);
-fetch("manifest.json")
+fetch("manifest.json?v=2")
   .then((r) => r.json())
   .then((data) => {
     manifest = data;

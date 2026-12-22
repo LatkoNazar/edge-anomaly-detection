@@ -16,5 +16,5 @@ for cat in bottle cable capsule carpet grid hazelnut leather metal_nut pill scre
   .venv/bin/python wasm.py "$cat"
 done
 .venv/bin/python benchmark_report.py
-.venv/bin/python web/build.py artifacts/site web/node_modules
+.venv/bin/python -m web.build artifacts/site web/node_modules
 .venv/bin/python -m pytest -q

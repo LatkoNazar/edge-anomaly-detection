@@ -1,5 +1,7 @@
 # Reproducing the inspection experiments
 
+For the 256 px browser models and DINOv2 GPU experiments, see [the second study](quality/README.md). The steps below reproduce the 96 px baseline.
+
 [Report](paper/inspection.pdf) · [Demo](https://latkonazar.github.io/edge-anomaly-detection/) · [Acceptance checks](docs/acceptance.md)
 
 Use a clean checkout on Linux x86-64 with curl, Git, uv, Node 24 and npm. Allow room for the full dataset, runtime and 150 ONNX exports. Download requests can be throttled. Rerunning reuses completed images. The commands rewrite local benchmark files.
@@ -51,7 +53,7 @@ python paper/render.py
 python video/prepare.py
 npm install --prefix video
 (cd video && npx remotion render index.jsx Inspection ../docs/inspection-line.mp4 --concurrency=2)
-python web/build.py artifacts/site web/node_modules
+python -m web.build artifacts/site web/node_modules
 ```
 
 The PDF renderer uses DejaVu Sans fonts from the standard Linux path. The video replays the first four normals and four round-robin defective examples for each of three categories. Each prediction comes from the stored native CPU run. The scanner position and playback speed are illustrative. A mismatched reference and decision is a real error.

@@ -14,7 +14,10 @@ const { chromium } = require("playwright-core"),
   try {
     const p = await browser.newPage({ viewport: { width: 1240, height: 960 } });
     const errors = [];
-    p.on("console",m=>{if(m.type()==="error")console.log(m.text())});p.on("pageerror",e=>console.log(e));
+    p.on("console", (m) => {
+      if (m.type() === "error") console.log(m.text());
+    });
+    p.on("pageerror", (e) => console.log(e));
     p.on("pageerror", (e) => errors.push(String(e)));
     await p.goto(process.argv[2]);
     const ready = () =>
@@ -25,6 +28,8 @@ const { chromium } = require("playwright-core"),
         null,
         { timeout: 60000 },
       );
+    await ready();
+    await p.selectOption("#detector", "fast");
     await ready();
     await p.click("#camera");
     await p.waitForFunction(
