@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Line 01 · Visual inspection</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="ort.wasm.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <b><i>///</i> LINE 01</b><span>Visual inspection</span
+      ><a href="https://github.com/LatkoNazar/edge-anomaly-detection"
+        >GitHub ↗</a
+      >
+    </header>
+    <main>
+      <nav>
+        <div>
+          <small>PATCHCORE &nbsp; / &nbsp; LOCAL INFERENCE</small>
+          <h1>Inspection station</h1>
+        </div>
+        <div class="controls">
+          <select id="category" aria-label="Product category"></select
+          ><select id="mode" aria-label="Model precision">
+            <option value="int8">INT8</option>
+            <option value="fp32">FP32</option>
+          </select>
+        </div>
+      </nav>
+      <section id="desk">
+        <div class="monitor">
+          <div class="row">
+            <small id="source">TEST CAMERA</small
+            ><button id="save">Save frame ↓</button>
+          </div>
+          <canvas
+            width="480"
+            height="480"
+            id="frame"
+            aria-label="Product with inspection overlay"
+          ></canvas>
+          <div class="row">
+            <label
+              ><input type="checkbox" id="overlay" checked /> Highlight
+              defects</label
+            ><small id="count"></small>
+          </div>
+        </div>
+        <div class="readout">
+          <small id="status" role="status">LOADING SESSION</small>
+          <h2 id="verdict">Preparing…</h2>
+          <div class="row"><span>Anomaly score</span><b id="score">—</b></div>
+          <div class="gauge"><div id="fill"></div></div>
+          <div class="row">
+            <span id="truth">Reference pending</span><span id="limit"></span>
+          </div>
+          <div class="metrics">
+            <div><small>INFERENCE</small><strong id="ms">—</strong></div>
+            <div><small>LIVE FPS</small><strong id="fps">—</strong></div>
+          </div>
+          <div class="controls">
+            <button id="camera">Start camera</button
+            ><button id="upload">Open image ↑</button
+            ><input type="file" id="file" accept="image/*" hidden />
+          </div>
+          <p>
+            Frames stay on your device. Match the sample’s viewpoint and
+            lighting. The score measures distance from normal patches, not a
+            probability.
+          </p>
+        </div>
+      </section>
+      <div class="row heading">
+        <h3>Sorting line</h3>
+        <button id="play">▶ Start line</button>
+      </div>
+      <div class="rail" id="samples"></div>
+      <div class="route">
+        <span id="pass">Pass · 0</span>
+        <div id="history"></div>
+        <span id="reject">Reject · 0</span>
+      </div>
+      <details>
+        <summary>Watch the sorting replay · 30 seconds</summary>
+        <video
+          style="width: 100%; margin-top: 16px"
+          preload="none"
+          controls
+          playsinline
+          src="inspection-line.mp4"
+        ></video>
+      </details>
+      <footer>
+        <a href="ORT-LICENSE.txt">ONNX Runtime</a> ·
+        <a href="ThirdPartyNotices.txt">Notices</a> · MVTec AD · MVTec Software
+        GmbH · Resized samples via Voxel51 ·
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+          >CC BY-NC-SA 4.0</a
+        >
+        · Research use only ·
+        <a
+          href="https://github.com/LatkoNazar/edge-anomaly-detection/blob/master/paper/inspection.pdf"
+          >Paper ↗</a
+        >
+      </footer>
+    </main>
+    <video muted playsinline hidden id="feed"></video>
+  </body>
+</html>
