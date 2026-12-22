@@ -54,6 +54,21 @@ Both novelty ratios must exceed 1 for a review as unfamiliar. Otherwise local se
 
 All three permutations end with 15 pure groups and adjusted Rand index 1.0. Radii from 0.05 through 0.10 in the audited grid give the same final partition. Radius 0.025 yields 33 components, of which only 23 reach support. With centroid-only updates at radius 0.20 and seed 42, the stream ends with just 13 groups. For the linked method at 0.05, seed 42 records 16 confirmation events including a temporary second grid component. The final confirmation at frame 403 is toothbrush. These numbers describe enrollment, not defect accuracy after 403 frames. The FP16 bank tensors alone occupy 1,066.5 MiB in the all-known trial, excluding the encoder, search index and runtime buffers.
 
+## Severe damage versus novelty
+
+[All decisions originally flagged as unfamiliar](../benchmarks/online/damage_alerts.csv) · [Operating points](../benchmarks/online/damage_folds.csv)
+
+No augmentation or additional encoder call. On an existing novelty alert with local severity above 1, compare the two smallest global cosine distances across different banks. The half rule sends the frame to defect review if the closest distance is less than half the runner-up distance. The anchored variant additionally requires at least 25% of the 32 × 32 local map values at or below the bank threshold. This is a familiarity proxy. Background can contribute, and a low score does not establish that a patch is intact. The alternate calibrated cutoff is the minimum second-to-third distance ratio of reserved normals, simulating removal of the first bank. These are exploratory alternatives on the same previously inspected test set.
+
+| Rule | Known defects labeled unfamiliar (all banks) | Held-out products detected across folds | All-known accuracy |
+|---|---:|---:|---:|
+| Original | 44 | 1,725 / 1,725 | 91.83% |
+| Half | 1 | 1,675 / 1,725 | 94.32% |
+| Calibrated | 1 | 1,434 / 1,725 | 94.32% |
+| Anchored | 22 | 1,715 / 1,725 | 93.10% |
+
+The anchored rule recovers bottle/broken_large/003 (ratio 0.337, 40.1% below or at threshold). It sends seven unknown screws and three unknown capsules to defect review. The 43 defects originally passed as good are unchanged. All rules only reclassify rejected items. For an open product mix retain the novelty alert and annotate suspected damage until the production job or a reviewer confirms identity. No alerts are added to normal memory.
+
 ## Reproduce
 
 Use the [GPU environment](../quality/README.md) and run the [mixed-stream experiment](stream.md) first. Start with an empty artifacts/quality/online when changing feature extraction or data. The compressed browser view needs the previous local gallery as input. The CSV results do not.
@@ -64,6 +79,7 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 .gpu/bin/python -m quality.online
 .venv/bin/python -m quality.paired
 .gpu/bin/python -m quality.novelty_check
+.gpu/bin/python -m quality.damage
 .gpu/bin/python -m quality.online_gallery artifacts/gallery.html artifacts/audit.html
 .venv/bin/python -m pytest -q
 ```

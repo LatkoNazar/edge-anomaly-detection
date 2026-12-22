@@ -88,3 +88,23 @@ def test_proxy_tradeoff():
     assert sum(int(r["new_found"]) for r in folds) == 1497
     assert sum(int(r["new_as_defect"]) for r in folds) == 228
     assert all(int(r["new_pass"]) == 0 for r in folds)
+
+
+def test_damage_is_a_reject_only_reclassification():
+    with Path("benchmarks/online/damage_folds.csv").open() as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 16 * 4
+    assert sum(int(r["found"]) for r in rows if r["method"] == "anchored") == 1715
+    with Path("benchmarks/online/damage_alerts.csv").open() as f:
+        alerts = list(csv.DictReader(f))
+    assert (
+        sum(r["hidden"] == "none" and r["anchored"] == "defect" for r in alerts) == 22
+    )
+    for r in alerts:
+        assert r["original"] == "new"
+        assert r["anchored"] in ("new", "defect")
+        assert (r["anchored"] == "defect") == (
+            float(r["ratio"]) < 0.5
+            and float(r["local"]) > 1
+            and float(r["intact"]) >= 0.25
+        )

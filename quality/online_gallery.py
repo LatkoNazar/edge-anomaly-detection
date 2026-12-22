@@ -26,6 +26,15 @@ def main(source, dest):
             (r["category"], r["path"], r["hidden"]): r["proxy_decision"]
             for r in csv.DictReader(f)
         }
+    with (REPORT / "damage_alerts.csv").open() as f:
+        damage = {
+            (r["category"], r["path"], r["hidden"]): [
+                float(r["ratio"]),
+                float(r["intact"]),
+                r["anchored"],
+            ]
+            for r in csv.DictReader(f)
+        }
     maps = np.load(DEST / "maps.npz")
     for case in rows:
         c, path = case[:2]
@@ -45,6 +54,7 @@ def main(source, dest):
                     float(r["angular"]),
                     float(r["patch"]),
                     changes.get((c, p, h), r["decision"]),
+                    damage.get((c, p, h)),
                 ]
             )
     view = Path(__file__).with_name("online_gallery.html").read_text()

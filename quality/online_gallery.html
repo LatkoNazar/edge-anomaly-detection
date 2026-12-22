@@ -40,6 +40,8 @@
       <option value="defectgood">Дефект → справний</option>
       <option value="gooddefect">Справний → дефект</option>
       <option value="goodnew">Справний → нова категорія</option>
+      <option value="damage">Перевірка пошкоджень · рішення змінено</option>
+      <option value="damageH">Перевірка пошкоджень · невідомі як дефект</option>
       <option value="proxy">Вищий поріг змінює рішення · усі банки</option>
       <option value="proxyH">Вищий поріг змінює рішення · без категорії</option>
       <option value="route">Інша категорія банку</option>
@@ -67,6 +69,7 @@
     <hr style="border: 0; border-top: 1px solid #e0e4de; margin: 14px 0" />
     <div class="grid" id="cards"></div>
     <div id="why"></div>
+    <div id="damageResult" style="margin:12px 0;font-weight:600"></div>
     <div id="experiment" style="margin-top: 8px"></div>
     <div class="row" style="margin-top: 10px">
       <small>Слабке відхилення</small><span class="legend"></span
@@ -170,6 +173,18 @@
         "». " +
         (b[8] === expected ? "Правильно." : "Помилка.");
       $("experiment").className = b[8] === expected ? "correct" : "error";
+      const check = b[9];
+      $("damageResult").className =
+        check && check[2] !== expected ? "error" : "correct";
+      $("damageResult").textContent = check
+        ? "Перевірка пошкоджень → " +
+          names[check[2]] +
+          ". Відношення відстаней " +
+          check[0].toFixed(3) +
+          " (потрібно < 0,5). Ділянок у межах порога " +
+          (100 * check[1]).toFixed(1) +
+          "% (потрібно ≥ 25%)."
+        : "";
       $("why").textContent =
         groups[b[5]] +
         ". DINOv2 перевіряє дві оцінки новизни. Для всього кадру — " +
@@ -186,6 +201,8 @@
     function filter() {
       for (const k in groups) $(k).classList.toggle("selected", k === selected);
       pos = 0;
+      if (kind.value.startsWith("damage"))
+        $("hide").checked = kind.value === "damageH";
       if (kind.value.startsWith("proxy"))
         $("hide").checked = kind.value === "proxyH";
       subset = rows.filter(
@@ -193,13 +210,17 @@
           (selected === "all" || b[5] === selected) &&
           (!cat.value || c === cat.value) &&
           (!kind.value ||
-            (kind.value === "proxy"
-              ? b[8] !== b[0]
-              : kind.value === "proxyH"
-                ? bh[8] !== bh[0]
-                : kind.value === "route"
-                  ? [a, b].some((r) => r[3] !== c)
-                  : [a, b].some((r) => t + r[0] === kind.value))),
+            (kind.value === "damage"
+              ? b[9] && b[9][2] !== b[0]
+              : kind.value === "damageH"
+                ? bh[9] && bh[9][2] !== bh[0]
+                : kind.value === "proxy"
+                  ? b[8] !== b[0]
+                  : kind.value === "proxyH"
+                    ? bh[8] !== bh[0]
+                    : kind.value === "route"
+                      ? [a, b].some((r) => r[3] !== c)
+                      : [a, b].some((r) => t + r[0] === kind.value))),
       );
       show();
     }
