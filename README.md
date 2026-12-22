@@ -1,88 +1,47 @@
-# MVTech Edge Optimization
+# Edge anomaly detection
 
-Цей репозиторій містить набір скриптів, моделей та даних для дослідження оптимізації нейронних мереж для задач контролю якості на прикладі датасету MVTec (дефект-детекція). Він включає інструменти для тренування/інференсу моделей, квантизації (ONNX), калібрування, бенчмаркінгу та візуалізації результатів.
+[Українською](README.uk.md) · [Research paper](paper/study.md) · [Raw measurements](benchmarks/bottle) · [Earlier work](docs/history.md)
 
-Тут є все необхідне для дослідження компромісу між точністю та швидкодією/розміром моделі на периферійних пристроях.
+Can a small CPU model flag a damaged bottle and show where the damage is? This repository compares three ways of learning from defect-free images on **MVTec AD · bottle**. Each runs in ONNX Runtime with a 96 × 96 input.
 
-Короткий огляд структури репозиторію
+| Input | Student–Teacher | EfficientAD variant | PatchCore variant |
+|:---:|:---:|:---:|:---:|
+| ![Chipped bottle rim](docs/input.png) | ![Student error](docs/student-teacher.png) | ![Combined error](docs/efficientad.png) | ![Nearest patch distance](docs/patchcore.png) |
 
--   `benchmark_results_onnx.csv` — результати бенчмарку ONNX моделей (збережені метрики/часи).
--   `LICENSE` — ліцензія проєкту.
--   `requirements.txt` — залежності Python для запуску скриптів.
--   `view.ipynb` — Jupyter ноутбук для перегляду результатів, графіків і візуалізацій.
+FP32 inference on `broken_small/000.png`. Orange intensity is relative to each detector’s threshold. [Image source and license](#credits).
 
-Папка `data/`
+## What worked on a laptop CPU
 
--   Містить підпапки для різних класів датасету (наприклад `bottle`, `cable`, `capsule`, ...).
--   Кожна підпапка зазвичай містить `train/`, `test/`, `ground_truth/` і файли ліцензії/README для самостійного класу.
--   Це вихідний набір зразків для тренування та оцінки аномалій.
+| FP32 model | Image AUROC ↑ | Pixel AUROC ↑ | AUPRO ↑ | F1 ↑ | Median ms ↓ | MiB ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| Student–Teacher | **0.988** | 0.872 | 0.600 | 0.976 | 27.36 | **11.01** |
+| EfficientAD | 0.974 | 0.884 | 0.614 | 0.952 | 28.52 | 12.97 |
+| PatchCore | 0.985 | **0.963** | **0.800** | **0.984** | **5.07** | 11.37 |
 
-Папка `model_cache/`
+**Start with PatchCore FP16** for this CPU if storage matters. It occupied 5.69 MiB and made the same two errors as FP32. INT8 cut median latency to 4.63 ms but increased errors to 13. [Compare all nine exports](benchmarks/bottle/summary.csv).
 
--   Кеш збережених модельних бінарних файлів (.blob) — використовуються внутрішніми скриптами для пришвидшення доступу.
+One Ryzen 5 6600H, one inference thread, 83 test images. These are compact adaptations. Other categories, accelerators and production camera feeds remain untested.
 
-Папка `models/`
+## Run the demo
 
--   `Compressed_Models/` — стиснуті (збережені) варіанти моделей для кожного класу.
--   `Quantized_Models/` — результати квантизації:
-    -   `float32/` — моделі у float32 (референс)
-    -   `int8/` — квантизовані моделі (менший розмір, вища швидкість на деяких платформах)
+On Linux x86-64 with Git, curl and [uv](https://docs.astral.sh/uv/), run the following commands. The first run downloads the bottle split and checked pretrained backbones, trains on CPU, exports nine models, benchmarks them and runs the tests. Allow several minutes and a few GB of disk. Training replaces local results in `benchmarks/bottle`.
 
-Папка `src/`
+```bash
+git clone --depth 1 https://github.com/LatkoNazar/edge-anomaly-detection.git
+cd edge-anomaly-detection
+./reproduce.sh
+.venv/bin/python -m demo.app
+```
 
--   `evaluation/`
-    -   `benchmark.py` — скрипт для проведення бенчмарку (час виконання, метрики) для ONNX моделей.
--   `inferences/`
-    -   `inference_onnx.py` — інференс з ONNX моделями.
-    -   `inference_torch.py` — інференс з PyTorch моделями.
--   `models/`
-    -   `train.py` — скрипт тренування моделей на локальних даних.
-    -   `model.py`, `calibrate.py` — утиліти для роботи з моделями та калібрування під час квантизації.
--   `quantization/`
-    -   `quantize_onnx.py` — скрипт для квантизації ONNX моделей (створює int8 версії при наявності калібрувальних даних).
--   `utils/`
-    -   `sort_models.py` — допоміжні утиліти для сортування/управління моделями.
--   `visualization/`
-    -   `vizualize_masks.py` — візуалізація предиктів та ground-truth (маски дефектів).
+Open [localhost:5050](http://127.0.0.1:5050). Choose a sample or upload a centered, top-down bottle image. Pick precision before submitting. Expand each predicted mask to see pixels above the image threshold. Repeat only the last command for later launches.
 
-Залежності та встановлення
+## Explore the experiment
 
--   Встановіть необхідні пакети з `requirements.txt` (віртуальне середовище рекомендовано).
--   Jupyter ноутбук `view.ipynb` містить приклади побудови графіків і огляд результатів.
+- [Training](train.py) fits the [two distillation models](approaches/distillation.py) and selects a [PatchCore memory bank](approaches/patchcore.py).
+- [Quantization](quantize.py) exports FP16 and static INT8 convolution variants. [Evaluation](evaluate.py) fits thresholds on held-out normals and writes per-image results.
+- Run `.venv/bin/python benchmarks/uncertainty.py` for paired intervals or `.venv/bin/python preview.py` to regenerate the example.
+- [Protocol and extension guide](PROJECT.md) · [Glossary](GLOSSARY.md) · [Migration map](docs/history.md)
 
-Типові робочі сценарії
+## Credits
 
--   Оцінка існуючої моделі з ONNX:
-    -   Використати `src/inferences/inference_onnx.py` щоб прогнати зображення з `data/<class>/test` та отримати предикти.
--   Квантизація моделі:
-    -   `src/quantization/quantize_onnx.py` робить інтерпретацію та калібрування для створення `int8` моделі, яка зберігається у `models/Quantized_Models/`.
--   Бенчмарк продуктивності:
-    -   `src/evaluation/benchmark.py` створює CSV з метриками (результат зберігається у `benchmark_results_onnx.csv`).
--   Візуалізація:
-    -   `src/visualization/vizualize_masks.py` і `view.ipynb` допомагають проаналізувати маски дефектів та якість детекції.
-
-Де шукати результати
-
--   Метрики бенчмарку: `benchmark_results_onnx.csv`.
--   Квантизовані та стиснені моделі — у відповідних підпапках `models/`.
--   Кешовані файли моделей — в `model_cache/`.
-
-Поради
-
--   Перевіряйте структуру даних в `data/<class>` перед запуском тренування/калібрування.
--   Для повторюваності результатів використовуйте однакові версії пакетів з `requirements.txt`.
--   Ноутбук `view.ipynb` — зручний старт для візуальної перевірки результатів.
-
-Внесок
-
--   Якщо хочете додати нову модель, створіть відповідну папку під `models/Compressed_Models/` і оновіть скрипти інференсу/бенчмарку за потреби.
-
-Ліцензія
-
--   Див. файл `LICENSE`.
-
-Контакти
-
--   Для питань або пропозицій — використайте issue tracker у репозиторії або зверніться до автора проекту.
-
-Цей README дає загальний огляд. Більш детальну документацію можна додати у вигляді окремих HOWTO/Notebooks або розширити коментарями в скриптах у `src/`.
+Original project code is [MIT licensed](LICENSE). The example and three heatmap adaptations use MVTec Software GmbH’s [MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) via the [Voxel51 mirror](https://huggingface.co/datasets/Voxel51/mvtec-ad), under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Changes include resizing and anomaly overlays. Respect the noncommercial dataset terms. Third-party weights and historical contributions retain their own terms.

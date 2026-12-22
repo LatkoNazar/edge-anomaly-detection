@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bottle inspection · Edge anomaly detection</title>
+<style>
+*{box-sizing:border-box}body{background:#101615;color:#edf5f0;font:16px/1.55 system-ui;margin:0 auto;max-width:1220px;padding:5vw 3vw}header,form,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.line{justify-content:space-between}header,small{font:13px monospace;letter-spacing:.07em;color:#9edcca}header{border-bottom:1px solid #34433f;padding-bottom:20px}h1{font-size:clamp(32px,5vw,64px);letter-spacing:-.055em;line-height:1.05;margin-bottom:12px}p{color:#afbfba;max-width:75ch}form{margin:28px 0}button,select,input::file-selector-button{cursor:pointer;border:1px solid #50625d;background:#1a2724;color:inherit;font:inherit;padding:10px 14px;border-radius:8px}button:hover,button.primary{background:#b8fbd9;color:#142823}input{max-width:100%}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:16px;margin-top:32px}article{padding:14px;background:#1a2422;border-radius:14px}img{width:100%;border-radius:7px;display:block;margin:14px 0}b{color:#ff987a}strong{color:#b8fbd9}summary{cursor:pointer}footer{margin-top:42px;color:#9bb2aa;font-size:14px}
+</style>
+<header><span>EDGE / 01 &nbsp;·&nbsp; VISUAL INSPECTION</span><span>CPU &nbsp; / &nbsp; ONNX RUNTIME</span></header>
+<h1>Bottle inspection</h1>
+<p>Compare three detectors on a top-down view of a bottle rim. Use a centered crop like the MVTec AD samples. Other objects and viewpoints can trigger false alarms.</p>
+<form method="post" enctype="multipart/form-data">
+<select name="precision" aria-label="Model precision">{% for key,title in [('_int8','INT8'),('','FP32'),('_fp16','FP16')] %}<option value="{{key}}" {% if suffix==key %}selected{% endif %}>{{title}}</option>{% endfor %}</select>
+<input type="file" name="image" accept="image/png,image/jpeg,image/webp" aria-label="Choose image" required>
+<button class="primary">Inspect image</button>
+{% if samples %}<div style="width:100%"></div>Try a sample {% for key,label in samples.items() %}<button formnovalidate name="sample" value="{{key}}">{{label}}</button>{% endfor %}{% endif %}
+</form>
+{% if rows %}
+<section><article>Input · {{suffix[1:]|upper or 'FP32'}}<img src="{{image}}" alt="Original view"><p>Orange shows the anomaly score relative to each model’s threshold.</p></article>
+{% for r in rows %}<article><div class="line">{{r.title}}{% if r.score>r.threshold %}<b>Defect</b>{% else %}<strong>Normal</strong>{% endif %}</div>
+<img src="{{r.heat}}" alt="{{r.title}} heatmap"><small>Score {{'%.3f'|format(r.score)}} / limit {{'%.3f'|format(r.threshold)}}</small>
+<details><summary>Predicted mask</summary><img src="{{r.mask}}" alt="Above threshold in white"></details></article>{% endfor %}</section>
+{% endif %}
+<footer>Research demo · 96 × 96 input · Masks use the image decision threshold. Scores are model-specific. Files are processed in memory on this machine.</footer>
+</html>

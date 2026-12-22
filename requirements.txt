@@ -1,0 +1,5 @@
+-r requirements-demo.txt
+onnx==1.24.0
+scikit-learn==1.10.0
+scipy==1.18.1
+pytest==9.2.0
