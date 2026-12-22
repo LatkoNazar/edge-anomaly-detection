@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="uk">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Дефект чи новий виріб? · PatchConsensus</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 1190px;
+      background: #f6f6f1;
+      color: #182928;
+      font: 16px/1.5 system-ui;
+      padding: 30px 3%;
+    }
+    small,
+    footer {
+      font-size: 13px;
+      color: #586666;
+    }
+    h1 {
+      line-height: 1.05;
+      font-size: clamp(32px, 5vw, 54px);
+      margin: 8px 0 14px;
+      letter-spacing: -0.05em;
+    }
+    h2 {
+      font-size: 22px;
+      margin: 16px 0 8px;
+    }
+    b {
+      font-weight: 650;
+    }
+    header {
+      font: 700 12px monospace;
+      letter-spacing: 0.12em;
+      color: #16685c;
+    }
+    select,
+    button {
+      background: white;
+      font: inherit;
+      border: 1px solid #ccd5d2;
+      border-radius: 8px;
+      padding: 8px 10px;
+      max-width: 100%;
+    }
+    button {
+      cursor: pointer;
+    }
+    button:hover {
+      border-color: #087665;
+    }
+    section {
+      background: #fff;
+      border: 1px solid #e0e3db;
+      padding: 18px;
+      border-radius: 14px;
+      margin: 14px 0;
+    }
+    nav,
+    .row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    nav {
+      margin-top: 20px;
+    }
+    #name {
+      margin-right: auto;
+      font: 600 16px monospace;
+      overflow-wrap: anywhere;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    figure {
+      margin: 0;
+      min-width: 0;
+    }
+    .photo {
+      position: relative;
+      aspect-ratio: 1;
+      background: #eee;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+    .photo > * {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      object-fit: contain;
+    }
+    figcaption {
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    strong {
+      display: block;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+    }
+    em {
+      font: 600 14px monospace;
+      font-style: normal;
+      display: block;
+      margin: 8px 0;
+    }
+    input {
+      accent-color: #0d7565;
+      vertical-align: middle;
+    }
+    #why {
+      padding: 12px 16px;
+      background: #eef5f0;
+      margin: 18px 0 0;
+      border-radius: 8px;
+    }
+    .legend {
+      display: inline-block;
+      width: 100px;
+      height: 10px;
+      background: linear-gradient(90deg, #eee, #ffdb3c, #ff7522, #d20d31);
+      border-radius: 6px;
+    }
+    #banks {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    #banks img {
+      width: 100%;
+      border-radius: 5px;
+    }
+    #banks button {
+      font: 13px monospace;
+    }
+    .error {
+      color: #af341e;
+    }
+    .new {
+      color: #6048a6;
+    }
+    .correct {
+      color: #087565;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    footer {
+      margin-top: 20px;
+    }
+    a {
+      color: #087565;
+    }
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      #banks {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      section {
+        padding: 12px;
+      }
+      .photo {
+        max-width: 420px;
+      }
+      #name {
+        width: 100%;
+      }
+    }
+  </style>
+  <header>PATCHCONSENSUS 　 / 　 MVTEC AD 　 / 　 01</header>
+  <h1>Дефект чи новий виріб?</h1>
+  <div>
+    Один кадр у двох експериментах. Ліворуч — оригінал, далі — карти відстаней
+    до найближчого банку.
+  </div>
+  <nav>
+    <select aria-label="Тип прикладу" id="kind">
+      <option value="all">Усі кадри</option>
+      <option value="error">Усі помилки</option>
+      <option value="defectnew">Дефект → новий виріб</option>
+      <option value="defectgood">Пропущений дефект</option>
+      <option value="gooddefect">Хибна тривога</option>
+      <option value="defectdefect">Виявлений дефект</option>
+      <option value="goodgood">Справний виріб</option></select
+    ><select aria-label="Категорія" id="cat">
+      <option value="">Усі категорії</option>
+    </select>
+    <button id="prev" aria-label="Попередній">←</button
+    ><span id="counter"></span
+    ><button id="next" aria-label="Наступний">→</button>
+  </nav>
+  <section id="main">
+    <div class="row">
+      <span id="name"></span
+      ><label><input id="truth" type="checkbox" /> Контур MVTec</label
+      ><label
+        >Накладання <input id="alpha" type="range" min="0" max="100" value="84"
+      /></label>
+    </div>
+    <hr style="border: 0; border-top: 1px solid #e2e6e1; margin: 15px 0" />
+    <div class="grid" id="cards"></div>
+    <div id="why"></div>
+    <div class="row" style="margin-top: 14px">
+      <small>Близько до еталона</small><span class="legend"></span
+      ><small>Велике відхилення</small>
+    </div>
+  </section>
+  <small
+    >Спочатку перевіряємо новизну. Якщо вона перевищує 1, виріб вважаємо
+    кандидатом на нову категорію. Інакше локальна оцінка понад 1 означає дефект.
+    Обидві оцінки — відношення до порогів, а не ймовірності. Рішення враховує
+    значення до округлення.</small
+  >
+  <section>
+    <details>
+      <summary>15 автоматично знайдених банків · по одному еталону</summary>
+      <p>
+        Назви додано після групування для перевірки. Натисніть на еталон, щоб
+        переглянути тестові кадри відповідної категорії.
+      </p>
+      <div id="banks"></div>
+    </details>
+  </section>
+  <footer>
+    32 × 32 відстані PatchCore згладжено та інтерпольовано до 256 × 256. Шкала
+    кольорів спільна для всіх карт. Бірюзовий контур показує ручну розмітку
+    дефекту, якщо вона є. Фото та розмітка —
+    <a href="https://www.mvtec.com/company/research/datasets/mvtec-ad"
+      >MVTec Software GmbH, MVTec AD</a
+    >. Зменшені зображення й візуалізації поширюються за
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      >CC BY-NC-SA 4.0</a
+    >.
+  </footer>
+  <script>
+    const [rows, refs] = GALLERY_DATA;
+    const $ = (id) => document.getElementById(id),
+      kind = $("kind"),
+      cat = $("cat"),
+      labels = { defect: "Дефект", good: "Справний", new: "Нова категорія" };
+    let subset = [],
+      pos = 0;
+    for (const c of [...new Set(rows.map((r) => r[0]))].sort())
+      cat.add(new Option(c, c));
+    for (const [id, [c, url]] of Object.entries(refs)) {
+      const b = document.createElement("button");
+      b.innerHTML = '<img alt="" src="' + url + '">#' + id + " · " + c;
+      b.onclick = () => {
+        cat.value = c;
+        kind.value = "all";
+        filter();
+        $("main").scrollIntoView();
+      };
+      $("banks").append(b);
+    }
+    function paint(canvas, encoded) {
+      const src = document.createElement("canvas");
+      src.width = src.height = 32;
+      const a = src.getContext("2d"),
+        z = a.createImageData(32, 32),
+        s = atob(encoded);
+      for (let i = 0; i < 1024; i++) {
+        z.data[4 * i] = s.charCodeAt(i);
+        z.data[4 * i + 3] = 255;
+      }
+      a.putImageData(z, 0, 0);
+      canvas.width = canvas.height = 256;
+      const ctx = canvas.getContext("2d");
+      ctx.imageSmoothingQuality = "high";
+      ctx.drawImage(src, 0, 0, 256, 256);
+      const data = ctx.getImageData(0, 0, 256, 256),
+        p = data.data;
+      for (let i = 0; i < p.length; i += 4) {
+        const v = p[i] / 100,
+          t = Math.min(1, Math.max(0, (v - 0.45) / 1.05));
+        p[i] = 255 - 45 * t * t;
+        p[i + 1] = 235 - 222 * t;
+        p[i + 2] = 48 - 23 * Math.sin(Math.PI * t);
+        p[i + 3] = 255 * Math.min(1, t * 1.9);
+      }
+      ctx.putImageData(data, 0, 0);
+    }
+    function opacity() {
+      for (let c of document.querySelectorAll("canvas"))
+        c.style.opacity = $("alpha").value / 100;
+      for (let c of document.querySelectorAll(".gt"))
+        c.hidden = !$("truth").checked;
+    }
+    function show() {
+      $("main").hidden = !subset.length;
+      $("counter").textContent = subset.length
+        ? pos + 1 + " / " + subset.length
+        : "Немає кадрів";
+      if (!subset.length) return;
+      const [c, path, t, a, b, url, gt] = subset[pos];
+      $("name").textContent = c + " / " + path;
+      $("cards").innerHTML = [null, a, b]
+        .map((r, i) => {
+          const right = !i || r[0] === (i === 1 ? t : "new");
+          return (
+            "<figure><figcaption>" +
+            [
+              "Розмітка MVTec",
+              "Усі категорії в пам’яті",
+              "Категорію " + c + " вилучено",
+            ][i] +
+            '<strong class="' +
+            (!right ? "error" : i === 2 ? "new" : i ? "correct" : "") +
+            '">' +
+            (i ? labels[r[0]] : labels[t]) +
+            (right ? "" : " · помилка") +
+            '</strong></figcaption><div class="photo"><img alt="' +
+            c +
+            '" src="' +
+            url +
+            '">' +
+            (i ? "<canvas></canvas>" : "") +
+            (gt ? '<img class="gt" alt="" src="' + gt + '">' : "") +
+            "</div>" +
+            (i
+              ? "<em>Новизна " +
+                r[1].toFixed(3) +
+                " · Локально " +
+                r[2].toFixed(3) +
+                "</em><small>Найближчий банк · " +
+                r[3] +
+                "</small>"
+              : "<em>" +
+                path.split("/")[0] +
+                "</em><small>" +
+                (gt ? "Є ручна маска дефекту" : "Без позначених дефектів") +
+                "</small>") +
+            "</figure>"
+          );
+        })
+        .join("");
+      document
+        .querySelectorAll("canvas")
+        .forEach((v, i) => paint(v, [a, b][i][4]));
+      opacity();
+      $("why").textContent = {
+        defectnew:
+          "Помилка. Навіть медіанна відстань до найближчого банку перевищила поріг новизни. Відомий виріб із дефектом потрапив до кандидатів на нову категорію.",
+        defectgood:
+          "Пропуск. Система впізнала виріб, але локальний сигнал не перевищив поріг дефекту. Увімкніть контур для порівняння з розміткою.",
+        gooddefect:
+          "Хибна тривога. Виріб справний, але локальна відстань перевищила поріг.",
+        defectdefect:
+          "Система впізнала виріб і знайшла локальне відхилення. Коли його категорію вилучено, незвичною стає більша частина кадру.",
+        goodgood:
+          "Справний виріб проходить перевірку. Після вилучення категорії він стає незнайомим.",
+      }[t + a[0]];
+    }
+    function filter() {
+      pos = 0;
+      subset = rows.filter(
+        ([c, p, t, a]) =>
+          (!cat.value || cat.value === c) &&
+          (kind.value === "all" ||
+            (kind.value === "error" ? t !== a[0] : kind.value === t + a[0])),
+      );
+      show();
+    }
+    function move(n) {
+      if (subset.length) {
+        pos = (pos + n + subset.length) % subset.length;
+        show();
+      }
+    }
+    $("next").onclick = () => move(1);
+    $("prev").onclick = () => move(-1);
+    kind.onchange = cat.onchange = filter;
+    $("truth").onchange = $("alpha").oninput = opacity;
+    filter();
+    pos = rows.findIndex(
+      (r) => r[0] === "bottle" && r[1] === "broken_small/000.png",
+    );
+    show();
+  </script>
+</html>
