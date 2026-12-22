@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="uk">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Аудит помилок · PatchConsensus</title>
+  <style>
+    /* STYLE_SLOT */
+    #status {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 15px 0;
+    }
+    #status button {
+      font-size: 15px;
+    }
+    #status .selected {
+      background: #144e47;
+      color: white;
+    }
+    #why {
+      font-size: 15px;
+    }
+    #examples {
+      margin: 12px 0;
+    }
+    #examples button {
+      font-size: 14px;
+    }
+  </style>
+  <header>PATCHCONSENSUS　 /　 MVTEC AD　 /　 02</header>
+  <h1>Які помилки залишились?</h1>
+  Один кадр, два методи. Перемкніть режим, щоб побачити реакцію без еталонів
+  цього виробу.
+  <div id="status"></div>
+  <nav>
+    <select id="kind" aria-label="Тип помилки">
+      <option value="">Усі рішення</option>
+      <option value="defectnew">Дефект → нова категорія</option>
+      <option value="defectgood">Дефект → справний</option>
+      <option value="gooddefect">Справний → дефект</option>
+      <option value="goodnew">Справний → нова категорія</option>
+      <option value="proxy">Вищий поріг змінює рішення · усі банки</option>
+      <option value="proxyH">Вищий поріг змінює рішення · без категорії</option>
+      <option value="route">Інша категорія банку</option>
+    </select>
+    <select id="cat" aria-label="Виріб">
+      <option value="">Усі вироби</option>
+    </select>
+    <button id="prev" aria-label="Попередній">←</button
+    ><span id="counter"></span
+    ><button id="next" aria-label="Наступний">→</button>
+  </nav>
+  <small
+    >Лічильники вгорі порівнюють обидва методи з усіма банками. Вищий поріг
+    новизни показано окремо під картами.</small
+  >
+  <section id="main">
+    <div class="row">
+      <span id="name"></span
+      ><label><input id="hide" type="checkbox" /> Вилучити категорію</label
+      ><label><input id="truth" type="checkbox" /> Контур MVTec</label
+      ><label
+        >Маска <input id="alpha" type="range" min="0" max="100" value="75"
+      /></label>
+    </div>
+    <hr style="border: 0; border-top: 1px solid #e0e4de; margin: 14px 0" />
+    <div class="grid" id="cards"></div>
+    <div id="why"></div>
+    <div id="experiment" style="margin-top: 8px"></div>
+    <div class="row" style="margin-top: 10px">
+      <small>Слабке відхилення</small><span class="legend"></span
+      ><small>Сильне відхилення</small>
+    </div>
+  </section>
+  <small
+    >Новизна понад 1 має пріоритет. Інакше локальна оцінка понад 1 означає
+    дефект. Кожен метод має власні калібровані пороги. Колір передає відношення
+    до локального порога, а не ймовірність. Для кожного методу новизна
+    обчислюється окремо від локальної карти.</small
+  >
+  <div class="row" id="examples"></div>
+  <footer>FOOT_SLOT</footer>
+  <script>
+    const rows = CASE_SLOT;
+    const $ = (id) => document.getElementById(id),
+      cat = $("cat"),
+      kind = $("kind");
+    const names = { defect: "Дефект", good: "Справний", new: "Нова категорія" };
+    const groups = {
+      all: "Усі",
+      fixed: "Виправлено",
+      unresolved: "Обидва помилились",
+      regressed: "Нові помилки",
+      kept: "Обидва правильні",
+    };
+    let selected = "all",
+      pos = 0,
+      subset = [];
+    for (const c of [...new Set(rows.map((r) => r[0]))].sort())
+      cat.add(new Option(c, c));
+    for (const [k, v] of Object.entries(groups)) {
+      const b = document.createElement("button");
+      b.id = k;
+      b.textContent =
+        v + " · " + rows.filter((r) => k === "all" || r[7][5] === k).length;
+      b.onclick = () => {
+        selected = k;
+        cat.value = kind.value = "";
+        filter();
+      };
+      $("status").append(b);
+    }
+    /* PAINT_SLOT */
+    function show() {
+      $("main").hidden = !subset.length;
+      $("counter").textContent = subset.length
+        ? pos + 1 + " / " + subset.length
+        : "Немає прикладів";
+      if (!subset.length) return;
+      const [c, p, t, old, oldH, url, gt, now, nowH] = subset[pos],
+        hide = $("hide").checked;
+      const a = hide ? oldH : old,
+        b = hide ? nowH : now,
+        expected = hide ? "new" : t;
+      $("name").textContent = c + " / " + p;
+      $("cards").innerHTML = [null, a, b]
+        .map((r, i) => {
+          const correct = !i || r[0] === expected;
+          return (
+            "<figure><figcaption>" +
+            ["Розмітка MVTec", "ResNet-18 · 256 px", "DINOv2 · 560 px"][i] +
+            '<strong class="' +
+            (!i ? "" : correct ? "correct" : "error") +
+            '">' +
+            (i ? names[r[0]] : names[t]) +
+            (correct ? "" : " · помилка") +
+            '</strong></figcaption><div class="photo"><img alt="' +
+            c +
+            '" src="' +
+            url +
+            '">' +
+            (i ? "<canvas></canvas>" : "") +
+            (gt ? '<img class="gt" alt="" src="' + gt + '">' : "") +
+            "</div>" +
+            (i
+              ? "<em>Новизна " +
+                r[1].toFixed(3) +
+                " · Локально " +
+                r[2].toFixed(3) +
+                "</em><small>Найближчий банк · " +
+                r[3] +
+                "</small>"
+              : "<em>" +
+                p.split("/")[0] +
+                "</em><small>Очікуємо · " +
+                names[expected] +
+                "</small>") +
+            "</figure>"
+          );
+        })
+        .join("");
+      document
+        .querySelectorAll("canvas")
+        .forEach((v, i) => paint(v, [a, b][i][4]));
+      opacity();
+      $("experiment").textContent =
+        "Експеримент із вищим порогом новизни дає рішення «" +
+        names[b[8]] +
+        "». " +
+        (b[8] === expected ? "Правильно." : "Помилка.");
+      $("experiment").className = b[8] === expected ? "correct" : "error";
+      $("why").textContent =
+        groups[b[5]] +
+        ". DINOv2 перевіряє дві оцінки новизни. Для всього кадру — " +
+        b[6].toFixed(3) +
+        ", для патчів — " +
+        b[7].toFixed(3) +
+        ". " +
+        (b[1] > 1
+          ? "Обидві перевищують 1, тому виріб відкладено як незнайомий."
+          : b[2] > 1
+            ? "Виріб вважається знайомим. Локальна оцінка перевищує поріг дефекту."
+            : "Виріб вважається знайомим. Локальна оцінка не перевищує поріг дефекту.");
+    }
+    function filter() {
+      for (const k in groups) $(k).classList.toggle("selected", k === selected);
+      pos = 0;
+      if (kind.value.startsWith("proxy"))
+        $("hide").checked = kind.value === "proxyH";
+      subset = rows.filter(
+        ([c, p, t, a, h, u, g, b, bh]) =>
+          (selected === "all" || b[5] === selected) &&
+          (!cat.value || c === cat.value) &&
+          (!kind.value ||
+            (kind.value === "proxy"
+              ? b[8] !== b[0]
+              : kind.value === "proxyH"
+                ? bh[8] !== bh[0]
+                : kind.value === "route"
+                  ? [a, b].some((r) => r[3] !== c)
+                  : [a, b].some((r) => t + r[0] === kind.value))),
+      );
+      show();
+    }
+    function gotoCase(c, p) {
+      cat.value = kind.value = "";
+      selected = "all";
+      $("hide").checked = false;
+      filter();
+      pos = rows.findIndex((r) => r[0] === c && r[1] === p);
+      if (pos < 0) pos = 0;
+      show();
+    }
+    for (const [c, p] of [
+      ["bottle", "broken_large/003.png"],
+      ["metal_nut", "flip/008.png"],
+      ["screw", "thread_side/000.png"],
+      ["bottle", "broken_small/000.png"],
+    ]) {
+      let btn = document.createElement("button");
+      btn.textContent = c + " / " + p;
+      btn.onclick = () => gotoCase(c, p);
+      $("examples").append(btn);
+    }
+    function move(d) {
+      if (subset.length) {
+        pos = (pos + d + subset.length) % subset.length;
+        show();
+      }
+    }
+    $("prev").onclick = () => move(-1);
+    $("next").onclick = () => move(1);
+    $("truth").onchange = $("alpha").oninput = opacity;
+    $("hide").onchange = show;
+    cat.onchange = kind.onchange = filter;
+    gotoCase("bottle", "broken_large/003.png");
+  </script>
+</html>

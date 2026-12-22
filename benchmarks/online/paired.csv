@@ -1,0 +1,17 @@
+category,n,previous_errors,fixed,unresolved,regressed,current_errors,previous_missed,missed,previous_false_novel,false_novel,previous_false_alarm,false_alarm,good_as_new
+all,1725,251,184,67,74,141,116,43,70,44,65,54,0
+bottle,83,20,19,1,0,1,0,0,16,1,4,0,0
+cable,150,8,6,2,6,8,3,5,0,1,5,2,0
+capsule,132,26,23,3,8,11,23,11,2,0,1,0,0
+carpet,117,21,10,11,4,15,1,0,5,0,15,15,0
+grid,78,16,15,1,3,4,13,0,0,3,3,1,0
+hazelnut,110,0,0,0,0,0,0,0,0,0,0,0,0
+leather,124,4,4,0,9,9,0,0,0,8,4,1,0
+metal_nut,115,29,28,1,1,2,1,0,23,0,5,2,0
+pill,167,14,10,4,5,9,9,5,4,2,1,2,0
+screw,160,67,46,21,6,27,63,21,0,0,4,6,0
+tile,117,12,4,8,21,29,0,0,10,24,2,5,0
+toothbrush,42,7,3,4,0,4,0,0,3,1,4,3,0
+transistor,100,9,7,2,6,8,0,0,4,3,5,5,0
+wood,79,9,3,6,2,8,0,0,2,1,7,7,0
+zipper,151,9,6,3,3,6,3,1,1,0,5,5,0

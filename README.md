@@ -2,6 +2,8 @@
 
 [**Open the inspection station**](https://latkonazar.github.io/edge-anomaly-detection/) · [Paper (PDF)](paper/quality.pdf) · [Conveyor video](docs/inspection-line.mp4) · [Українською](README.uk.md)
 
+[Incremental DINOv2 error audit](paper/online.md) · Learning groups one reference at a time yielded 15 banks. The full system corrected 184 prior errors and introduced 74 on the same 1,725 frames.
+
 [Automatic bank discovery](paper/stream.md) recovered 15 product groups from 2,900 shuffled normal images. Three-way inspection correctly handled 1,474 of 1,725 all-known test frames.
 
 [Open-set study on 15 held-out products](paper/consensus.md) · Median patch distance gave 0.9974 AUROC for unfamiliar products versus known defects. The proxy threshold flagged 5.10% of known defects as unfamiliar.
