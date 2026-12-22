@@ -8,5 +8,6 @@ uv pip install -r requirements.txt
 python data/download.py
 python train.py
 python quantize.py
+python rebuild.py bottle
 python evaluate.py
 python -m pytest -q

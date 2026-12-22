@@ -1,3 +1,5 @@
+> Historical bottle pilot. [Full 15-category paper](inspection.pdf) · [Frozen pilot measurements](https://github.com/LatkoNazar/edge-anomaly-detection/tree/9ee737a/benchmarks/bottle)
+
 # When smaller models miss defects
 ## A CPU comparison of distillation and patch retrieval on MVTec AD bottles
 

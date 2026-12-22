@@ -1,47 +1,42 @@
 # Edge anomaly detection
 
-[Українською](README.uk.md) · [Research paper](paper/study.md) · [Raw measurements](benchmarks/bottle) · [Earlier work](docs/history.md)
+[**Open the inspection station**](https://latkonazar.github.io/edge-anomaly-detection/) · [Paper (PDF)](paper/inspection.pdf) · [Conveyor video](docs/inspection-line.mp4) · [Українською](README.uk.md)
 
-Can a small CPU model flag a damaged bottle and show where the damage is? This repository compares three ways of learning from defect-free images on **MVTec AD · bottle**. Each runs in ONNX Runtime with a 96 × 96 input.
+Can a laptop spot a damaged part before it leaves the camera’s field of view? We tested three compact detectors across all **15 MVTec AD categories**, from bottle rims to screw threads. PatchCore was fast enough for the requested latency budget. The largest remaining problem was missed defects on small or textured products.
 
-| Input | Student–Teacher | EfficientAD variant | PatchCore variant |
-|:---:|:---:|:---:|:---:|
-| ![Chipped bottle rim](docs/input.png) | ![Student error](docs/student-teacher.png) | ![Combined error](docs/efficientad.png) | ![Nearest patch distance](docs/patchcore.png) |
+[![Conveyor replay with bottle inspection, pass and reject lanes](docs/line.jpg)](docs/inspection-line.mp4)
 
-FP32 inference on `broken_small/000.png`. Orange intensity is relative to each detector’s threshold. [Image source and license](#credits).
+### Try it in a browser
 
-## What worked on a laptop CPU
+Select a category and choose **INT8** or **FP32**. Click a sample, run a 12-item sequence, open your own photo or enable a webcam. Center the part and match the sample lighting. Each frame stays on your device. The orange box marks high-scoring patches. The label is the dataset reference, independent of the model decision.
 
-| FP32 model | Image AUROC ↑ | Pixel AUROC ↑ | AUPRO ↑ | F1 ↑ | Median ms ↓ | MiB ↓ |
-|---|---:|---:|---:|---:|---:|---:|
-| Student–Teacher | **0.988** | 0.872 | 0.600 | 0.976 | 27.36 | **11.01** |
-| EfficientAD | 0.974 | 0.884 | 0.614 | 0.952 | 28.52 | 12.97 |
-| PatchCore | 0.985 | **0.963** | **0.800** | **0.984** | **5.07** | 11.37 |
+The [30-second video](docs/inspection-line.mp4) replays actual native INT8 decisions for bottles, metal nuts and hazelnuts. Belt speed is illustrative. The live app runs fresh PatchCore inference in WebAssembly with a bank calibrated for that runtime.
 
-**Start with PatchCore FP16** for this CPU if storage matters. It occupied 5.69 MiB and made the same two errors as FP32. INT8 cut median latency to 4.63 ms but increased errors to 13. [Compare all nine exports](benchmarks/bottle/summary.csv).
+### What the experiment found
 
-One Ryzen 5 6600H, one inference thread, 83 test images. These are compact adaptations. Other categories, accelerators and production camera feeds remain untested.
+| Native model | Image AUROC | Pixel AUROC | F1 | CPU median |
+|---|---:|---:|---:|---:|
+| Student–Teacher FP32 | 0.827 | 0.864 | 0.655 | 29.19 ms |
+| EfficientAD variant FP32 | 0.786 | 0.848 | 0.594 | 30.63 ms |
+| PatchCore FP32 | **0.855** | **0.913** | 0.751 | 5.59 ms |
+| PatchCore INT8, original bank | 0.836 | 0.846 | 0.665 | **5.23 ms** |
+| PatchCore INT8, rebuilt bank | 0.834 | 0.901 | **0.756** | 5.26 ms |
 
-## Run the demo
+Metrics average categories equally. Latency pools 1,725 images per model on a Ryzen 5 6600H. [All precisions](benchmarks/overall.csv) · [Per-category errors](benchmarks/categories.csv) · [GPU timings](benchmarks/gpu.csv) · [Browser measurements](benchmarks/browser.json)
 
-On Linux x86-64 with Git, curl and [uv](https://docs.astral.sh/uv/), run the following commands. The first run downloads the bottle split and checked pretrained backbones, trains on CPU, exports nine models, benchmarks them and runs the tests. Allow several minutes and a few GB of disk. Training replaces local results in `benchmarks/bottle`.
+**Limits.** Rebuilt INT8 reached 71.5% pooled binary accuracy. It missed 109 defective screws and one defective bottle. The 95% accuracy and 2× speedup targets remain unmet. The model requires a known product category and does not name the defect. A synthetic 30 FPS source verified the webcam path. Physical cameras, embedded boards and factory lighting remain untested.
+
+### Reproduce
+
+Run the [full protocol](PROJECT.md) to train, quantize, evaluate and rebuild the web app. For a quick local copy of the published demo, use Git and Python 3 without training.
 
 ```bash
-git clone --depth 1 https://github.com/LatkoNazar/edge-anomaly-detection.git
-cd edge-anomaly-detection
-./reproduce.sh
-.venv/bin/python -m demo.app
+git clone --depth 1 --branch gh-pages https://github.com/LatkoNazar/edge-anomaly-detection.git inspection-site
+python3 -m http.server 5050 --bind 127.0.0.1 --directory inspection-site
 ```
 
-Open [localhost:5050](http://127.0.0.1:5050). Choose a sample or upload a centered, top-down bottle image. Pick precision before submitting. Expand each predicted mask to see pixels above the image threshold. Repeat only the last command for later launches.
+Open [localhost:5050](http://127.0.0.1:5050). [Glossary](GLOSSARY.md) · [Migration map](docs/history.md) · [Original bottle pilot](paper/study.md)
 
-## Explore the experiment
+### Credits
 
-- [Training](train.py) fits the [two distillation models](approaches/distillation.py) and selects a [PatchCore memory bank](approaches/patchcore.py).
-- [Quantization](quantize.py) exports FP16 and static INT8 convolution variants. [Evaluation](evaluate.py) fits thresholds on held-out normals and writes per-image results.
-- Run `.venv/bin/python benchmarks/uncertainty.py` for paired intervals or `.venv/bin/python preview.py` to regenerate the example.
-- [Protocol and extension guide](PROJECT.md) · [Glossary](GLOSSARY.md) · [Migration map](docs/history.md)
-
-## Credits
-
-Original project code is [MIT licensed](LICENSE). The example and three heatmap adaptations use MVTec Software GmbH’s [MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) via the [Voxel51 mirror](https://huggingface.co/datasets/Voxel51/mvtec-ad), under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Changes include resizing and anomaly overlays. Respect the noncommercial dataset terms. Third-party weights and historical contributions retain their own terms.
+Original project code uses the [MIT license](LICENSE). Resized samples, overlays and the conveyor replay use [MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) from MVTec Software GmbH via the [Voxel51 mirror](https://huggingface.co/datasets/Voxel51/mvtec-ad) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Respect the noncommercial dataset terms. Third-party weights, runtime libraries and earlier contributions retain their own terms.

@@ -1,3 +1,5 @@
+> Перший експеримент на пляшках. [Стаття для 15 категорій](inspection.pdf) · [Первинні вимірювання](https://github.com/LatkoNazar/edge-anomaly-detection/tree/9ee737a/benchmarks/bottle)
+
 # Коли менша модель пропускає дефекти
 ## Порівняння дистиляції та пошуку схожих фрагментів на CPU
 

@@ -1,23 +1,57 @@
-# Experiment contract
+# Reproducing the inspection experiments
 
-The current study asks how image rejection, region localization and CPU cost change across three approaches and three deployment precisions. The [report](paper/study.md) fixes the protocol. Use Python 3.12 on x86-64 Linux. Run [reproduce.sh](reproduce.sh) from a clean checkout. It installs the CPU wheels and builds the local artifacts. The source data and trained models are excluded from the current working tree.
+[Report](paper/inspection.pdf) · [Demo](https://latkonazar.github.io/edge-anomaly-detection/) · [Acceptance checks](docs/acceptance.md)
 
-## Add a category
+Use a clean checkout on Linux x86-64 with curl, Git, uv, Node 24 and npm. Allow room for the full dataset, runtime and 150 ONNX exports. Download requests can be throttled. Rerunning reuses completed images. The commands rewrite local benchmark files.
 
-After activating the environment, pass the same category name to each stage. Use a new output directory for changes to an existing experiment.
+## Reference environment
 
 ```bash
+git clone --depth 1 https://github.com/LatkoNazar/edge-anomaly-detection.git
+cd edge-anomaly-detection
+uv venv --python 3.12
 source .venv/bin/activate
-python data/download.py cable
-python train.py cable
-python quantize.py cable
-python evaluate.py cable
+uv pip install torch==2.7.1+cpu torchvision==0.22.1+cpu --extra-index-url https://download.pytorch.org/whl/cpu
+uv pip install -r requirements.txt
+npm install --prefix web
+./all.sh
+python -m demo.app
 ```
 
-Check image counts, mask alignment and fit/calibration split before reporting another category. The demo, bootstrap and regression checks currently target bottle.
+The default trains everything on CPU. For the recorded training configuration, replace the all.sh line with these commands on a CUDA-capable machine. The original bottle pilot ran on CPU. The other 14 categories used the CUDA environment. Different runtime versions and GPU reductions may change the fitted weights.
 
-## Extend the comparison
+```bash
+uv venv --python 3.12 .gpu
+uv pip install --python .gpu/bin/python torch==2.6.0+cu124 torchvision==0.21.0+cu124 --extra-index-url https://download.pytorch.org/whl/cu124
+uv pip install --python .gpu/bin/python onnx==1.24.0 pillow==13.0.0 numpy==2.5.5
+TRAIN_PYTHON=.gpu/bin/python ./all.sh --cuda
+.gpu/bin/python gpu_check.py
+```
 
-Export a batch-one float32 input named `image` with shape 1 × 3 × 96 × 96 and a single finite map with shape 1 × 1 × H × W. Larger values indicate more anomalous patches. Register the graph in quantize.py and demo/app.py and adjust the expected benchmark set in tests. Evaluation discovers ONNX files automatically. Keep unrelated graphs outside the category folder.
+Open [the station](http://127.0.0.1:5050/) or [the three-model bottle comparison](http://127.0.0.1:5050/compare). For a bottle-only training check use ./reproduce.sh. Without the static build the root serves the bottle comparison.
 
-The archive is indexed in [history](docs/history.md). Next experiments should rebuild the INT8 PatchCore bank, repeat over seeds, and measure memory and energy on a target device.
+## Data and outputs
+
+1. data/download.py reconstructs the official split from a pinned Voxel51 snapshot. shared/images.py holds out every fifth sorted training image for threshold calibration.
+2. train.py trains both students and selects a PatchCore memory per category. quantize.py exports FP16 and INT8. rebuild.py reselects 256 memory vectors from quantized features. The random projection uses a separate NumPy seed-42 generator.
+3. sweep.py uses three single-thread ONNX CPU workers. benchmark_report.py computes equal-category metrics and pooled timing. The web row in overall.csv times only the WASM encoder under Node. The browser measurements below cover the complete session.
+4. wasm.py runs the same fit and calibration splits through ONNX Runtime Web, then evaluates distances with NumPy. web/build.py moves the memory to external inputs so all FP32 categories share one graph. The gh-pages branch contains the static build and sample subsets. No user images leave the browser.
+5. Test labels are used for evaluation only. For new experiments, avoid tuning thresholds to these published test results. Preserve historical measurements separately.
+
+## Verify the browser and render artifacts
+
+Run the station in another shell. Set CHROME to a local Chromium executable. The test uses a synthetic camera, checks all 360 sample/precision combinations and runs the sorting sequence at a mobile viewport.
+
+```bash
+ffmpeg -f lavfi -i testsrc2=size=640x480:rate=30 -t 2 -pix_fmt yuv420p artifacts/camera.y4m
+CAMERA="$(realpath artifacts/camera.y4m)" node web/test.cjs http://127.0.0.1:5050/ benchmarks/browser.json
+python web/compare.py
+uv pip install reportlab==5.2.0
+python paper/render.py
+python video/prepare.py
+npm install --prefix video
+(cd video && npx remotion render index.jsx Inspection ../docs/inspection-line.mp4 --concurrency=2)
+python web/build.py artifacts/site web/node_modules
+```
+
+The PDF renderer uses DejaVu Sans fonts from the standard Linux path. The video replays the first four normals and four round-robin defective examples for each of three categories. Each prediction comes from the stored native CPU run. The scanner position and playback speed are illustrative. A mismatched reference and decision is a real error.

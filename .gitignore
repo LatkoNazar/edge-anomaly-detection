@@ -95,3 +95,6 @@ target/
 __pycache__/
 .pytest_cache/
 .ruff_cache/
+/video/node_modules
+/video/cases.json
+node_modules/

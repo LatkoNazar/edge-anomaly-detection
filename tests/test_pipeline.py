@@ -37,7 +37,7 @@ def test_regions():
 def test_benchmark():
     root = Path("benchmarks/bottle")
     rows = list(csv.DictReader((root / "summary.csv").open()))
-    assert len(rows) == 9
+    assert len(rows) == 10
     for row in rows:
         data = list(csv.DictReader((root / (row["model"] + ".csv")).open()))
         assert len({d["path"] for d in data}) == 83
@@ -70,3 +70,30 @@ def test_demo(suffix):
         assert (
             response.status_code == 200 and response.data.count(b"data:image/png") == 7
         )
+
+
+def test_all_categories():
+    tables = sorted(Path("benchmarks").glob("*/summary.csv"))
+    assert len(tables) == 15
+    n = positives = 0
+    for table in tables:
+        rows = list(csv.DictReader(table.open()))
+        assert len({row["model"] for row in rows}) == 10
+        paths = None
+        for r in rows:
+            records = list(
+                csv.DictReader((table.parent / (r["model"] + ".csv")).open())
+            )
+            keys = [(a["path"], int(a["defect"])) for a in records]
+            if paths is None:
+                paths = keys
+            assert keys == paths
+            y = [b for _, b in keys]
+            x = np.array([float(a["score"]) for a in records])
+            assert roc_auc_score(y, x) == pytest.approx(float(r["image_auc"]), abs=2e-6)
+            assert f1_score(y, x > float(r["threshold"])) == pytest.approx(
+                float(r["f1"]), abs=2e-6
+            )
+        n += len(paths)
+        positives += sum(b for _, b in paths)
+    assert (n, positives) == (1725, 1258)

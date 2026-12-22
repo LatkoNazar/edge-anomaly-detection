@@ -13,3 +13,7 @@
 | peak_rss_mib | Maximum resident memory of the evaluator process in MiB |
 | QDQ | Quantize and dequantize operators around selected graph operations |
 | Coreset | Representative subset of nominal patch features used for nearest-neighbor search |
+
+## Full study
+
+Accuracy is the fraction of correct binary decisions. Macro metrics average the 15 categories equally. Pooled accuracy counts each test image once. The original INT8 graph retains the FP32 memory. Rebuilt INT8 uses memory selected with the quantized encoder. Web uses a separately fitted WebAssembly bank. Its overall.csv timing measures encoder execution only. browser.json records full ONNX session calls.

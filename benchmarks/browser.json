@@ -1,0 +1,2889 @@
+{
+  "live": {
+    "fps": 29.998800047996962,
+    "videoFps": 29.998800047996962,
+    "sourceFps": 30
+  },
+  "results": [
+    {
+      "cat": "bottle",
+      "mode": "int8",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.3481,
+      "ms": 15
+    },
+    {
+      "cat": "bottle",
+      "mode": "int8",
+      "path": "test/broken_large/000.png",
+      "bad": true,
+      "score": 2.672,
+      "ms": 15.099999999627471
+    },
+    {
+      "cat": "bottle",
+      "mode": "int8",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.3146,
+      "ms": 15
+    },
+    {
+      "cat": "bottle",
+      "mode": "int8",
+      "path": "test/broken_small/000.png",
+      "bad": true,
+      "score": 1.689,
+      "ms": 14.799999999813735
+    },
+    {
+      "cat": "bottle",
+      "mode": "int8",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 1.3222,
+      "ms": 15
+    },
+    {
+      "cat": "bottle",
+      "mode": "int8",
+      "path": "test/contamination/000.png",
+      "bad": true,
+      "score": 2.6331,
+      "ms": 14.899999999441206
+    },
+    {
+      "cat": "bottle",
+      "mode": "int8",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.3405,
+      "ms": 15.100000000558794
+    },
+    {
+      "cat": "bottle",
+      "mode": "int8",
+      "path": "test/broken_large/001.png",
+      "bad": true,
+      "score": 2.577,
+      "ms": 14.900000000372529
+    },
+    {
+      "cat": "bottle",
+      "mode": "int8",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 1.3345,
+      "ms": 15
+    },
+    {
+      "cat": "bottle",
+      "mode": "int8",
+      "path": "test/broken_small/001.png",
+      "bad": true,
+      "score": 2.5838,
+      "ms": 14.899999999441206
+    },
+    {
+      "cat": "bottle",
+      "mode": "int8",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 1.3766,
+      "ms": 15.100000000558794
+    },
+    {
+      "cat": "bottle",
+      "mode": "int8",
+      "path": "test/contamination/001.png",
+      "bad": true,
+      "score": 2.0981,
+      "ms": 15.299999999813735
+    },
+    {
+      "cat": "bottle",
+      "mode": "fp32",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.2687,
+      "ms": 19.5
+    },
+    {
+      "cat": "bottle",
+      "mode": "fp32",
+      "path": "test/broken_large/000.png",
+      "bad": true,
+      "score": 2.8598,
+      "ms": 19.200000000186265
+    },
+    {
+      "cat": "bottle",
+      "mode": "fp32",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.2344,
+      "ms": 19.799999999813735
+    },
+    {
+      "cat": "bottle",
+      "mode": "fp32",
+      "path": "test/broken_small/000.png",
+      "bad": true,
+      "score": 1.5417,
+      "ms": 19.799999999813735
+    },
+    {
+      "cat": "bottle",
+      "mode": "fp32",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 1.2569,
+      "ms": 19.40000000037253
+    },
+    {
+      "cat": "bottle",
+      "mode": "fp32",
+      "path": "test/contamination/000.png",
+      "bad": true,
+      "score": 2.6367,
+      "ms": 19.299999999813735
+    },
+    {
+      "cat": "bottle",
+      "mode": "fp32",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.2272,
+      "ms": 19.59999999962747
+    },
+    {
+      "cat": "bottle",
+      "mode": "fp32",
+      "path": "test/broken_large/001.png",
+      "bad": true,
+      "score": 2.5752,
+      "ms": 19.799999999813735
+    },
+    {
+      "cat": "bottle",
+      "mode": "fp32",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 1.2137,
+      "ms": 19.5
+    },
+    {
+      "cat": "bottle",
+      "mode": "fp32",
+      "path": "test/broken_small/001.png",
+      "bad": true,
+      "score": 2.5382,
+      "ms": 19.5
+    },
+    {
+      "cat": "bottle",
+      "mode": "fp32",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 1.2218,
+      "ms": 19.40000000037253
+    },
+    {
+      "cat": "bottle",
+      "mode": "fp32",
+      "path": "test/contamination/001.png",
+      "bad": true,
+      "score": 2.0113,
+      "ms": 19.200000000186265
+    },
+    {
+      "cat": "cable",
+      "mode": "int8",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 2.1871,
+      "ms": 15.599999999627471
+    },
+    {
+      "cat": "cable",
+      "mode": "int8",
+      "path": "test/bent_wire/000.png",
+      "bad": true,
+      "score": 2.494,
+      "ms": 14.899999999441206
+    },
+    {
+      "cat": "cable",
+      "mode": "int8",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 2.0731,
+      "ms": 16.100000000558794
+    },
+    {
+      "cat": "cable",
+      "mode": "int8",
+      "path": "test/cable_swap/000.png",
+      "bad": true,
+      "score": 2.4099,
+      "ms": 14.900000000372529
+    },
+    {
+      "cat": "cable",
+      "mode": "int8",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 2.2422,
+      "ms": 15.899999999441206
+    },
+    {
+      "cat": "cable",
+      "mode": "int8",
+      "path": "test/combined/000.png",
+      "bad": true,
+      "score": 2.8254,
+      "ms": 15.299999999813735
+    },
+    {
+      "cat": "cable",
+      "mode": "int8",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 2.033,
+      "ms": 15.700000000186265
+    },
+    {
+      "cat": "cable",
+      "mode": "int8",
+      "path": "test/cut_inner_insulation/000.png",
+      "bad": true,
+      "score": 2.5195,
+      "ms": 15.199999999254942
+    },
+    {
+      "cat": "cable",
+      "mode": "int8",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 2.0341,
+      "ms": 15.299999999813735
+    },
+    {
+      "cat": "cable",
+      "mode": "int8",
+      "path": "test/cut_outer_insulation/000.png",
+      "bad": true,
+      "score": 2.415,
+      "ms": 15.5
+    },
+    {
+      "cat": "cable",
+      "mode": "int8",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 2.2388,
+      "ms": 15.100000000558794
+    },
+    {
+      "cat": "cable",
+      "mode": "int8",
+      "path": "test/missing_cable/000.png",
+      "bad": true,
+      "score": 3.0524,
+      "ms": 15
+    },
+    {
+      "cat": "cable",
+      "mode": "fp32",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 2.0417,
+      "ms": 19.799999999813735
+    },
+    {
+      "cat": "cable",
+      "mode": "fp32",
+      "path": "test/bent_wire/000.png",
+      "bad": true,
+      "score": 2.4939,
+      "ms": 19.5
+    },
+    {
+      "cat": "cable",
+      "mode": "fp32",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 2.0338,
+      "ms": 19.299999999813735
+    },
+    {
+      "cat": "cable",
+      "mode": "fp32",
+      "path": "test/cable_swap/000.png",
+      "bad": true,
+      "score": 2.5432,
+      "ms": 19.700000000186265
+    },
+    {
+      "cat": "cable",
+      "mode": "fp32",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 2.2177,
+      "ms": 19.59999999962747
+    },
+    {
+      "cat": "cable",
+      "mode": "fp32",
+      "path": "test/combined/000.png",
+      "bad": true,
+      "score": 2.8983,
+      "ms": 19.799999999813735
+    },
+    {
+      "cat": "cable",
+      "mode": "fp32",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 2.0403,
+      "ms": 20
+    },
+    {
+      "cat": "cable",
+      "mode": "fp32",
+      "path": "test/cut_inner_insulation/000.png",
+      "bad": true,
+      "score": 2.5044,
+      "ms": 19.200000000186265
+    },
+    {
+      "cat": "cable",
+      "mode": "fp32",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 2.0139,
+      "ms": 19.5
+    },
+    {
+      "cat": "cable",
+      "mode": "fp32",
+      "path": "test/cut_outer_insulation/000.png",
+      "bad": true,
+      "score": 2.4755,
+      "ms": 19.59999999962747
+    },
+    {
+      "cat": "cable",
+      "mode": "fp32",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 2.1131,
+      "ms": 19.300000000745058
+    },
+    {
+      "cat": "cable",
+      "mode": "fp32",
+      "path": "test/missing_cable/000.png",
+      "bad": true,
+      "score": 3.0193,
+      "ms": 19.300000000745058
+    },
+    {
+      "cat": "capsule",
+      "mode": "int8",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.0063,
+      "ms": 16.700000000186265
+    },
+    {
+      "cat": "capsule",
+      "mode": "int8",
+      "path": "test/crack/000.png",
+      "bad": false,
+      "score": 1.0091,
+      "ms": 15
+    },
+    {
+      "cat": "capsule",
+      "mode": "int8",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.0087,
+      "ms": 15.200000000186265
+    },
+    {
+      "cat": "capsule",
+      "mode": "int8",
+      "path": "test/faulty_imprint/000.png",
+      "bad": false,
+      "score": 1.009,
+      "ms": 15.400000000372529
+    },
+    {
+      "cat": "capsule",
+      "mode": "int8",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 1.1981,
+      "ms": 14.799999999813735
+    },
+    {
+      "cat": "capsule",
+      "mode": "int8",
+      "path": "test/poke/000.png",
+      "bad": true,
+      "score": 1.912,
+      "ms": 15
+    },
+    {
+      "cat": "capsule",
+      "mode": "int8",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.001,
+      "ms": 16
+    },
+    {
+      "cat": "capsule",
+      "mode": "int8",
+      "path": "test/scratch/000.png",
+      "bad": false,
+      "score": 1.0303,
+      "ms": 16.399999999441206
+    },
+    {
+      "cat": "capsule",
+      "mode": "int8",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 1.0241,
+      "ms": 15.100000000558794
+    },
+    {
+      "cat": "capsule",
+      "mode": "int8",
+      "path": "test/squeeze/000.png",
+      "bad": true,
+      "score": 1.8263,
+      "ms": 15
+    },
+    {
+      "cat": "capsule",
+      "mode": "int8",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 0.9973,
+      "ms": 15.100000000558794
+    },
+    {
+      "cat": "capsule",
+      "mode": "int8",
+      "path": "test/crack/001.png",
+      "bad": true,
+      "score": 2.9358,
+      "ms": 15.099999999627471
+    },
+    {
+      "cat": "capsule",
+      "mode": "fp32",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.0711,
+      "ms": 19.399999999441206
+    },
+    {
+      "cat": "capsule",
+      "mode": "fp32",
+      "path": "test/crack/000.png",
+      "bad": false,
+      "score": 1.0514,
+      "ms": 19.399999999441206
+    },
+    {
+      "cat": "capsule",
+      "mode": "fp32",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.0055,
+      "ms": 18.700000000186265
+    },
+    {
+      "cat": "capsule",
+      "mode": "fp32",
+      "path": "test/faulty_imprint/000.png",
+      "bad": false,
+      "score": 1.0745,
+      "ms": 18.600000000558794
+    },
+    {
+      "cat": "capsule",
+      "mode": "fp32",
+      "path": "test/good/002.png",
+      "bad": true,
+      "score": 1.267,
+      "ms": 18.40000000037253
+    },
+    {
+      "cat": "capsule",
+      "mode": "fp32",
+      "path": "test/poke/000.png",
+      "bad": true,
+      "score": 1.9109,
+      "ms": 18.5
+    },
+    {
+      "cat": "capsule",
+      "mode": "fp32",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.0605,
+      "ms": 18.300000000745058
+    },
+    {
+      "cat": "capsule",
+      "mode": "fp32",
+      "path": "test/scratch/000.png",
+      "bad": false,
+      "score": 1.0957,
+      "ms": 18.5
+    },
+    {
+      "cat": "capsule",
+      "mode": "fp32",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 1.0927,
+      "ms": 18.5
+    },
+    {
+      "cat": "capsule",
+      "mode": "fp32",
+      "path": "test/squeeze/000.png",
+      "bad": true,
+      "score": 1.9592,
+      "ms": 18.399999999441206
+    },
+    {
+      "cat": "capsule",
+      "mode": "fp32",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 1.0391,
+      "ms": 18.40000000037253
+    },
+    {
+      "cat": "capsule",
+      "mode": "fp32",
+      "path": "test/crack/001.png",
+      "bad": true,
+      "score": 2.9207,
+      "ms": 18.40000000037253
+    },
+    {
+      "cat": "carpet",
+      "mode": "int8",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.2409,
+      "ms": 15.099999999627471
+    },
+    {
+      "cat": "carpet",
+      "mode": "int8",
+      "path": "test/color/000.png",
+      "bad": true,
+      "score": 3.6036,
+      "ms": 14.399999999441206
+    },
+    {
+      "cat": "carpet",
+      "mode": "int8",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.2269,
+      "ms": 15.100000000558794
+    },
+    {
+      "cat": "carpet",
+      "mode": "int8",
+      "path": "test/cut/000.png",
+      "bad": true,
+      "score": 2.0593,
+      "ms": 14.5
+    },
+    {
+      "cat": "carpet",
+      "mode": "int8",
+      "path": "test/good/002.png",
+      "bad": true,
+      "score": 1.3567,
+      "ms": 14.5
+    },
+    {
+      "cat": "carpet",
+      "mode": "int8",
+      "path": "test/hole/000.png",
+      "bad": true,
+      "score": 1.4754,
+      "ms": 15
+    },
+    {
+      "cat": "carpet",
+      "mode": "int8",
+      "path": "test/good/003.png",
+      "bad": true,
+      "score": 1.3966,
+      "ms": 14.399999999441206
+    },
+    {
+      "cat": "carpet",
+      "mode": "int8",
+      "path": "test/metal_contamination/000.png",
+      "bad": false,
+      "score": 1.178,
+      "ms": 16.600000000558794
+    },
+    {
+      "cat": "carpet",
+      "mode": "int8",
+      "path": "test/good/004.png",
+      "bad": true,
+      "score": 1.4963,
+      "ms": 14.5
+    },
+    {
+      "cat": "carpet",
+      "mode": "int8",
+      "path": "test/thread/000.png",
+      "bad": true,
+      "score": 1.7989,
+      "ms": 14.299999999813735
+    },
+    {
+      "cat": "carpet",
+      "mode": "int8",
+      "path": "test/good/005.png",
+      "bad": true,
+      "score": 1.3325,
+      "ms": 15.399999999441206
+    },
+    {
+      "cat": "carpet",
+      "mode": "int8",
+      "path": "test/color/001.png",
+      "bad": true,
+      "score": 2.1239,
+      "ms": 14.5
+    },
+    {
+      "cat": "carpet",
+      "mode": "fp32",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.1751,
+      "ms": 19.200000000186265
+    },
+    {
+      "cat": "carpet",
+      "mode": "fp32",
+      "path": "test/color/000.png",
+      "bad": true,
+      "score": 3.768,
+      "ms": 19.299999999813735
+    },
+    {
+      "cat": "carpet",
+      "mode": "fp32",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.287,
+      "ms": 19.399999999441206
+    },
+    {
+      "cat": "carpet",
+      "mode": "fp32",
+      "path": "test/cut/000.png",
+      "bad": true,
+      "score": 1.9351,
+      "ms": 19
+    },
+    {
+      "cat": "carpet",
+      "mode": "fp32",
+      "path": "test/good/002.png",
+      "bad": true,
+      "score": 1.3633,
+      "ms": 18.899999999441206
+    },
+    {
+      "cat": "carpet",
+      "mode": "fp32",
+      "path": "test/hole/000.png",
+      "bad": true,
+      "score": 1.4576,
+      "ms": 18.90000000037253
+    },
+    {
+      "cat": "carpet",
+      "mode": "fp32",
+      "path": "test/good/003.png",
+      "bad": true,
+      "score": 1.4032,
+      "ms": 18.799999999813735
+    },
+    {
+      "cat": "carpet",
+      "mode": "fp32",
+      "path": "test/metal_contamination/000.png",
+      "bad": false,
+      "score": 1.2453,
+      "ms": 18.700000000186265
+    },
+    {
+      "cat": "carpet",
+      "mode": "fp32",
+      "path": "test/good/004.png",
+      "bad": true,
+      "score": 1.4697,
+      "ms": 18.59999999962747
+    },
+    {
+      "cat": "carpet",
+      "mode": "fp32",
+      "path": "test/thread/000.png",
+      "bad": true,
+      "score": 1.762,
+      "ms": 20.200000000186265
+    },
+    {
+      "cat": "carpet",
+      "mode": "fp32",
+      "path": "test/good/005.png",
+      "bad": true,
+      "score": 1.4236,
+      "ms": 18.59999999962747
+    },
+    {
+      "cat": "carpet",
+      "mode": "fp32",
+      "path": "test/color/001.png",
+      "bad": true,
+      "score": 2.1697,
+      "ms": 18.700000000186265
+    },
+    {
+      "cat": "grid",
+      "mode": "int8",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.7683,
+      "ms": 14.600000000558794
+    },
+    {
+      "cat": "grid",
+      "mode": "int8",
+      "path": "test/bent/000.png",
+      "bad": false,
+      "score": 1.7795,
+      "ms": 14.599999999627471
+    },
+    {
+      "cat": "grid",
+      "mode": "int8",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.7366,
+      "ms": 14.600000000558794
+    },
+    {
+      "cat": "grid",
+      "mode": "int8",
+      "path": "test/broken/000.png",
+      "bad": false,
+      "score": 1.6585,
+      "ms": 14.799999999813735
+    },
+    {
+      "cat": "grid",
+      "mode": "int8",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 1.7873,
+      "ms": 14.799999999813735
+    },
+    {
+      "cat": "grid",
+      "mode": "int8",
+      "path": "test/glue/000.png",
+      "bad": false,
+      "score": 1.7237,
+      "ms": 14.399999999441206
+    },
+    {
+      "cat": "grid",
+      "mode": "int8",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.8987,
+      "ms": 14.5
+    },
+    {
+      "cat": "grid",
+      "mode": "int8",
+      "path": "test/metal_contamination/000.png",
+      "bad": false,
+      "score": 1.7764,
+      "ms": 14.599999999627471
+    },
+    {
+      "cat": "grid",
+      "mode": "int8",
+      "path": "test/good/004.png",
+      "bad": true,
+      "score": 1.9616,
+      "ms": 15
+    },
+    {
+      "cat": "grid",
+      "mode": "int8",
+      "path": "test/thread/000.png",
+      "bad": false,
+      "score": 1.8448,
+      "ms": 14.600000000558794
+    },
+    {
+      "cat": "grid",
+      "mode": "int8",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 1.8831,
+      "ms": 14.799999999813735
+    },
+    {
+      "cat": "grid",
+      "mode": "int8",
+      "path": "test/bent/001.png",
+      "bad": false,
+      "score": 1.7772,
+      "ms": 15.5
+    },
+    {
+      "cat": "grid",
+      "mode": "fp32",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.7596,
+      "ms": 18.90000000037253
+    },
+    {
+      "cat": "grid",
+      "mode": "fp32",
+      "path": "test/bent/000.png",
+      "bad": false,
+      "score": 1.7283,
+      "ms": 18.59999999962747
+    },
+    {
+      "cat": "grid",
+      "mode": "fp32",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.8282,
+      "ms": 18.59999999962747
+    },
+    {
+      "cat": "grid",
+      "mode": "fp32",
+      "path": "test/broken/000.png",
+      "bad": false,
+      "score": 1.679,
+      "ms": 19.299999999813735
+    },
+    {
+      "cat": "grid",
+      "mode": "fp32",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 1.7621,
+      "ms": 18.600000000558794
+    },
+    {
+      "cat": "grid",
+      "mode": "fp32",
+      "path": "test/glue/000.png",
+      "bad": false,
+      "score": 1.7726,
+      "ms": 19
+    },
+    {
+      "cat": "grid",
+      "mode": "fp32",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.7607,
+      "ms": 18.59999999962747
+    },
+    {
+      "cat": "grid",
+      "mode": "fp32",
+      "path": "test/metal_contamination/000.png",
+      "bad": false,
+      "score": 1.7809,
+      "ms": 19
+    },
+    {
+      "cat": "grid",
+      "mode": "fp32",
+      "path": "test/good/004.png",
+      "bad": true,
+      "score": 2.1035,
+      "ms": 18.59999999962747
+    },
+    {
+      "cat": "grid",
+      "mode": "fp32",
+      "path": "test/thread/000.png",
+      "bad": false,
+      "score": 1.8665,
+      "ms": 18.59999999962747
+    },
+    {
+      "cat": "grid",
+      "mode": "fp32",
+      "path": "test/good/005.png",
+      "bad": true,
+      "score": 1.9733,
+      "ms": 19.399999999441206
+    },
+    {
+      "cat": "grid",
+      "mode": "fp32",
+      "path": "test/bent/001.png",
+      "bad": false,
+      "score": 1.7791,
+      "ms": 18.700000000186265
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "int8",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 2.4206,
+      "ms": 15
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "int8",
+      "path": "test/crack/000.png",
+      "bad": true,
+      "score": 3.2989,
+      "ms": 14.799999999813735
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "int8",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 2.4652,
+      "ms": 15.899999999441206
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "int8",
+      "path": "test/cut/000.png",
+      "bad": false,
+      "score": 2.4497,
+      "ms": 15.799999999813735
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "int8",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 2.4411,
+      "ms": 14.700000000186265
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "int8",
+      "path": "test/hole/000.png",
+      "bad": true,
+      "score": 3.0942,
+      "ms": 15
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "int8",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 2.2767,
+      "ms": 14.900000000372529
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "int8",
+      "path": "test/print/000.png",
+      "bad": true,
+      "score": 3.2343,
+      "ms": 14.799999999813735
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "int8",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 2.287,
+      "ms": 15.299999999813735
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "int8",
+      "path": "test/crack/001.png",
+      "bad": true,
+      "score": 3.1974,
+      "ms": 16.200000000186265
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "int8",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 2.4907,
+      "ms": 16.700000000186265
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "int8",
+      "path": "test/cut/001.png",
+      "bad": false,
+      "score": 2.5592,
+      "ms": 15.700000000186265
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "fp32",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 2.4756,
+      "ms": 18.800000000745058
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "fp32",
+      "path": "test/crack/000.png",
+      "bad": true,
+      "score": 3.4455,
+      "ms": 19
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "fp32",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 2.3593,
+      "ms": 18.5
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "fp32",
+      "path": "test/cut/000.png",
+      "bad": false,
+      "score": 2.3928,
+      "ms": 18.600000000558794
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "fp32",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 2.5512,
+      "ms": 18.700000000186265
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "fp32",
+      "path": "test/hole/000.png",
+      "bad": true,
+      "score": 3.0248,
+      "ms": 18.799999999813735
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "fp32",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 2.3018,
+      "ms": 18.40000000037253
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "fp32",
+      "path": "test/print/000.png",
+      "bad": true,
+      "score": 3.4815,
+      "ms": 18.600000000558794
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "fp32",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 2.3071,
+      "ms": 18.600000000558794
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "fp32",
+      "path": "test/crack/001.png",
+      "bad": true,
+      "score": 3.1899,
+      "ms": 18.600000000558794
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "fp32",
+      "path": "test/good/005.png",
+      "bad": true,
+      "score": 2.5895,
+      "ms": 18.5
+    },
+    {
+      "cat": "hazelnut",
+      "mode": "fp32",
+      "path": "test/cut/001.png",
+      "bad": false,
+      "score": 2.5097,
+      "ms": 18.59999999962747
+    },
+    {
+      "cat": "leather",
+      "mode": "int8",
+      "path": "test/good/000.png",
+      "bad": true,
+      "score": 1.2787,
+      "ms": 15.599999999627471
+    },
+    {
+      "cat": "leather",
+      "mode": "int8",
+      "path": "test/color/000.png",
+      "bad": true,
+      "score": 2.4185,
+      "ms": 14.700000000186265
+    },
+    {
+      "cat": "leather",
+      "mode": "int8",
+      "path": "test/good/001.png",
+      "bad": true,
+      "score": 1.2626,
+      "ms": 14.700000000186265
+    },
+    {
+      "cat": "leather",
+      "mode": "int8",
+      "path": "test/cut/000.png",
+      "bad": true,
+      "score": 2.4247,
+      "ms": 14.599999999627471
+    },
+    {
+      "cat": "leather",
+      "mode": "int8",
+      "path": "test/good/002.png",
+      "bad": true,
+      "score": 1.2073,
+      "ms": 14.5
+    },
+    {
+      "cat": "leather",
+      "mode": "int8",
+      "path": "test/fold/000.png",
+      "bad": true,
+      "score": 2.946,
+      "ms": 14.600000000558794
+    },
+    {
+      "cat": "leather",
+      "mode": "int8",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.1673,
+      "ms": 14.799999999813735
+    },
+    {
+      "cat": "leather",
+      "mode": "int8",
+      "path": "test/glue/000.png",
+      "bad": true,
+      "score": 4.2012,
+      "ms": 16.200000000186265
+    },
+    {
+      "cat": "leather",
+      "mode": "int8",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 1.1717,
+      "ms": 16.299999999813735
+    },
+    {
+      "cat": "leather",
+      "mode": "int8",
+      "path": "test/poke/000.png",
+      "bad": true,
+      "score": 2.4322,
+      "ms": 15.300000000745058
+    },
+    {
+      "cat": "leather",
+      "mode": "int8",
+      "path": "test/good/005.png",
+      "bad": true,
+      "score": 1.2101,
+      "ms": 15.899999999441206
+    },
+    {
+      "cat": "leather",
+      "mode": "int8",
+      "path": "test/color/001.png",
+      "bad": true,
+      "score": 1.8455,
+      "ms": 14.900000000372529
+    },
+    {
+      "cat": "leather",
+      "mode": "fp32",
+      "path": "test/good/000.png",
+      "bad": true,
+      "score": 1.2729,
+      "ms": 19.40000000037253
+    },
+    {
+      "cat": "leather",
+      "mode": "fp32",
+      "path": "test/color/000.png",
+      "bad": true,
+      "score": 2.4398,
+      "ms": 18.59999999962747
+    },
+    {
+      "cat": "leather",
+      "mode": "fp32",
+      "path": "test/good/001.png",
+      "bad": true,
+      "score": 1.303,
+      "ms": 18.5
+    },
+    {
+      "cat": "leather",
+      "mode": "fp32",
+      "path": "test/cut/000.png",
+      "bad": true,
+      "score": 2.3631,
+      "ms": 18.59999999962747
+    },
+    {
+      "cat": "leather",
+      "mode": "fp32",
+      "path": "test/good/002.png",
+      "bad": true,
+      "score": 1.1645,
+      "ms": 19
+    },
+    {
+      "cat": "leather",
+      "mode": "fp32",
+      "path": "test/fold/000.png",
+      "bad": true,
+      "score": 2.9568,
+      "ms": 18.399999999441206
+    },
+    {
+      "cat": "leather",
+      "mode": "fp32",
+      "path": "test/good/003.png",
+      "bad": true,
+      "score": 1.2383,
+      "ms": 18.5
+    },
+    {
+      "cat": "leather",
+      "mode": "fp32",
+      "path": "test/glue/000.png",
+      "bad": true,
+      "score": 4.915,
+      "ms": 18.59999999962747
+    },
+    {
+      "cat": "leather",
+      "mode": "fp32",
+      "path": "test/good/004.png",
+      "bad": true,
+      "score": 1.1361,
+      "ms": 18.5
+    },
+    {
+      "cat": "leather",
+      "mode": "fp32",
+      "path": "test/poke/000.png",
+      "bad": true,
+      "score": 2.4567,
+      "ms": 18.700000000186265
+    },
+    {
+      "cat": "leather",
+      "mode": "fp32",
+      "path": "test/good/005.png",
+      "bad": true,
+      "score": 1.3149,
+      "ms": 18.700000000186265
+    },
+    {
+      "cat": "leather",
+      "mode": "fp32",
+      "path": "test/color/001.png",
+      "bad": true,
+      "score": 1.8905,
+      "ms": 18.5
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "int8",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.9925,
+      "ms": 14.700000000186265
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "int8",
+      "path": "test/bent/000.png",
+      "bad": true,
+      "score": 2.7056,
+      "ms": 14.900000000372529
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "int8",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 2.0175,
+      "ms": 14.700000000186265
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "int8",
+      "path": "test/color/000.png",
+      "bad": true,
+      "score": 2.1766,
+      "ms": 15.699999999254942
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "int8",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 2.0493,
+      "ms": 14.5
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "int8",
+      "path": "test/flip/000.png",
+      "bad": true,
+      "score": 2.4976,
+      "ms": 15
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "int8",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.8762,
+      "ms": 15
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "int8",
+      "path": "test/scratch/000.png",
+      "bad": false,
+      "score": 1.9983,
+      "ms": 14.5
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "int8",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 2.0372,
+      "ms": 14.700000000186265
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "int8",
+      "path": "test/bent/001.png",
+      "bad": true,
+      "score": 2.1579,
+      "ms": 14.599999999627471
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "int8",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 2.0286,
+      "ms": 14.599999999627471
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "int8",
+      "path": "test/color/001.png",
+      "bad": false,
+      "score": 1.9962,
+      "ms": 14.599999999627471
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "fp32",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.9552,
+      "ms": 18.59999999962747
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "fp32",
+      "path": "test/bent/000.png",
+      "bad": true,
+      "score": 2.568,
+      "ms": 18.5
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "fp32",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.8691,
+      "ms": 18.59999999962747
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "fp32",
+      "path": "test/color/000.png",
+      "bad": true,
+      "score": 2.1624,
+      "ms": 18.5
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "fp32",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 2.1146,
+      "ms": 18.5
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "fp32",
+      "path": "test/flip/000.png",
+      "bad": true,
+      "score": 2.4623,
+      "ms": 18.59999999962747
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "fp32",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.8381,
+      "ms": 18.5
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "fp32",
+      "path": "test/scratch/000.png",
+      "bad": false,
+      "score": 2.028,
+      "ms": 18.59999999962747
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "fp32",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 1.9944,
+      "ms": 18.700000000186265
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "fp32",
+      "path": "test/bent/001.png",
+      "bad": false,
+      "score": 2.1185,
+      "ms": 18.399999999441206
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "fp32",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 2.1041,
+      "ms": 18.700000000186265
+    },
+    {
+      "cat": "metal_nut",
+      "mode": "fp32",
+      "path": "test/color/001.png",
+      "bad": false,
+      "score": 1.9537,
+      "ms": 18.700000000186265
+    },
+    {
+      "cat": "pill",
+      "mode": "int8",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.5459,
+      "ms": 15
+    },
+    {
+      "cat": "pill",
+      "mode": "int8",
+      "path": "test/color/000.png",
+      "bad": false,
+      "score": 1.7134,
+      "ms": 15.5
+    },
+    {
+      "cat": "pill",
+      "mode": "int8",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.5173,
+      "ms": 15.200000000186265
+    },
+    {
+      "cat": "pill",
+      "mode": "int8",
+      "path": "test/combined/000.png",
+      "bad": true,
+      "score": 1.8152,
+      "ms": 14.900000000372529
+    },
+    {
+      "cat": "pill",
+      "mode": "int8",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 1.551,
+      "ms": 15.400000000372529
+    },
+    {
+      "cat": "pill",
+      "mode": "int8",
+      "path": "test/contamination/000.png",
+      "bad": false,
+      "score": 1.6385,
+      "ms": 14.399999999441206
+    },
+    {
+      "cat": "pill",
+      "mode": "int8",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.655,
+      "ms": 14.600000000558794
+    },
+    {
+      "cat": "pill",
+      "mode": "int8",
+      "path": "test/crack/000.png",
+      "bad": false,
+      "score": 1.6206,
+      "ms": 14.799999999813735
+    },
+    {
+      "cat": "pill",
+      "mode": "int8",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 1.6096,
+      "ms": 14.5
+    },
+    {
+      "cat": "pill",
+      "mode": "int8",
+      "path": "test/faulty_imprint/000.png",
+      "bad": true,
+      "score": 1.7749,
+      "ms": 15.400000000372529
+    },
+    {
+      "cat": "pill",
+      "mode": "int8",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 1.6393,
+      "ms": 14.400000000372529
+    },
+    {
+      "cat": "pill",
+      "mode": "int8",
+      "path": "test/pill_type/000.png",
+      "bad": true,
+      "score": 2.6822,
+      "ms": 15
+    },
+    {
+      "cat": "pill",
+      "mode": "fp32",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.5392,
+      "ms": 19
+    },
+    {
+      "cat": "pill",
+      "mode": "fp32",
+      "path": "test/color/000.png",
+      "bad": false,
+      "score": 1.5957,
+      "ms": 18.899999999441206
+    },
+    {
+      "cat": "pill",
+      "mode": "fp32",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.5351,
+      "ms": 18.5
+    },
+    {
+      "cat": "pill",
+      "mode": "fp32",
+      "path": "test/combined/000.png",
+      "bad": true,
+      "score": 1.9142,
+      "ms": 18.799999999813735
+    },
+    {
+      "cat": "pill",
+      "mode": "fp32",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 1.6374,
+      "ms": 18.700000000186265
+    },
+    {
+      "cat": "pill",
+      "mode": "fp32",
+      "path": "test/contamination/000.png",
+      "bad": false,
+      "score": 1.5124,
+      "ms": 18.5
+    },
+    {
+      "cat": "pill",
+      "mode": "fp32",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.5963,
+      "ms": 19.200000000186265
+    },
+    {
+      "cat": "pill",
+      "mode": "fp32",
+      "path": "test/crack/000.png",
+      "bad": false,
+      "score": 1.6188,
+      "ms": 18.799999999813735
+    },
+    {
+      "cat": "pill",
+      "mode": "fp32",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 1.5268,
+      "ms": 19.299999999813735
+    },
+    {
+      "cat": "pill",
+      "mode": "fp32",
+      "path": "test/faulty_imprint/000.png",
+      "bad": false,
+      "score": 1.6627,
+      "ms": 20
+    },
+    {
+      "cat": "pill",
+      "mode": "fp32",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 1.5359,
+      "ms": 18.299999999813735
+    },
+    {
+      "cat": "pill",
+      "mode": "fp32",
+      "path": "test/pill_type/000.png",
+      "bad": true,
+      "score": 2.8282,
+      "ms": 18.799999999813735
+    },
+    {
+      "cat": "screw",
+      "mode": "int8",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.9355,
+      "ms": 14.5
+    },
+    {
+      "cat": "screw",
+      "mode": "int8",
+      "path": "test/manipulated_front/000.png",
+      "bad": false,
+      "score": 2.0066,
+      "ms": 14.5
+    },
+    {
+      "cat": "screw",
+      "mode": "int8",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 2.0616,
+      "ms": 14.700000000186265
+    },
+    {
+      "cat": "screw",
+      "mode": "int8",
+      "path": "test/scratch_head/000.png",
+      "bad": false,
+      "score": 2.02,
+      "ms": 15.100000000558794
+    },
+    {
+      "cat": "screw",
+      "mode": "int8",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 2.0462,
+      "ms": 14.5
+    },
+    {
+      "cat": "screw",
+      "mode": "int8",
+      "path": "test/scratch_neck/000.png",
+      "bad": false,
+      "score": 2.0564,
+      "ms": 14.700000000186265
+    },
+    {
+      "cat": "screw",
+      "mode": "int8",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.9284,
+      "ms": 14.700000000186265
+    },
+    {
+      "cat": "screw",
+      "mode": "int8",
+      "path": "test/thread_side/000.png",
+      "bad": false,
+      "score": 1.9056,
+      "ms": 14.699999999254942
+    },
+    {
+      "cat": "screw",
+      "mode": "int8",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 1.9637,
+      "ms": 14.700000000186265
+    },
+    {
+      "cat": "screw",
+      "mode": "int8",
+      "path": "test/thread_top/000.png",
+      "bad": true,
+      "score": 2.1312,
+      "ms": 14.799999999813735
+    },
+    {
+      "cat": "screw",
+      "mode": "int8",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 2.0663,
+      "ms": 14.5
+    },
+    {
+      "cat": "screw",
+      "mode": "int8",
+      "path": "test/manipulated_front/001.png",
+      "bad": false,
+      "score": 2.0237,
+      "ms": 14.599999999627471
+    },
+    {
+      "cat": "screw",
+      "mode": "fp32",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 2.1405,
+      "ms": 18.40000000037253
+    },
+    {
+      "cat": "screw",
+      "mode": "fp32",
+      "path": "test/manipulated_front/000.png",
+      "bad": false,
+      "score": 1.966,
+      "ms": 19.199999999254942
+    },
+    {
+      "cat": "screw",
+      "mode": "fp32",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.9221,
+      "ms": 20
+    },
+    {
+      "cat": "screw",
+      "mode": "fp32",
+      "path": "test/scratch_head/000.png",
+      "bad": true,
+      "score": 2.228,
+      "ms": 20
+    },
+    {
+      "cat": "screw",
+      "mode": "fp32",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 2.0969,
+      "ms": 20.799999999813735
+    },
+    {
+      "cat": "screw",
+      "mode": "fp32",
+      "path": "test/scratch_neck/000.png",
+      "bad": false,
+      "score": 2.1161,
+      "ms": 18.5
+    },
+    {
+      "cat": "screw",
+      "mode": "fp32",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.9079,
+      "ms": 20.90000000037253
+    },
+    {
+      "cat": "screw",
+      "mode": "fp32",
+      "path": "test/thread_side/000.png",
+      "bad": false,
+      "score": 2.1794,
+      "ms": 20
+    },
+    {
+      "cat": "screw",
+      "mode": "fp32",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 1.8889,
+      "ms": 18.59999999962747
+    },
+    {
+      "cat": "screw",
+      "mode": "fp32",
+      "path": "test/thread_top/000.png",
+      "bad": false,
+      "score": 1.9514,
+      "ms": 18.40000000037253
+    },
+    {
+      "cat": "screw",
+      "mode": "fp32",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 2.131,
+      "ms": 18.5
+    },
+    {
+      "cat": "screw",
+      "mode": "fp32",
+      "path": "test/manipulated_front/001.png",
+      "bad": true,
+      "score": 2.3625,
+      "ms": 18.5
+    },
+    {
+      "cat": "tile",
+      "mode": "int8",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.3071,
+      "ms": 14.799999999813735
+    },
+    {
+      "cat": "tile",
+      "mode": "int8",
+      "path": "test/crack/000.png",
+      "bad": true,
+      "score": 2.4918,
+      "ms": 14.5
+    },
+    {
+      "cat": "tile",
+      "mode": "int8",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.3603,
+      "ms": 14.599999999627471
+    },
+    {
+      "cat": "tile",
+      "mode": "int8",
+      "path": "test/glue_strip/000.png",
+      "bad": true,
+      "score": 2.0985,
+      "ms": 14.700000000186265
+    },
+    {
+      "cat": "tile",
+      "mode": "int8",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 1.3746,
+      "ms": 14.699999999254942
+    },
+    {
+      "cat": "tile",
+      "mode": "int8",
+      "path": "test/gray_stroke/000.png",
+      "bad": true,
+      "score": 1.6347,
+      "ms": 15.700000000186265
+    },
+    {
+      "cat": "tile",
+      "mode": "int8",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.3696,
+      "ms": 14.900000000372529
+    },
+    {
+      "cat": "tile",
+      "mode": "int8",
+      "path": "test/oil/000.png",
+      "bad": true,
+      "score": 2.1568,
+      "ms": 15.900000000372529
+    },
+    {
+      "cat": "tile",
+      "mode": "int8",
+      "path": "test/good/004.png",
+      "bad": true,
+      "score": 1.5612,
+      "ms": 15.199999999254942
+    },
+    {
+      "cat": "tile",
+      "mode": "int8",
+      "path": "test/rough/000.png",
+      "bad": false,
+      "score": 1.4784,
+      "ms": 16.299999999813735
+    },
+    {
+      "cat": "tile",
+      "mode": "int8",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 1.446,
+      "ms": 14.600000000558794
+    },
+    {
+      "cat": "tile",
+      "mode": "int8",
+      "path": "test/crack/001.png",
+      "bad": true,
+      "score": 1.8639,
+      "ms": 14.900000000372529
+    },
+    {
+      "cat": "tile",
+      "mode": "fp32",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.3326,
+      "ms": 19
+    },
+    {
+      "cat": "tile",
+      "mode": "fp32",
+      "path": "test/crack/000.png",
+      "bad": true,
+      "score": 2.6069,
+      "ms": 19
+    },
+    {
+      "cat": "tile",
+      "mode": "fp32",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.3685,
+      "ms": 19.5
+    },
+    {
+      "cat": "tile",
+      "mode": "fp32",
+      "path": "test/glue_strip/000.png",
+      "bad": true,
+      "score": 2.08,
+      "ms": 19.300000000745058
+    },
+    {
+      "cat": "tile",
+      "mode": "fp32",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 1.4137,
+      "ms": 19.09999999962747
+    },
+    {
+      "cat": "tile",
+      "mode": "fp32",
+      "path": "test/gray_stroke/000.png",
+      "bad": true,
+      "score": 1.6887,
+      "ms": 18.700000000186265
+    },
+    {
+      "cat": "tile",
+      "mode": "fp32",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.3367,
+      "ms": 18.59999999962747
+    },
+    {
+      "cat": "tile",
+      "mode": "fp32",
+      "path": "test/oil/000.png",
+      "bad": true,
+      "score": 2.1604,
+      "ms": 18.700000000186265
+    },
+    {
+      "cat": "tile",
+      "mode": "fp32",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 1.4417,
+      "ms": 19.700000000186265
+    },
+    {
+      "cat": "tile",
+      "mode": "fp32",
+      "path": "test/rough/000.png",
+      "bad": false,
+      "score": 1.4308,
+      "ms": 18.700000000186265
+    },
+    {
+      "cat": "tile",
+      "mode": "fp32",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 1.4187,
+      "ms": 19.5
+    },
+    {
+      "cat": "tile",
+      "mode": "fp32",
+      "path": "test/crack/001.png",
+      "bad": true,
+      "score": 1.8473,
+      "ms": 18.699999999254942
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "int8",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.2621,
+      "ms": 15.400000000372529
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "int8",
+      "path": "test/defective/000.png",
+      "bad": true,
+      "score": 1.9936,
+      "ms": 15
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "int8",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.3998,
+      "ms": 14.900000000372529
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "int8",
+      "path": "test/defective/001.png",
+      "bad": false,
+      "score": 1.4371,
+      "ms": 15.100000000558794
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "int8",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 1.2274,
+      "ms": 14.900000000372529
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "int8",
+      "path": "test/defective/002.png",
+      "bad": true,
+      "score": 1.6032,
+      "ms": 14.900000000372529
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "int8",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.2485,
+      "ms": 15
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "int8",
+      "path": "test/defective/003.png",
+      "bad": false,
+      "score": 1.2769,
+      "ms": 15
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "int8",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 1.2491,
+      "ms": 15.099999999627471
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "int8",
+      "path": "test/defective/004.png",
+      "bad": false,
+      "score": 1.3108,
+      "ms": 15.700000000186265
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "int8",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 1.2597,
+      "ms": 15
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "int8",
+      "path": "test/defective/005.png",
+      "bad": true,
+      "score": 2.0574,
+      "ms": 15.099999999627471
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "fp32",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.3447,
+      "ms": 19.09999999962747
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "fp32",
+      "path": "test/defective/000.png",
+      "bad": true,
+      "score": 2.0889,
+      "ms": 19.100000000558794
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "fp32",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.3916,
+      "ms": 19
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "fp32",
+      "path": "test/defective/001.png",
+      "bad": false,
+      "score": 1.3836,
+      "ms": 19
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "fp32",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 1.4246,
+      "ms": 19
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "fp32",
+      "path": "test/defective/002.png",
+      "bad": false,
+      "score": 1.4031,
+      "ms": 19.100000000558794
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "fp32",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.3826,
+      "ms": 19
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "fp32",
+      "path": "test/defective/003.png",
+      "bad": false,
+      "score": 1.4139,
+      "ms": 19
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "fp32",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 1.2459,
+      "ms": 19
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "fp32",
+      "path": "test/defective/004.png",
+      "bad": false,
+      "score": 1.4243,
+      "ms": 18.800000000745058
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "fp32",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 1.3132,
+      "ms": 19
+    },
+    {
+      "cat": "toothbrush",
+      "mode": "fp32",
+      "path": "test/defective/005.png",
+      "bad": true,
+      "score": 2.0623,
+      "ms": 19
+    },
+    {
+      "cat": "transistor",
+      "mode": "int8",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.6851,
+      "ms": 15.5
+    },
+    {
+      "cat": "transistor",
+      "mode": "int8",
+      "path": "test/bent_lead/000.png",
+      "bad": true,
+      "score": 1.7456,
+      "ms": 15.599999999627471
+    },
+    {
+      "cat": "transistor",
+      "mode": "int8",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.6833,
+      "ms": 15.400000000372529
+    },
+    {
+      "cat": "transistor",
+      "mode": "int8",
+      "path": "test/cut_lead/000.png",
+      "bad": true,
+      "score": 1.9225,
+      "ms": 20.600000000558794
+    },
+    {
+      "cat": "transistor",
+      "mode": "int8",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 1.7022,
+      "ms": 20.5
+    },
+    {
+      "cat": "transistor",
+      "mode": "int8",
+      "path": "test/damaged_case/000.png",
+      "bad": true,
+      "score": 1.7709,
+      "ms": 21.40000000037253
+    },
+    {
+      "cat": "transistor",
+      "mode": "int8",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.5312,
+      "ms": 20.100000000558794
+    },
+    {
+      "cat": "transistor",
+      "mode": "int8",
+      "path": "test/misplaced/000.png",
+      "bad": true,
+      "score": 2.0278,
+      "ms": 20.59999999962747
+    },
+    {
+      "cat": "transistor",
+      "mode": "int8",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 1.5918,
+      "ms": 20.5
+    },
+    {
+      "cat": "transistor",
+      "mode": "int8",
+      "path": "test/bent_lead/001.png",
+      "bad": true,
+      "score": 2.0132,
+      "ms": 20.5
+    },
+    {
+      "cat": "transistor",
+      "mode": "int8",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 1.6437,
+      "ms": 20.40000000037253
+    },
+    {
+      "cat": "transistor",
+      "mode": "int8",
+      "path": "test/cut_lead/001.png",
+      "bad": true,
+      "score": 1.8228,
+      "ms": 20.40000000037253
+    },
+    {
+      "cat": "transistor",
+      "mode": "fp32",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.6784,
+      "ms": 31.600000000558794
+    },
+    {
+      "cat": "transistor",
+      "mode": "fp32",
+      "path": "test/bent_lead/000.png",
+      "bad": true,
+      "score": 1.7625,
+      "ms": 31.700000000186265
+    },
+    {
+      "cat": "transistor",
+      "mode": "fp32",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.7143,
+      "ms": 31.5
+    },
+    {
+      "cat": "transistor",
+      "mode": "fp32",
+      "path": "test/cut_lead/000.png",
+      "bad": true,
+      "score": 2.0217,
+      "ms": 31.5
+    },
+    {
+      "cat": "transistor",
+      "mode": "fp32",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 1.655,
+      "ms": 31.59999999962747
+    },
+    {
+      "cat": "transistor",
+      "mode": "fp32",
+      "path": "test/damaged_case/000.png",
+      "bad": true,
+      "score": 1.772,
+      "ms": 31.59999999962747
+    },
+    {
+      "cat": "transistor",
+      "mode": "fp32",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.6935,
+      "ms": 31.5
+    },
+    {
+      "cat": "transistor",
+      "mode": "fp32",
+      "path": "test/misplaced/000.png",
+      "bad": true,
+      "score": 2.0812,
+      "ms": 31.40000000037253
+    },
+    {
+      "cat": "transistor",
+      "mode": "fp32",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 1.6136,
+      "ms": 31.40000000037253
+    },
+    {
+      "cat": "transistor",
+      "mode": "fp32",
+      "path": "test/bent_lead/001.png",
+      "bad": true,
+      "score": 2.0509,
+      "ms": 31.40000000037253
+    },
+    {
+      "cat": "transistor",
+      "mode": "fp32",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 1.5889,
+      "ms": 31.700000000186265
+    },
+    {
+      "cat": "transistor",
+      "mode": "fp32",
+      "path": "test/cut_lead/001.png",
+      "bad": true,
+      "score": 1.8563,
+      "ms": 31.90000000037253
+    },
+    {
+      "cat": "wood",
+      "mode": "int8",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.6263,
+      "ms": 20.40000000037253
+    },
+    {
+      "cat": "wood",
+      "mode": "int8",
+      "path": "test/color/000.png",
+      "bad": true,
+      "score": 2.3266,
+      "ms": 20.40000000037253
+    },
+    {
+      "cat": "wood",
+      "mode": "int8",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.6251,
+      "ms": 20.5
+    },
+    {
+      "cat": "wood",
+      "mode": "int8",
+      "path": "test/combined/000.png",
+      "bad": true,
+      "score": 2.4292,
+      "ms": 21.199999999254942
+    },
+    {
+      "cat": "wood",
+      "mode": "int8",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 1.6842,
+      "ms": 20.59999999962747
+    },
+    {
+      "cat": "wood",
+      "mode": "int8",
+      "path": "test/hole/000.png",
+      "bad": true,
+      "score": 2.6247,
+      "ms": 20.5
+    },
+    {
+      "cat": "wood",
+      "mode": "int8",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.4656,
+      "ms": 20.5
+    },
+    {
+      "cat": "wood",
+      "mode": "int8",
+      "path": "test/liquid/000.png",
+      "bad": true,
+      "score": 2.0305,
+      "ms": 20.5
+    },
+    {
+      "cat": "wood",
+      "mode": "int8",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 1.4864,
+      "ms": 20.799999999813735
+    },
+    {
+      "cat": "wood",
+      "mode": "int8",
+      "path": "test/scratch/000.png",
+      "bad": true,
+      "score": 1.8481,
+      "ms": 20.600000000558794
+    },
+    {
+      "cat": "wood",
+      "mode": "int8",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 1.5036,
+      "ms": 20.300000000745058
+    },
+    {
+      "cat": "wood",
+      "mode": "int8",
+      "path": "test/color/001.png",
+      "bad": true,
+      "score": 2.8792,
+      "ms": 20.40000000037253
+    },
+    {
+      "cat": "wood",
+      "mode": "fp32",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.5606,
+      "ms": 31.299999999813735
+    },
+    {
+      "cat": "wood",
+      "mode": "fp32",
+      "path": "test/color/000.png",
+      "bad": true,
+      "score": 2.3256,
+      "ms": 31.300000000745058
+    },
+    {
+      "cat": "wood",
+      "mode": "fp32",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.5801,
+      "ms": 18.299999999813735
+    },
+    {
+      "cat": "wood",
+      "mode": "fp32",
+      "path": "test/combined/000.png",
+      "bad": true,
+      "score": 2.8024,
+      "ms": 18.40000000037253
+    },
+    {
+      "cat": "wood",
+      "mode": "fp32",
+      "path": "test/good/002.png",
+      "bad": true,
+      "score": 1.8056,
+      "ms": 18.5
+    },
+    {
+      "cat": "wood",
+      "mode": "fp32",
+      "path": "test/hole/000.png",
+      "bad": true,
+      "score": 2.8019,
+      "ms": 18.299999999813735
+    },
+    {
+      "cat": "wood",
+      "mode": "fp32",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.4494,
+      "ms": 18.899999999441206
+    },
+    {
+      "cat": "wood",
+      "mode": "fp32",
+      "path": "test/liquid/000.png",
+      "bad": true,
+      "score": 1.9764,
+      "ms": 18.299999999813735
+    },
+    {
+      "cat": "wood",
+      "mode": "fp32",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 1.558,
+      "ms": 18.40000000037253
+    },
+    {
+      "cat": "wood",
+      "mode": "fp32",
+      "path": "test/scratch/000.png",
+      "bad": true,
+      "score": 1.7547,
+      "ms": 18.800000000745058
+    },
+    {
+      "cat": "wood",
+      "mode": "fp32",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 1.5091,
+      "ms": 18.5
+    },
+    {
+      "cat": "wood",
+      "mode": "fp32",
+      "path": "test/color/001.png",
+      "bad": true,
+      "score": 2.9078,
+      "ms": 18.5
+    },
+    {
+      "cat": "zipper",
+      "mode": "int8",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.2427,
+      "ms": 14.5
+    },
+    {
+      "cat": "zipper",
+      "mode": "int8",
+      "path": "test/broken_teeth/000.png",
+      "bad": true,
+      "score": 1.3409,
+      "ms": 14.5
+    },
+    {
+      "cat": "zipper",
+      "mode": "int8",
+      "path": "test/good/001.png",
+      "bad": false,
+      "score": 1.282,
+      "ms": 15.599999999627471
+    },
+    {
+      "cat": "zipper",
+      "mode": "int8",
+      "path": "test/combined/000.png",
+      "bad": true,
+      "score": 1.8997,
+      "ms": 16.799999999813735
+    },
+    {
+      "cat": "zipper",
+      "mode": "int8",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 1.2852,
+      "ms": 16
+    },
+    {
+      "cat": "zipper",
+      "mode": "int8",
+      "path": "test/fabric_border/000.png",
+      "bad": true,
+      "score": 1.8823,
+      "ms": 14.900000000372529
+    },
+    {
+      "cat": "zipper",
+      "mode": "int8",
+      "path": "test/good/003.png",
+      "bad": true,
+      "score": 1.3125,
+      "ms": 14.600000000558794
+    },
+    {
+      "cat": "zipper",
+      "mode": "int8",
+      "path": "test/fabric_interior/000.png",
+      "bad": true,
+      "score": 1.8153,
+      "ms": 15.5
+    },
+    {
+      "cat": "zipper",
+      "mode": "int8",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 1.2771,
+      "ms": 20.199999999254942
+    },
+    {
+      "cat": "zipper",
+      "mode": "int8",
+      "path": "test/rough/000.png",
+      "bad": true,
+      "score": 1.8568,
+      "ms": 18
+    },
+    {
+      "cat": "zipper",
+      "mode": "int8",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 1.2546,
+      "ms": 14.900000000372529
+    },
+    {
+      "cat": "zipper",
+      "mode": "int8",
+      "path": "test/split_teeth/000.png",
+      "bad": false,
+      "score": 1.2826,
+      "ms": 15.599999999627471
+    },
+    {
+      "cat": "zipper",
+      "mode": "fp32",
+      "path": "test/good/000.png",
+      "bad": false,
+      "score": 1.2361,
+      "ms": 24.100000000558794
+    },
+    {
+      "cat": "zipper",
+      "mode": "fp32",
+      "path": "test/broken_teeth/000.png",
+      "bad": false,
+      "score": 1.2598,
+      "ms": 22.100000000558794
+    },
+    {
+      "cat": "zipper",
+      "mode": "fp32",
+      "path": "test/good/001.png",
+      "bad": true,
+      "score": 1.3076,
+      "ms": 20.299999999813735
+    },
+    {
+      "cat": "zipper",
+      "mode": "fp32",
+      "path": "test/combined/000.png",
+      "bad": true,
+      "score": 1.9477,
+      "ms": 22.59999999962747
+    },
+    {
+      "cat": "zipper",
+      "mode": "fp32",
+      "path": "test/good/002.png",
+      "bad": false,
+      "score": 1.1738,
+      "ms": 21.40000000037253
+    },
+    {
+      "cat": "zipper",
+      "mode": "fp32",
+      "path": "test/fabric_border/000.png",
+      "bad": true,
+      "score": 1.8492,
+      "ms": 19.299999999813735
+    },
+    {
+      "cat": "zipper",
+      "mode": "fp32",
+      "path": "test/good/003.png",
+      "bad": false,
+      "score": 1.2071,
+      "ms": 19.399999999441206
+    },
+    {
+      "cat": "zipper",
+      "mode": "fp32",
+      "path": "test/fabric_interior/000.png",
+      "bad": true,
+      "score": 1.7486,
+      "ms": 19.399999999441206
+    },
+    {
+      "cat": "zipper",
+      "mode": "fp32",
+      "path": "test/good/004.png",
+      "bad": false,
+      "score": 1.1884,
+      "ms": 18.90000000037253
+    },
+    {
+      "cat": "zipper",
+      "mode": "fp32",
+      "path": "test/rough/000.png",
+      "bad": true,
+      "score": 1.7694,
+      "ms": 21.200000000186265
+    },
+    {
+      "cat": "zipper",
+      "mode": "fp32",
+      "path": "test/good/005.png",
+      "bad": false,
+      "score": 1.1973,
+      "ms": 19.5
+    },
+    {
+      "cat": "zipper",
+      "mode": "fp32",
+      "path": "test/split_teeth/000.png",
+      "bad": false,
+      "score": 1.2838,
+      "ms": 19.09999999962747
+    }
+  ]
+}

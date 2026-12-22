@@ -5,7 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
-from flask import Flask, abort, render_template, request
+from flask import Flask, abort, render_template, request, send_from_directory
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 from shared.images import tensor
@@ -69,8 +69,23 @@ def analyze(im, suffix):
     return png(preview), rows
 
 
+SITE = Path("artifacts/site").resolve()
+
+
+@app.get("/<path:asset>")
+def static_demo(asset):
+    return send_from_directory(SITE, asset)
+
+
+@app.route("/compare", methods=["GET", "POST"])
 @app.route("/", methods=["GET", "POST"])
 def index():
+    if (
+        request.path == "/"
+        and request.method == "GET"
+        and (SITE / "index.html").exists()
+    ):
+        return static_demo("index.html")
     samples = {k: Path("data/mvtec/bottle/test") / k / "000.png" for k in SAMPLES}
     available = {k: v for k, v in SAMPLES.items() if samples[k].is_file()}
     suffix = request.form.get("precision", "")

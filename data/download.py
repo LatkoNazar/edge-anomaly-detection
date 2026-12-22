@@ -5,7 +5,6 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.request import urlopen
 
 base = "https://huggingface.co/datasets/Voxel51/mvtec-ad/resolve/30a183a3b96e3aef953f230784b123b719b09d97/"
 
@@ -21,7 +20,7 @@ def download(pair):
             "curl",
             "-fsSL",
             "--retry",
-            "4",
+            "7",
             "--max-time",
             "100",
             base + src,
@@ -36,7 +35,11 @@ def download(pair):
 def main(category):
     root = Path("data/mvtec") / category
     files = {}
-    for s in json.load(urlopen(base + "samples.json", timeout=30))["samples"]:
+    for s in json.loads(
+        subprocess.check_output(
+            ["curl", "-fsSL", "--retry", "7", base + "samples.json"]
+        )
+    )["samples"]:
         if s["category"]["label"] != category:
             continue
         defect = s["defect"]["label"]
@@ -48,7 +51,7 @@ def main(category):
             ]["mask_path"]
     if not files or (category == "bottle" and len(files) != 355):
         raise ValueError(len(files))
-    with ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(10) as pool:
         list(pool.map(download, [(src, dst) for dst, src in files.items()]))
     print(category, len(files))
 

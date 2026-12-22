@@ -34,6 +34,7 @@ def export(net, x, path):
 
 if __name__ == "__main__":
     torch.set_num_threads(4)
+    device = "cuda" if "--cuda" in sys.argv else "cpu"
     category = sys.argv[1] if len(sys.argv) > 1 else "bottle"
     out = Path("artifacts") / category
     out.mkdir(parents=True, exist_ok=True)
@@ -46,12 +47,17 @@ if __name__ == "__main__":
             "c09aeaa2b33f244b3261a5efdaeae8f8284a949470a4c5a526c61275fe62684a",
         )
     )
-    targets = torch.cat([t(batch) for batch in x.split(8)])
+    xc = x.to(device)
+    t.to(device)
+    targets = torch.cat([t(batch) for batch in xc.split(8)])
     for name in ("student_teacher", "efficientad"):
         torch.manual_seed(42)
         print(name, flush=True)
-        net = fit(Distillation(t, targets, name == "efficientad"), x, targets, 12)
-        export(net, x, out / (name + ".onnx"))
+        t.to(device)
+        net = fit(
+            Distillation(t, targets, name == "efficientad").to(device), xc, targets, 12
+        )
+        export(net.cpu(), x, out / (name + ".onnx"))
     from approaches.patchcore import build
 
     torch.manual_seed(42)
