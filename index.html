@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="data:," />
     <title>Line 01 · Visual inspection</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=2" />
     <script defer src="ort.wasm.min.js"></script>
-    <script defer src="app.js"></script>
+    <script defer src="app.js?v=2"></script>
   </head>
   <body>
     <header>
@@ -19,14 +19,20 @@
     <main>
       <nav>
         <div>
-          <small>PATCHCORE &nbsp; / &nbsp; LOCAL INFERENCE</small>
+          <small>LOCAL INFERENCE &nbsp; / &nbsp; MVTec AD</small>
           <h1>Inspection station</h1>
         </div>
         <div class="controls">
+          <select id="detector" aria-label="Detector">
+            <option value="patchcore">PatchCore · 256</option>
+            <option value="student_teacher">Student–Teacher · 256</option>
+            <option value="efficientad">EfficientAD · 256</option>
+            <option value="fast">PatchCore · 96 fast</option>
+          </select>
           <select id="category" aria-label="Product category"></select
           ><select id="mode" aria-label="Model precision">
             <option value="int8">INT8</option>
-            <option value="fp32">FP32</option>
+            <option value="fp32" selected>FP32</option>
           </select>
         </div>
       </nav>
@@ -73,6 +79,17 @@
           </p>
         </div>
       </section>
+      <section class="comparison">
+        <div class="row">
+          <h3>Same-frame comparison</h3>
+          <button id="compare">Run all three</button>
+        </div>
+        <p id="note">
+          Orange marks high scores relative to each detector’s limit. A result
+          above 1× means reject. Use PatchCore · 96 fast for live video.
+        </p>
+        <div id="comparison" aria-live="polite"></div>
+      </section>
       <div class="row heading">
         <h3>Sorting line</h3>
         <button id="play">▶ Start line</button>
@@ -102,7 +119,7 @@
         >
         · Research use only ·
         <a
-          href="https://github.com/LatkoNazar/edge-anomaly-detection/blob/master/paper/inspection.pdf"
+          href="https://github.com/LatkoNazar/edge-anomaly-detection/blob/master/paper/quality.pdf"
           >Paper ↗</a
         >
       </footer>

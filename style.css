@@ -280,3 +280,48 @@ details {
 summary {
   font-weight: 600;
 }
+.controls {
+  flex-wrap: wrap;
+}
+.comparison {
+  background: white;
+  padding: 18px 24px;
+  margin-top: 20px;
+  border: 1px solid #d4d9d8;
+  border-radius: 12px;
+}
+.comparison p {
+  margin-top: 10px;
+}
+#comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+#comparison > div {
+  display: grid;
+  gap: 5px;
+  margin-top: 16px;
+  border-top: 1px solid #d4d9d8;
+  padding-top: 14px;
+}
+@media (max-width: 600px) {
+  .comparison .row {
+    flex-wrap: wrap;
+  }
+  #detector {
+    width: 100%;
+    flex-basis: 100%;
+  }
+  .readout .controls button {
+    min-width: 115px;
+  }
+}
+#comparison canvas {
+  width: 100%;
+  max-width: 260px;
+  margin: 6px auto;
+}
+#comparison strong {
+  font-size: 16px;
+}
