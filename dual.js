@@ -119,6 +119,7 @@ const dual = (() => {
     if (map.length !== 2 * (n + 1024)) throw Error("Invalid map");
     return {
       ms: +res.headers.get("X-Inference-Ms"),
+      lowerBound: res.headers.get("X-Score-Lower-Bound") === "1",
       a: map.subarray(0, n),
       b: map.subarray(n, n + 1024),
       weights: map.subarray(n + 1024),
@@ -200,13 +201,16 @@ const dual = (() => {
       b = measure(r.b, 32, 32, r.weights.subarray(w * h), base[1]);
     const score = Math.hypot(a.score, b.score);
     if (!Number.isFinite(score)) throw Error("Invalid Dual response");
+    if (r.lowerBound && !(score > limit))
+      throw Error("Invalid early rejection");
     const result = locate(a, b, w, h, geo, limit, score);
     return {
       ...result,
       calibration: ranks,
       kernel: r.ms,
       elapsed: performance.now() - start,
-      device: device.toUpperCase(),
+      lowerBound: r.lowerBound,
+      device: device === "cpu_live" ? "CPU" : device.toUpperCase(),
     };
   }
   return { init, run };

@@ -259,7 +259,9 @@ async function infer(
     prediction = await dual.run(
       cat,
       input,
-      dualDevice($("mode").value),
+      source === "CAMERA" && chosen === "dual_cpu" && $("mode").value === "int8"
+        ? "cpu_live"
+        : dualDevice($("mode").value),
       source.startsWith("MVTec") ? index : null,
     );
     if (id !== token || !accept()) return;
@@ -288,7 +290,7 @@ async function infer(
     prediction.calibration ?? manifest[cat].calibration?.[prediction.tag];
   text(
     "rank",
-    calibration
+    calibration && !prediction.lowerBound
       ? (
           (100 * calibration.filter((v) => v <= score).length) /
           calibration.length
@@ -311,7 +313,8 @@ async function infer(
   $("verdict").style.color = color;
   $("ms").dataset.time = elapsed;
   text("ms", elapsed.toFixed(1) + " ms");
-  text("score", score.toFixed(4));
+  text("score", (prediction.lowerBound ? "≥ " : "") + score.toFixed(4));
+  $("score").dataset.lowerBound = prediction.lowerBound ? "1" : "0";
   text(
     "status",
     "●  " +
@@ -419,7 +422,7 @@ async function load() {
       : {
           dual: "Two views · Browser CPU. INT8 weights expand to FP32. The FP32 control uses the original encoder with the same reference banks. Use 96 fast for higher live FPS.",
           dual_cpu:
-            "Two views · Local CPU. INT8 storage with indexed FP32 search. FP32 control scans the complete bank. Frames stay on this machine.",
+            "Local CPU · INT8 storage, FP32 search. In camera mode ≥ marks a lower bound: the overview already exceeds the limit. Every pass requires both views.",
           dual_gpu:
             "Two views · Local GPU. INT8 weights expand to FP16. FP32 scans the full bank. Live FPS counts completed decisions. Frames stay on this machine.",
         }[chosen] +
@@ -543,18 +546,27 @@ $("camera").onclick = async () => {
     await video.play();
     text("camera", "Stop camera");
     text("count", "LIVE");
-    // Bound the GPU queue and discard stale replies.
+    // Bound the camera queue and discard stale replies.
     $("fps").title =
       "Camera input: " +
       (media.getVideoTracks()[0].getSettings().frameRate ?? "unknown") +
       " FPS. Counter shows completed decisions/s.";
-    const slots = Array.from({ length: highRate ? 3 : 1 }, () => {
-      const snap = document.createElement("canvas");
-      snap.width = snap.height = isDual()
-        ? Math.min(1024, video.videoHeight, video.videoWidth)
-        : 480;
-      return snap;
-    });
+    const slots = Array.from(
+      {
+        length: highRate
+          ? 3
+          : chosen === "dual_cpu" && $("mode").value === "int8"
+            ? 2
+            : 1,
+      },
+      () => {
+        const snap = document.createElement("canvas");
+        snap.width = snap.height = isDual()
+          ? Math.min(1024, video.videoHeight, video.videoWidth)
+          : 480;
+        return snap;
+      },
+    );
     let submitted = 0,
       displayed = 0;
     let lastTime = -1;
