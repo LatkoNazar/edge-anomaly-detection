@@ -42,3 +42,25 @@ def test_dual_scores_are_independent_of_batch():
         np.testing.assert_allclose(
             combine(a[9:], b[9:], *params)[:1], combine(a[9:10], b[9:10], *params)
         )
+
+
+def test_production_timing_pairs():
+    cases = read("production")
+    expected = {(x["product"], x["path"]): x for x in read("relative")}
+    profiles = {
+        k: {(x["product"], x["path"]): x for x in cases if x["run"] == k}
+        for k in ("cuda16", "cuda32", "cpu32")
+    }
+    assert len(cases) == 225
+    ids = profiles["cuda16"].keys()
+    assert all(keys.keys() == ids for keys in profiles.values())
+    assert len(ids) == 75 and set(ids) <= expected.keys()
+    for product in {c for c, _ in expected}:
+        assert sum(c == product for c, _ in ids) == 5
+    for row in cases:
+        assert 0 < float(row["model_ms"]) < float(row["file_ms"])
+        ref = expected[row["product"], row["path"]]
+        assert float(row["threshold"]) == float(ref["threshold"])
+        assert int(row["reject"]) == (float(row["score"]) > float(row["threshold"]))
+        if row["run"] == "cuda16":
+            assert row["reject"] == ref["reject"]

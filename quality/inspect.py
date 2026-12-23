@@ -18,14 +18,17 @@ from quality.models import inputs
 
 
 class Inspector:
-    def __init__(self, cat, root=OUT):
+    def __init__(self, cat, root=OUT, device="cuda", fp32=False):
+        dtype = torch.float32 if device == "cpu" or fp32 else torch.float16
         d = root / cat
         self.cat = cat
         state, q = torch.load(d / "detail.pt", map_location="cpu", weights_only=True)
-        self.model = load(state)
-        self.detail = unpack(q)
+        self.model = load(state, device, dtype)
+        self.detail = unpack(q, device, dtype)
         self.context = unpack(
-            torch.load(d / "context.pt", map_location="cpu", weights_only=True)
+            torch.load(d / "context.pt", map_location="cpu", weights_only=True),
+            device,
+            dtype,
         )
         with np.load(d / "relative.npz") as f:
             self.params = (f["wa"], f["wb"], f["baseline"])
@@ -56,21 +59,26 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--root", type=Path, default=OUT)
     p.add_argument("--category", choices=CATS)
+    p.add_argument("--device", choices=["cuda", "cpu"], default="cuda")
     group = p.add_mutually_exclusive_group(required=True)
     group.add_argument("--inspect", type=Path)
     group.add_argument("--replay", type=Path)
     args = p.parse_args()
-    torch.set_num_threads(2)
+    torch.set_num_threads(6 if args.device == "cpu" else 2)
     if args.inspect:
         if not args.category:
             p.error("--category required for --inspect")
-        print(json.dumps(Inspector(args.category, args.root).predict(args.inspect)))
+        print(
+            json.dumps(
+                Inspector(args.category, args.root, args.device).predict(args.inspect)
+            )
+        )
         return
     rows = []
     with open("benchmarks/edge/relative.csv") as f:
         expected = list(csv.DictReader(f))
     for c in CATS:
-        engine = Inspector(c, args.root)
+        engine = Inspector(c, args.root, args.device)
         cases = [r for r in expected if r["product"] == c]
         for _ in range(5):
             engine.predict(ROOT / c / cases[0]["path"])

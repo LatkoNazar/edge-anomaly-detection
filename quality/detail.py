@@ -59,7 +59,7 @@ def pack(net):
     return state
 
 
-def load(state):
+def load(state, device="cuda", dtype=torch.float16):
     from torchvision.models import resnet18
 
     from quality.models import Encoder
@@ -68,12 +68,13 @@ def load(state):
     net.load_state_dict(
         {k: v[0] * v[1] if isinstance(v, tuple) else v for k, v in state.items()}
     )
-    return net.eval().half().cuda()
+    return net.eval().to(device=device, dtype=dtype)
 
 
 def feature(net, x):
     net.grid = tuple(i // 8 for i in x.shape[-2:])
-    return descriptors(net(x.cuda().half()))
+    weight = next(net.parameters())
+    return descriptors(net(x.to(weight.device).to(weight.dtype)))
 
 
 def score(net, bank, x):
@@ -125,13 +126,16 @@ def main():
             print(cat, np.median(ms), flush=True)
 
 
-def unpack(q):
+def unpack(q, device="cuda", dtype=torch.float16):
     return (
         torch.cat(
-            [F.normalize(x.float(), dim=1) for x in q.cuda().split([128, 256], dim=1)],
+            [
+                F.normalize(x.float(), dim=1)
+                for x in q.to(device).split([128, 256], dim=1)
+            ],
             1,
         )
-        .half()
+        .to(dtype)
         .T.contiguous()
     )
 

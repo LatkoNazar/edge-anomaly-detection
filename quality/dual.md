@@ -8,6 +8,7 @@ Use the Python 3.12 CUDA environment from [the GPU setup](README.md). Install th
 
 ```bash
 .gpu/bin/python -m quality.inspect --category bottle --inspect /path/to/bottle.png
+.gpu/bin/python -m quality.inspect --device cpu --category bottle --inspect /path/to/bottle.png
 .gpu/bin/python -m quality.inspect --replay artifacts/replay.csv
 ```
 
@@ -23,10 +24,11 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 .gpu/bin/python -m quality.context
 .gpu/bin/python -m quality.dual
 .gpu/bin/python -m quality.inspect --replay benchmarks/edge/replay.csv
+.gpu/bin/python -m quality.production
 .venv/bin/python -m pytest -q
 ```
 
-The published training and replay used an RTX 3050 Laptop 4 GB, PyTorch 2.6.0 CUDA 12.4 and seed 42. Calibration ran on CPU. The GPU uses FP16 arithmetic with INT8 storage of convolution weights and both banks. The largest single-product bundle is 14.284 MB on disk. Runtime memory includes expanded weights, buffers and activations. No CPU or integer-only latency claim applies to this profile.
+The published training and replay used an RTX 3050 Laptop 4 GB, PyTorch 2.6.0 CUDA 12.4 and seed 42. Calibration ran on CPU. The GPU uses FP16 arithmetic with INT8 storage of convolution weights and both banks. The largest single-product bundle is 14.284 MB on disk. Runtime memory includes expanded weights, buffers and activations. The [paired execution test](../docs/acceptance.md#paired-execution-test) uses the same bundle on CPU FP32 and GPU FP32/FP16. The Ryzen CPU exceeds the fallback budget. No integer-only execution is implied.
 
 ## Method
 

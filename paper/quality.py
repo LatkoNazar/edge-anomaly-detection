@@ -61,7 +61,7 @@ def page(n, tag, head):
     txt(45, 94, head, 25, "B")
     rect(45, 793, 505, 1, "#C9D7D6")
     txt(45, 811, "NAZAR LATKO     /     EDGE ANOMALY DETECTION", 8, "M", gray)
-    txt(550, 811, f"{n:02d}   /   10", 8, "M", gray, True)
+    txt(550, 811, f"{n:02d}   /   11", 8, "M", gray, True)
 
 
 def table(y, heads, rows, cols, h=24):
@@ -71,6 +71,8 @@ def table(y, heads, rows, cols, h=24):
             if heads[0] != "Profile"
             else row[0] == "Four views / geometric"
         )
+        if heads[0] == "Candidate":
+            selected = row[0] == "Two-scale PatchCore"
         rect(
             45,
             y,
@@ -184,7 +186,7 @@ for j, (key, label) in enumerate(names.items()):
         txt(171 + width, y + dy + 3, fmt(r, "image_auc"), 8, "M")
 para(
     710,
-    "The figures above describe the four-view hybrid (pp. 9–10). Compact PatchCore reached 95.36% at 22.63 ms (p. 8). Both use INT8 storage and FP16 compute. The browser Edge 256 model reached 88.00%. Repeated inspection of this test set informed development. Independent validation remains open.",
+    "The figures above describe the research hybrid (pp. 9–10). For the 15 MB brief, we recommend two-scale PatchCore for a supervised GPU pilot (pp. 8, 11). Its CPU fallback exceeds the latency limit. No single profile meets the entire brief. We examined this test set repeatedly and need independent validation.",
 )
 page(2, "Methods", "Fitting and calibration")
 title(132, "01   Data boundaries")
@@ -620,5 +622,78 @@ para(
     739,
     "Batch one after five warm-ups per product. Other disk activity overlapped replay. All PNG-to-decision times exceeded 100 ms. Camera and actuator times are excluded.",
     9,
+)
+
+prod = read("edge/production")
+
+
+def latencies(key):
+    return np.percentile(
+        [float(x["model_ms"]) for x in prod if x["run"] == key], [50, 95, 100]
+    )
+
+
+fp, half, cpu_dual = map(latencies, ("cuda32", "cuda16", "cpu32"))
+ratio = fp[0] / half[0]
+page(11, "Deployment decision", "Which model should run on the line?")
+rect(45, 120, 505, 86, mint)
+txt(57, 142, "GPU pilot   /   Two-scale PatchCore", 12, "B", teal)
+para(
+    161,
+    "Select a known product and warm the model. Compare decisions with existing inspection before enabling sorting. The GlobalLogic brief sets a 15 MB limit. We apply it to one product including its reference banks.",
+    9.2,
+    478,
+    57,
+)
+title(242, "One configuration must meet all targets")
+table(
+    263,
+    ["Candidate", "Accuracy", "MB", "GPU ms", "CPU ms", "Role"],
+    [
+        [
+            "Two-scale PatchCore",
+            "95.36%",
+            "14.28",
+            "22.63",
+            f"{cpu_dual[0]:.1f}*",
+            "GPU pilot",
+        ],
+        ["Edge 256 INT8", "88.00%", "3.14", "—", "7.61", "CPU demo"],
+        ["DINOv2 detail", "95.83%", "60.87", "—", "—", "Research"],
+        ["Four-view hybrid", "96.99%", "75.15", "72.39", "—", "Accuracy"],
+    ],
+    [55, 242, 296, 365, 430, 539],
+    22,
+)
+para(
+    393,
+    "Model medians, batch one. A dash means no separate timing. *CPU pilot sample below. Edge size covers its ONNX graph. Other sizes count the largest loaded product’s files. The two-scale and transformer models store INT8 weights and banks and compute in FP16 on CUDA. The size limit does not bound RAM.",
+    8.8,
+)
+title(463, "Testing the two-scale fallback")
+table(
+    482,
+    ["Same weights and banks", "p50 ms", "p95 ms", "Max ms"],
+    [
+        [label, *[f"{value:.2f}" for value in data]]
+        for label, data in [
+            ("RTX 3050 Laptop / FP32", fp),
+            ("RTX 3050 Laptop / FP16", half),
+            ("Ryzen 5 6600H / FP32", cpu_dual),
+        ]
+    ],
+    [55, 340, 430, 535],
+    20,
+)
+para(
+    584,
+    f"On 75 frames (five per product), FP16 gave {ratio:.3f}× the speed of FP32 on the same GPU. Five products fell short of 2× individually. All three modes agreed on every decision. They use the same INT8 storage. CPU inference exceeded 200 ms on every frame. The first table uses all 1,725 GPU timings.",
+    9.3,
+)
+title(671, "Release conditions")
+para(
+    695,
+    "Edge 256 is deployed with webcam support. Its 1.30× CPU speedup and pooled accuracy fall short. Validate a fallback separately for each product. On GPU failure, hold items for review. Measure missed defects, false rejects, dropped frames and trigger-to-sort time with a physical camera. The 30 FPS test used a virtual source and the 96 px profile.",
+    9.5,
 )
 c.save()

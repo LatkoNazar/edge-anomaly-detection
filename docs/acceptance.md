@@ -4,6 +4,35 @@
 
 The following station description covers the browser and local 256 px demo. Use the separate [command line profile](../quality/dual.md) for the accuracy benchmark. Select a product by recipe. A frozen ResNet-18 encodes each frame, PatchCore compares patches with that product's normal references, and the four strongest weighted distances determine the decision. A separate CNN suggests a fault family after rejection. It cannot release a part or update the references.
 
+## Production selection
+
+**Pilot two-scale PatchCore on an NVIDIA laptop with a fixed product recipe.** Keep the current inspection process in control during validation. No tested configuration satisfies the entire brief. The 15 MB target is specific to this project and counts one product at a time. Size on disk does not predict runtime RAM or total fleet storage.
+
+| Setting | Recommendation | Evidence and constraint |
+|---|---|---|
+| GPU and 15 MB cap | Two-scale PatchCore | 95.36% pooled accuracy, 14.284 MB including calibration, 22.63 ms median GPU on 1,725 frames. Weights and banks are stored in INT8 and run in FP16. The CPU fallback exceeds the budget. |
+| CPU-only or browser | Edge 256 for a supervised trial on selected products | 3.14 MB graph, 7.61 ms median CPU. Pooled accuracy is 88%. Check local performance before accepting any item automatically. |
+| More storage and higher cost of missed defects | Four-view DINOv2 + PatchCore as a research reference | 96.99%, 17 misses versus 38 on two-scale PatchCore. Up to 75.15 MB and 124.54 ms median PNG-to-decision time. |
+| Standalone transformer | DINOv2 detail for comparison | 95.83%, up to 60.87 MB as packaged. The encoder alone is 22.91 MB. |
+
+### Paired execution test
+
+[Raw timings and decisions](../benchmarks/edge/production.csv) cover the same five evenly spaced files from each product. Seed 42 during bank creation, batch one, the [two-scale framing and preprocessing](../quality/dual.md), PyTorch 2.6.0 CUDA 12.4. The GPU runs used two host threads, five warm-ups each, TF32 disabled and alternating precision order. CPU used six threads and two warm-ups. Model timing includes transfers, excludes decoding, resizing and the final decision. File timing also includes those steps.
+
+| Execution of the same 14.284 MB bundle | Median ms | p95 ms | Maximum ms |
+|---|---:|---:|---:|
+| RTX 3050 Laptop FP32 | 44.80 | 46.09 | 47.12 |
+| RTX 3050 Laptop FP16 | 21.93 | 23.55 | 23.74 |
+| Ryzen 5 6600H FP32 | 577.72 | 649.23 | 679.36 |
+
+The ratio of GPU medians was **2.043×**. All three modes agreed on 75 decisions. Five product-level ratios were below 2×. The FP32 control expands the same quantized parameters, so this measures a change in arithmetic precision. A speedup attributable to INT8 kernels or relative to an independently fitted uncompressed model has not been established.
+
+### CPU fallback and release criteria
+
+On the [native Edge 256 test](../benchmarks/edge/decisions.csv), bottles (82/83), cables (146/150) and tiles (114/117) each exceeded 95% on accuracy, precision, recall and F1. These are exploratory candidates for physical CPU trials. Only 53 of 119 defective screws were detected. Do not silently switch models on GPU loss. Hold affected items for review until a separately calibrated fallback has passed the product-specific trial.
+
+Before automatic sorting, freeze the product recipe and test independent camera captures. Track escapes and false rejects by defect type, latency from trigger to diverter, frame drops and switching to CPU under load. The web application demonstrates continuous video on different graphs. It does not establish that the recommended GPU model sustains a physical 30 FPS line.
+
 ## Evidence against the GlobalLogic brief
 
 | Requirement | Finding |
@@ -11,7 +40,7 @@ The following station description covers the browser and local 256 px demo. Use 
 | Above 95% binary accuracy | Edge 256 scored **88.00%** on 1,725 images across 15 products. Precision 93.97%, recall 89.27%, F1 91.56%. 135 defects passed and 72 good parts failed. The [two-scale CUDA detector](../quality/dual.md) achieved **95.36%** with 14.284 MB per product, precision 96.67%, recall 96.98% and F1 96.83%. Its INT8 weights expand to FP16 for inference. The separate DINOv2 560 reference reached 95.13% and exceeds the size budget. |
 | Classify defects | [Four-family pilot](../benchmarks/edge/family_metrics.csv) scored 31.21% on 1,163 mapped defects. With 467 good items and the binary gate, 43.31% were correct. 95 defects were unmapped (55 combined, 30 generic defective, 10 poke_insulation). Collect independent real examples by fault type before relying on these labels. |
 | Under 15 MB and 4× smaller | Largest per-product graph 12.708 → 3.135 MB (4.05×). Excludes runtime, calibration, optional 102 KB family head and other products. Static INT8 convolutions, bank pruned from 1,024 to 704 vectors, stored INT8 and matched after dequantization. No convolution channels removed. ONNX Runtime graph optimization enabled. |
-| Over 2× faster within 2 percentage points | **Unmet together.** Ryzen 5 6600H, 4 threads, 256 px, FP32 9.89 ms → Edge 7.61 ms (1.30×), loss 0.52 pp. Single-thread FP32 was 37 ms. [192 px](../benchmarks/edge/small.csv) reached 4.22 ms and 84.70%, losing 3.83 pp against 256 FP32. |
+| Over 2× faster within 2 percentage points | For two-scale CUDA, see the paired test above. Edge 256 falls short. Ryzen 5 6600H, 4 threads, 256 px, FP32 9.89 ms → Edge 7.61 ms (1.30×), loss 0.52 pp. Single-thread FP32 was 37 ms. [192 px](../benchmarks/edge/small.csv) reached 4.22 ms and 84.70%, losing 3.83 pp against 256 FP32. |
 | CPU below 200 ms and GPU below 100 ms | Edge CPU p95 8.40 ms, max 12.47 ms. PatchCore FP32 256 on RTX 3050 Laptop p50 1.89 ms. [GPU data](../benchmarks/quality/overall.csv). Model timings exclude camera, browser and actuator. |
 | Lighting | Multiplying RGB by 0.8 or 1.2 with clipping and frozen thresholds gave 85.51% or 90.49%. False rejects rose to 126 or 137. Real capture still needs validation. |
 | Live 30 FPS | Chromium, virtual 640 × 480, 30 FPS input, bottle, 3 s per mode during recording. Approximate processed FPS was 30 for 96 px WASM, 10 for Edge 256 WASM, 16 for local CPU and 16 for local CUDA at 256 px. Short smoke tests only. Busy frames are skipped. |
