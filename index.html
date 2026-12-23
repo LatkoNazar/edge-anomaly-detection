@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="data:," />
     <title>Line 01 · Visual inspection</title>
-    <link rel="stylesheet" href="style.css?v=4" />
+    <link rel="stylesheet" href="style.css?v=5" />
     <script defer src="ort.wasm.min.js"></script>
-    <script defer src="app.js?v=4"></script>
+    <script defer src="dual.js?v=5"></script>
+    <script defer src="app.js?v=5"></script>
   </head>
   <body>
     <header>
@@ -80,7 +81,7 @@
             ><button id="upload">Open image ↑</button
             ><input type="file" id="file" accept="image/*" hidden />
           </div>
-          <p>
+          <p id="help">
             Match the reference viewpoint and lighting. Percentile ranks the
             score among normal calibration frames. Fault hints scored 31% on
             mapped defects and use a synthetic training set. Their softmax
@@ -101,7 +102,8 @@
         </div>
         <p id="note">
           Orange marks high scores relative to each detector’s limit. A result
-          above 1× means reject. Use PatchCore · 96 fast for live video.
+          above 1× means reject. For live Dual at 30 FPS use the local GPU
+          station. Browser inference is slower.
         </p>
         <div id="comparison" aria-live="polite"></div>
       </section>
