@@ -9,7 +9,6 @@ from reportlab.lib.utils import simpleSplit
 from reportlab.pdfbase import pdfmetrics as fonts
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
-from sklearn.metrics import roc_auc_score
 
 
 def read(name):
@@ -62,12 +61,16 @@ def page(n, tag, head):
     txt(45, 94, head, 25, "B")
     rect(45, 793, 505, 1, "#C9D7D6")
     txt(45, 811, "NAZAR LATKO     /     EDGE ANOMALY DETECTION", 8, "M", gray)
-    txt(550, 811, f"{n:02d}   /   08", 8, "M", gray, True)
+    txt(550, 811, f"{n:02d}   /   10", 8, "M", gray, True)
 
 
 def table(y, heads, rows, cols, h=24):
     for i, row in enumerate([heads] + rows):
-        selected = "560" in row[0]
+        selected = (
+            "560" in row[0]
+            if heads[0] != "Profile"
+            else row[0] == "Four views / geometric"
+        )
         rect(
             45,
             y,
@@ -130,22 +133,13 @@ timing = {
     k: np.percentile([float(r[k]) for r in replay], [50, 95, 100])
     for k in ("model_ms", "file_ms")
 }
-groups = [
-    [r for r in dual if r["product"] == cat]
-    for cat in sorted({r["product"] for r in dual})
-]
-macro = np.mean(
-    [
-        roc_auc_score(
-            [int(r["defect"]) for r in group], [float(r["score"]) for r in group]
-        )
-        for group in groups
-    ]
-)
+vit = {r["profile"]: r for r in read("vit/results")}
+winner = "q_geometric"
+vr = read("vit/replay")
 best = {
-    "pooled": sum(r["reject"] == r["defect"] for r in dual) / len(dual),
-    "image_auc": macro,
-    "p50": timing["model_ms"][0],
+    "pooled": float(vit[winner]["accuracy"]),
+    "image_auc": float(vit[winner]["macro_auc"]),
+    "p50": np.median([float(r["model_ms"]) for r in vr]),
 }
 page(1, "Quality study", "How much detail is enough?")
 txt(
@@ -162,7 +156,7 @@ txt(
 title(192, "Abstract")
 para(
     218,
-    "A 96-pixel pilot met the latency budget but missed small defects. We reworked three compact approaches at 256 pixels and added two DINOv2 retrieval references for a laptop GPU. All models learn category-specific normality without defect labels. Two-scale PatchCore correctly classified 1,645 of 1,725 test images with a 14.28 MB per-product bundle.",
+    "We compared three compact detectors with DINOv2 on 15 known products. Two-scale PatchCore classified 1,645 of 1,725 images correctly within a 15 MB budget. Adding two DINOv2 views raised accuracy to 96.99% (1,673 correct) and storage to 75.15 MB per product. All banks and thresholds use normal images only.",
 )
 rect(45, 302, 505, 92, ink)
 for x, val, lab in [
@@ -190,7 +184,7 @@ for j, (key, label) in enumerate(names.items()):
         txt(171 + width, y + dy + 3, fmt(r, "image_auc"), 8, "M")
 para(
     710,
-    "The headline figures describe the local CUDA detector on page 8. It stores weights and banks in INT8 and runs in FP16. The browser Edge 256 model reached 88.00%. Repeated inspection of this test set informed development. Independent validation remains open.",
+    "The figures above describe the four-view hybrid (pp. 9–10). Compact PatchCore reached 95.36% at 22.63 ms (p. 8). Both use INT8 storage and FP16 compute. The browser Edge 256 model reached 88.00%. Repeated inspection of this test set informed development. Independent validation remains open.",
 )
 page(2, "Methods", "Fitting and calibration")
 title(132, "01   Data boundaries")
@@ -516,5 +510,115 @@ para(
     767,
     "File time excludes model load, camera acquisition, display and sorting hardware. See quality/dual.md.",
     8.5,
+)
+
+paired = {(r["profile"], r["product"]): r for r in read("vit/paired")}
+page(9, "DINOv2 study", "Does a transformer help?")
+para(
+    132,
+    "We tested 17 profiles with the same normal split and the same 95th-percentile rule. Recomputing each calibration score without that sample in its reference statistics cost three correct decisions at 560 px. Combining the original 448 and 560 px scores with relative texture correction gained one over 560 px alone.",
+)
+title(222, "From a single view to four scores")
+para(
+    248,
+    "For the compressed model, we extract tokens from blocks 8 and 12 and store up to 16,384 context and 32,768 detail vectors. The context view is 448 px. The second view is 672 px, except for aligned screws (1,008 × 336) and cropped capsules (840 × 504). Linear and patch embedding weights use one INT8 scale per output channel. Banks use one scale per vector. Inference uses CUDA FP16.",
+    9.6,
+)
+para(
+    337,
+    "We normalize each view by its nominal median and use the texture correction on page 8 where marked relative. The hybrid adds both PatchCore views. Its final rule takes the geometric mean of all four normalized scores before calibration. A change of resolution, framing and bank size accompanies quantization.",
+    9.6,
+)
+rows = []
+for k, label in [
+    ("560", "Original 560"),
+    ("560_loo", "560 cross-fitted"),
+    ("pair_relative", "448 + 560 relative"),
+    ("q_detail", "Detail"),
+    ("q_detail_relative", "Detail relative"),
+    ("q_pair", "Two DINOv2 views"),
+    ("q_detail_hybrid", "Detail + PatchCore"),
+    ("q_hybrid", "Four views / Euclidean"),
+    ("q_geometric", "Four views / geometric"),
+]:
+    r = vit[k]
+    rows.append(
+        [
+            label,
+            f"{float(r['accuracy']):.2%}",
+            fmt(r, "macro_auc"),
+            r["misses"],
+            r["false_rejects"],
+        ]
+    )
+table(
+    410,
+    ["Profile", "Accuracy", "AUROC", "Misses", "False rejects"],
+    rows,
+    [55, 285, 356, 428, 536],
+    22,
+)
+title(668, "What changed at the decision threshold?")
+para(
+    695,
+    "Two DINOv2 views had the highest macro AUROC, 0.9922. The best DINOv2-only accuracy was 95.83% with a single relative detail score. The four-view geometric mean reached 97.26% precision, 98.65% recall and 97.95% F1. It gained just one decision over Euclidean fusion. The full profile table is in benchmarks/vit/results.csv.",
+    9.5,
+)
+page(10, "Error audit", "Which products benefited?")
+para(
+    134,
+    "Correct decisions on the same test frames. PC is two-scale PatchCore. DINO is the single relative detail score. The last two columns count PatchCore errors fixed by the hybrid and correct decisions lost. The product selector is supplied in all cases.",
+)
+rows = []
+for cat in sorted({r["product"] for r in dual}) + ["all"]:
+    r = paired[winner, cat]
+    rows.append(
+        [
+            cat.replace("_", " ").title(),
+            r["images"],
+            r["base_correct"],
+            paired["q_detail_relative", cat]["correct"],
+            r["correct"],
+            r["fixed"],
+            r["regressed"],
+        ]
+    )
+table(
+    197,
+    ["Product", "Frames", "PC", "DINO", "Hybrid", "Fixed", "Lost"],
+    rows,
+    [54, 212, 274, 340, 412, 476, 536],
+    19,
+)
+title(557, "A gain of 28 decisions")
+para(
+    583,
+    "The hybrid corrected 37 errors and introduced nine. Both detectors missed or falsely rejected the same 43 items. Ten of 35 hybrid false rejects were carpets. Five screws and five pills accounted for ten of its 17 missed defects. The test set guided development. These results need independent validation.",
+    9.5,
+)
+assert len(vr) == 1725 and all(r["profile"] == winner for r in vr)
+table(
+    654,
+    ["Hybrid, RTX 3050 Laptop", "p50 ms", "p95 ms", "Max ms"],
+    [
+        [
+            label,
+            *[
+                f"{q:.2f}"
+                for q in np.percentile([float(r[k]) for r in vr], [50, 95, 100])
+            ],
+        ]
+        for label, k in [
+            ("Models + transfers", "model_ms"),
+            ("PNG to decision", "file_ms"),
+        ]
+    ],
+    [55, 347, 438, 535],
+    20,
+)
+para(
+    739,
+    "Batch one after five warm-ups per product. Other disk activity overlapped replay. All PNG-to-decision times exceeded 100 ms. Camera and actuator times are excluded.",
+    9,
 )
 c.save()

@@ -72,3 +72,7 @@ docker run --rm -p 127.0.0.1:5050:5050 inspection-local
 ## Local CUDA accuracy profile
 
 The [two-scale replay](../benchmarks/edge/replay.csv) on RTX 3050 Laptop used five warm-ups per category. CUDA p50/p95/max was 22.63/26.27/28.74 ms. From PNG file to decision the corresponding values were 62.01/72.17/101.63 ms. One of 1,725 files exceeded 100 ms. Camera, display and actuation remain unmeasured. Keep an Inspector instance loaded. A single cold first prediction in a fresh process took 369 ms excluding model construction. This profile is separate from the live browser and localhost demo selectors.
+
+## Higher-accuracy research comparison
+
+The [DINOv2 follow-up](../quality/vit.md) achieved 95.83% with DINOv2 alone and 96.99% with four-view DINOv2 and PatchCore fusion. The hybrid takes up to 75.15 MB per product and is outside the 15 MB target. It is available in the local CUDA research CLI. The deployed browser app and the under-budget model retain their separate measurements.

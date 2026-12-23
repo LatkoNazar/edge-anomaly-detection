@@ -18,7 +18,7 @@ def read(path, cat):
         return detail_view(src.convert("RGB"), cat)
 
 
-def detail_view(im, cat):
+def detail_view(im, cat, output_size=None):
     if cat == "screw":
         lum = np.asarray(im.convert("L").resize((160, 160)))
         y, x = np.where(lum < 150)
@@ -45,7 +45,7 @@ def detail_view(im, cat):
         size = (800, 480)
     else:
         size = (640, 640)
-    return np.asarray(im.resize(size, Image.Resampling.BILINEAR))
+    return np.asarray(im.resize(output_size or size, Image.Resampling.BILINEAR))
 
 
 def pack(net):

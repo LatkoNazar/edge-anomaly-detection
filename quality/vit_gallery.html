@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="uk">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Аналіз помилок · PatchCore і DINOv2</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #f1f4f3;
+      color: #112c34;
+      margin: auto;
+      max-width: 1080px;
+      font: 16px/1.5 system-ui;
+      padding: 24px;
+    }
+    header,
+    article {
+      background: white;
+      padding: 24px;
+      border-radius: 14px;
+    }
+    header {
+      background: #10333d;
+      color: white;
+    }
+    h1 {
+      font-size: clamp(24px, 4vw, 38px);
+      line-height: 1.1;
+      margin: 15px 0;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0;
+    }
+    small {
+      font: 13px monospace;
+    }
+    header small {
+      color: #9ce4d0;
+    }
+    button,
+    select {
+      font: inherit;
+      border: 1px solid #c3d4d2;
+      border-radius: 9px;
+      background: white;
+      color: inherit;
+      cursor: pointer;
+      padding: 9px 14px;
+    }
+    button[aria-pressed="true"] {
+      background: #006451;
+      color: white;
+    }
+    nav,
+    .bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+    .bar {
+      justify-content: space-between;
+    }
+    article {
+      margin: 12px 0;
+      padding-top: 6px;
+    }
+    .pics,
+    .data {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .pics img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: contain;
+      display: block;
+      background: #102833;
+      border-radius: 6px;
+    }
+    .data div {
+      padding: 12px;
+      background: #ecf6f3;
+      border-radius: 6px;
+    }
+    .data {
+      margin-top: 12px;
+    }
+    .data .wrong {
+      background: #fff0e9;
+      color: #a6330c;
+    }
+    b {
+      display: block;
+    }
+    footer {
+      font-size: 13px;
+      color: #43595f;
+      margin: 25px 0;
+    }
+    a {
+      color: inherit;
+    }
+    p {
+      margin: 9px 0;
+    }
+    @media (max-width: 650px) {
+      body {
+        padding: 9px;
+        font-size: 14px;
+      }
+      article,
+      header {
+        padding: 12px;
+      }
+      .data div {
+        padding: 6px;
+      }
+      .pics,
+      .data {
+        gap: 5px;
+        font-size: 12px;
+      }
+      small {
+        font-size: 11px;
+      }
+      button,
+      select {
+        padding: 7px;
+      }
+    }
+  </style>
+  <header>
+    <small>LINE 01 &nbsp; / &nbsp; MVTec AD &nbsp; / &nbsp; 1 725 кадрів</small>
+    <h1>Де гібрид змінив рішення</h1>
+    <p>
+      Гібрид виправив 37 помилок PatchCore і додав 9 нових. Обидві моделі
+      помилилися на 43 зображеннях.
+    </p>
+  </header>
+  <nav id="filters"></nav>
+  <p>
+    Бірюзовий контур показує еталонну розмітку дефекту. Теплові карти показують
+    відносну силу сигналу на детальному кадрі кожної моделі. Для гвинтів і
+    капсул кадр вирівняно або обрізано.
+  </p>
+  <p>
+    Оцінка понад 1× порога означає брак. Гібрид бере геометричне середнє
+    чотирьох оцінок до порівняння з власним порогом. Помилки підсвічені рожевим.
+  </p>
+  <div id="list"></div>
+  <footer>
+    Зменшені фото та контури з
+    <a href="https://www.mvtec.com/research-teaching/datasets/mvtec-ad"
+      >MVTec AD</a
+    >
+    · MVTec Software GmbH ·
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      >CC BY-NC-SA 4.0</a
+    >
+    · Для некомерційних досліджень.
+  </footer>
+  <script>
+    const items = "__CASES__";
+    let current = 0;
+    const select = document.createElement("select"),
+      nav = document.querySelector("#filters");
+    select.ariaLabel = "Категорія";
+    select.add(new Option("Усі категорії", ""));
+    for (let c of [...new Set(items.map((x) => x.cat))].sort())
+      select.add(new Option(c, c));
+    function draw() {
+      let filtered = items.filter(
+        (x) => !select.value || select.value === x.cat,
+      );
+      nav.querySelectorAll("button").forEach((b, i) => {
+        b.ariaPressed = String(i === current);
+        b.textContent =
+          b.dataset.label +
+          " · " +
+          filtered.filter((x) => x.group === i).length;
+      });
+      document.querySelector("#list").innerHTML =
+        filtered
+          .filter((x) => x.group === current)
+          .map(
+            (x) => `<article>
+<div class="bar"><h2>${x.cat} <small>${x.file}</small></h2><strong>Еталон · ${x.truth ? "Брак" : "Норма"}</strong></div>
+<div class="pics">${x.pictures.map((p, i) => `<div>${["Еталон", "PatchCore", "DINOv2"][i]}<img loading="lazy" alt="${x.cat} ${x.file}" src="${p}"></div>`).join("")}</div>
+<div class="data">${x.decisions.map((v, i) => `<div class="${Boolean(v) !== x.truth ? "wrong" : ""}">${["PatchCore", "DINOv2", "Гібрид"][i]}<b>${v ? "Брак" : "Норма"} · ${x.ratio[i].toFixed(3)}×</b></div>`).join("")}</div></article>`,
+          )
+          .join("") || "Немає випадків для цього фільтра.";
+    }
+    ["Нові помилки", "Виправлено", "Спільні помилки"].forEach((s, i) => {
+      let b = document.createElement("button");
+      b.dataset.label = s;
+      b.onclick = () => {
+        current = i;
+        draw();
+      };
+      nav.append(b);
+    });
+    select.onchange = draw;
+    nav.append(select);
+    draw();
+  </script>
+</html>

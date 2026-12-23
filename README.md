@@ -2,6 +2,8 @@
 
 [**Open the inspection station**](https://latkonazar.github.io/edge-anomaly-detection/) · [Paper (PDF)](paper/quality.pdf) · [Conveyor video](docs/inspection-line.mp4) · [Українською](README.uk.md)
 
+**[DINOv2 + PatchCore](quality/vit.md)** reached **96.99%** pooled accuracy across 15 known products (1,673/1,725). The hybrid missed 17 defects and rejected 35 normal parts. DINOv2 alone reached 95.83%. The hybrid needs up to 75.15 MB per product. These exploratory CUDA results are separate from the browser demo. [All 17 profiles](benchmarks/vit/results.csv) · [Paired errors](benchmarks/vit/paired.csv)
+
 **[Two-scale PatchCore](quality/dual.md)** achieved **95.36%** binary accuracy (1,645/1,725) across 15 known categories. It missed 38 defects and rejected 42 normal items. The largest bundle is **14.284 MB** per product. Convolution weights and banks use INT8 storage with local CUDA FP16 execution. This exploratory result reflects repeated test-set analysis and needs independent validation. [PNG replay](benchmarks/edge/replay.csv).
 
 **PatchCore Edge 256** inspects a known product. Across 1,725 images from 15 categories, INT8 reached **88.00% accuracy**, **7.61 ms** median CPU inference on Ryzen 5 6600H and **3.14 MB** per product graph. With four threads it was 1.30× faster and 4.05× smaller than FP32.
@@ -21,7 +23,9 @@ The 560 px DINOv2 retrieval reference correctly classified 1,641 of 1,725 test i
 | PatchCore 256 | 0.960 | 88.52% | 1.89 ms |
 | DINOv2 448 | 0.988 | 94.26% | 17.66 ms |
 | DINOv2 560 | 0.990 | 95.13% | 31.09 ms |
-| PatchCore 256 + detail | 0.981 | **95.36%** | 22.63 ms |
+| PatchCore 256 + detail | 0.981 | 95.36% | 22.63 ms |
+| DINOv2 detail | 0.989 | 95.83% | — |
+| DINOv2 + PatchCore | 0.990 | **96.99%** | 72.39 ms |
 
 [Full benchmark](benchmarks/quality/overall.csv) · [GPU quick start and protocol](quality/README.md) · [Earlier report](paper/inspection.pdf)
 
