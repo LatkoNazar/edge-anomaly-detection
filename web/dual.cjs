@@ -70,6 +70,7 @@ const { chromium } = require("playwright-core"),
           const start = performance.now();
           const obs = new MutationObserver(() =>
             frames.push({
+              lowerBound: +$("score").dataset.lowerBound,
               frame: +$("fps").dataset.frame,
               time: +(performance.now() - start).toFixed(2),
               elapsed: +$("ms").textContent.split(" ")[0],

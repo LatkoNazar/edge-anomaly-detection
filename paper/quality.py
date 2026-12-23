@@ -702,7 +702,7 @@ para(
 title(674, "What changes in operation?")
 para(
     696,
-    "On all 1,725 frames, six CPU threads gave 143.53 ms p95 and 178.65 ms maximum after warm-up. Reading PNGs pushed 41 totals to at least 200 ms. We probe six of 512 groups, then rescan eight peak neighborhoods. CPU missed 40 defects and rejected 40 good parts. Four decisions changed versus CUDA. Precision, recall and F1 were each 96.82%.",
+    "Indexed CPU missed 40 defects and rejected 40 good parts. The camera checks the overview first. Its score alone exceeded the limit on 714 images, saving a detail pass with no change in 1,725 CPU decisions. At 30 Hz, a mixed bottle stream gave 15.40 decisions/s. A synthetic pattern gave 29.93/s because every frame was an early reject.",
     9.1,
 )
 para(

@@ -28,12 +28,18 @@ def weights(x, trim):
     return w / np.median(pool(x, w))
 
 
-def combine(a, b, wa, wb, baseline):
-    u, v = pool(a, wa), pool(b, wb)
+def context_score(b, wb, baseline):
+    """Second component of the Dual norm, including texture normalization."""
+    v = pool(b, wb)
     if len(baseline):
-        for x, r, mu in zip((a, b), (u, v), baseline, strict=True):
-            bg = np.median(x, axis=(1, 2))
-            r /= np.maximum(bg / mu, 1e-6)
+        v /= np.maximum(np.median(b, axis=(1, 2)) / baseline[1], 1e-6)
+    return v
+
+
+def combine(a, b, wa, wb, baseline):
+    u, v = pool(a, wa), context_score(b, wb, baseline)
+    if len(baseline):
+        u /= np.maximum(np.median(a, axis=(1, 2)) / baseline[0], 1e-6)
     return np.hypot(u, v)
 
 

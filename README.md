@@ -45,6 +45,8 @@ We tested 15 known categories, with a separate bank and threshold for each. Defe
 
 **The same accuracy hides different errors.** The CPU passed two good carpet samples that the GPU rejected. It also missed glue on a grid and a gray stroke on a tile. In total the CPU missed 40 defects and rejected 40 good parts. [Per-product results and failure cases](docs/paper.md#5-where-dual-fails)
 
+**CPU camera test.** The overview alone can prove a rejection. Every pass still requires both views. At 30 FPS input the CPU returned **15.40 decisions/s** on alternating good and defective bottles and 29.93 on a synthetic pattern that always triggered early rejection. Across [all 1,725 files](benchmarks/edge/cpu_live.csv) it skipped 714 detail passes and preserved every indexed CPU decision. [Timing and reproduction](quality/dual.md#cpu-camera-decisions)
+
 **60 FPS camera test.** On the same virtual 640 × 480 source, local CUDA delivered **58.12 decisions/s** in live mode versus 34.97 with exhaustive search. Live mode displayed 1744 decisions in 30 seconds, with 45.1 ms p95 from frame preparation to decision. Browser-only inference delivered about 0.8 decisions/s in a separate test. Physical capture needs validation. [Frame timings](benchmarks/edge/live_video.csv) · [Setup](quality/dual.md#high-rate-cuda-station)
 
 ## How Dual works

@@ -201,3 +201,44 @@ def test_recorded_live_cadence():
         assert all(0 < float(r["model_ms"]) <= float(r["elapsed_ms"]) for r in rows)
         if trial == "live":
             assert 45 <= 1000 * len(rows) / duration <= 60.1
+
+
+def test_context_score_is_a_lower_bound_on_both_paths():
+    from quality.dual import context_score
+
+    rng = np.random.default_rng(42)
+    detail, context = [rng.random((12, k, k), dtype=np.float32) for k in [16, 8]]
+    for product in ["carpet", "bottle"]:
+        wa, wb, baseline, _ = fit(detail[:9], context[:9], product)
+        lower = context_score(context, wb, baseline)
+        joint = combine(detail, context, wa, wb, baseline)
+        assert np.all(lower <= joint)
+        np.testing.assert_allclose(
+            lower, combine(np.zeros_like(detail), context, wa, wb, baseline)
+        )
+
+
+def test_cpu_camera_replay_equivalence():
+    live = read("cpu_live")
+    indexed = read("indexed")
+    assert len(live) == len(indexed) == 1725
+    for row, ref in zip(live, indexed, strict=True):
+        for key in ["product", "path", "reject", "threshold"]:
+            assert row[key] == ref[key]
+        assert int(row["reject"]) == (float(row["score"]) > float(row["threshold"]))
+        assert row["lower_bound"] in ("0", "1")
+        if row["lower_bound"] == "1":
+            assert row["reject"] == "1"
+            assert float(row["score"]) <= float(ref["score"]) + 1e-5
+        else:
+            assert abs(float(row["score"]) - float(ref["score"])) < 1e-5
+
+
+def test_cpu_video_records():
+    data = read("cpu_video")
+    for scene in ["synthetic", "bottles"]:
+        frames = [r for r in data if r["trial"] == scene]
+        assert len(frames) > 0
+        assert np.all(np.diff([int(r["frame"]) for r in frames]) > 0)
+        assert all(r["reject"] == "1" for r in frames if r["lower_bound"] == "1")
+        assert all(0 < float(r["model_ms"]) <= float(r["elapsed_ms"]) for r in frames)

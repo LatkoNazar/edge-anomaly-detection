@@ -54,9 +54,42 @@ For native inference use the [local site files](../docs/acceptance.md#local-lapt
 STATION_DUAL=1 STATION_CUDA=1 .gpu/bin/python -m demo.app
 ```
 
-Open [localhost](http://127.0.0.1:5050/), choose the recipe and **PatchCore Dual · GPU** or **PatchCore Dual · CPU**, then **INT8**. Allow a warm-up before starting the camera. The browser sends two RGB views to loopback. The server returns distances and weights. The interface combines scores and projects the highest responses onto the original frame. GPU video keeps up to three frames in flight, ignores stale replies and skips frames when full. CPU and browser modes process one frame at a time. FPS counts completed updates. The percentile describes the rank among normal calibration scores. It cannot estimate a defect probability.
+Open [localhost](http://127.0.0.1:5050/), choose the recipe and **PatchCore Dual · GPU** or **PatchCore Dual · CPU**, then **INT8**. Allow a warm-up before starting the camera. The browser sends two RGB views to loopback. The server returns distances and weights. The interface combines scores and projects the highest responses onto the original frame. GPU video keeps up to three frames in flight, ignores stale replies and skips frames when full. CPU live allows two frames in flight. The browser-only worker handles one at a time. FPS counts completed updates. The percentile describes the rank among normal calibration scores. It cannot estimate a defect probability.
 
 To regenerate the web assets after quality.deploy and the training steps above, run `.gpu/bin/python -m quality.dual_site artifacts/site`. The build command for the included WASM binary is at the top of web/dual.c (Zig 0.13). With Playwright Core installed, set CHROME to Chromium and CAMERA to an absolute path to a 30 FPS Y4M file. Run `node web/dual.cjs http://127.0.0.1:5050/ artifacts/check-` for the webcam, comparison, upload and 180-sample replay per enabled backend.
+
+### CPU camera decisions
+
+Select **PatchCore Dual · CPU**, **INT8**, then **Start camera**. The live CPU path starts with the 256 × 256 context view. The final Dual score is `hypot(detail, context)`, so it cannot be smaller than the context score alone. When the normalized context score exceeds the limit by more than 0.00001, the CPU can reject the frame immediately. It never accepts an item on the context view alone.
+
+A **≥** sign marks a lower bound. In this case the overlay uses the context map and the normal percentile stays blank. Photos, the sample rail and the FP32 comparison still run both views. The camera allows up to two pending frames. It drops incoming frames when both slots are occupied.
+
+[All CPU decisions](../benchmarks/edge/cpu_live.csv) matched the [previous indexed CPU replay](../benchmarks/edge/indexed.csv) on all 1,725 test images, including the same 40 misses and 40 false rejects. The CPU skipped detail for 714 images. The other 1,011 required both views. The average model time across the complete dataset fell from 103.78 to 62.36 ms. Serial throughput based on summed model time rose from 9.64 to 16.04 images/s. Camera transport, PNG decoding and final display are outside this estimate. The new timer includes input normalization and the context check.
+
+| CPU live path | Images | Median | p95 | Maximum |
+|---|---:|---:|---:|---:|
+| Context rejection | 714 | 10.67 ms | 15.91 ms | 18.01 ms |
+| Both views | 1,011 | 97.29 ms | 114.62 ms | 172.40 ms |
+| All images | 1,725 | 87.76 ms | 110.00 ms | 172.40 ms |
+
+We used the same seed-42 product banks and thresholds, Ryzen 5 6600H, six PyTorch threads, batch one and five warm-ups per category. Replay uses full-resolution MVTec files and the [original Dual framing](#method). The live counter measures completed decisions. A camera can supply frames faster than the detector finishes them.
+
+[Camera frame log](../benchmarks/edge/cpu_video.csv) · Chromium, local bottle bank, 640 × 480 virtual input at 30 Hz, 30 seconds per run. Elapsed time includes preparation, loopback, queueing and scoring.
+
+| Input | Decisions | Early rejects | Decisions/s | Elapsed median | p95 |
+|---|---:|---:|---:|---:|---:|
+| FFmpeg test pattern | 898 | 898 | 29.93 | 31.6 ms | 46.6 ms |
+| Mixed bottle replay | 462 | 312 | 15.40 | 34.9 ms | 248.8 ms |
+
+The test pattern is unlike a normal bottle, so all decisions finish early. The mixed loop alternates six good and six defective images from the published samples, holding each one for 15 frames. We resize each image to 480 × 480 with bilinear filtering, center it on white and encode as YUV420p. Frame sampling is load-dependent. The number of decisions per product varies. This trial measures throughput rather than classification accuracy.
+
+With the camera server running, set CHROME to Chromium and use the following commands from the source checkout. For the synthetic trial, substitute the Y4M file from [the original camera test](../PROJECT.md#verify-the-browser-and-render-artifacts).
+
+```bash
+.gpu/bin/python -m quality.inspect --device cpu --live --replay artifacts/cpu-live.csv
+.gpu/bin/python -m quality.cpu_camera artifacts/bottles.y4m
+CAMERA="$PWD/artifacts/bottles.y4m" MODE=dual_cpu VIDEO_MS=30000 SHORT=1 node web/dual.cjs http://127.0.0.1:5050/ artifacts/mixed-
+```
 
 ### High-rate CUDA station
 

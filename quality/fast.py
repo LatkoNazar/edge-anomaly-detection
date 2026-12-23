@@ -5,6 +5,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from quality.detail import feature
+from quality.dual import context_score
 
 
 def fold(module):
@@ -89,19 +90,45 @@ class Cpu:
         self.full = engine.detail
         self.w = torch.from_numpy(engine.params[0])
 
+        self.params = engine.params
+        self.limit = engine.limit
+        self.mean = torch.tensor([0.485, 0.456, 0.406])
+        self.std = torch.tensor([0.229, 0.224, 0.225])
+        self.early = False
+
+    def context_map(self, y):
+        f = feature(self.net, y.to(memory_format=torch.channels_last))[0]
+        return (2 - (f @ self.bank).amax(1)).view(1, *self.net.grid).numpy()
+
+    def detail_map(self, x):
+        f = feature(self.net, x.to(memory_format=torch.channels_last))[0]
+        z = self.search(f)
+        # Exact rescore of all 3x3 neighborhoods of the eight most
+        # suspicious positions. The spatial weights are fixed at fit.
+        h, w = self.net.grid
+        weighted = F.avg_pool2d((2 - z).view(1, h, w), 3, 1, 1)[0] * self.w
+        peaks = weighted.flatten().topk(8).indices
+        offsets = torch.tensor([-w - 1, -w, -w + 1, -1, 0, 1, w - 1, w, w + 1])
+        ids = (peaks[:, None] + offsets).flatten().clamp(0, h * w - 1).unique()
+        z[ids] = (f[ids] @ self.full).amax(1)
+        return (2 - z).view(1, h, w).numpy()
+
     def run(self, x, y):
-        maps = []
-        for inp, detail in [(x, True), (y, False)]:
-            f = feature(self.net, inp.to(memory_format=torch.channels_last))[0]
-            z = self.search(f) if detail else (f @ self.bank).amax(1)
-            if detail:
-                # Exact rescore of all 3x3 neighborhoods of the eight most
-                # suspicious positions. The spatial weights are fixed at fit.
-                h, w = self.net.grid
-                weighted = F.avg_pool2d((2 - z).view(1, h, w), 3, 1, 1)[0] * self.w
-                peaks = weighted.flatten().topk(8).indices
-                offsets = torch.tensor([-w - 1, -w, -w + 1, -1, 0, 1, w - 1, w, w + 1])
-                ids = (peaks[:, None] + offsets).flatten().clamp(0, h * w - 1).unique()
-                z[ids] = (f[ids] @ self.full).amax(1)
-            maps.append((2 - z).view(1, *self.net.grid).numpy())
-        return maps
+        return self.detail_map(x), self.context_map(y)
+
+    def normalize(self, pixels, h, w):
+        image = pixels.view(1, h, w, 3).float().div_(255).sub_(self.mean).div_(self.std)
+        return image.permute(0, 3, 1, 2)
+
+    def rgb(self, raw, h, w):
+        """Evaluate the cheap view first. Only skip detail for a proven reject."""
+        pixels = torch.frombuffer(bytearray(raw), dtype=torch.uint8)
+        offset = h * w * 3
+        b = self.context_map(self.normalize(pixels[offset:], 256, 256))
+        self.early = bool(
+            context_score(b, self.params[1], self.params[2])[0] > self.limit + 1e-5
+        )
+        if self.early:
+            # A zero contribution represents a lower bound, never a full score.
+            return self.w.new_zeros((1, h // 8, w // 8)).numpy(), b
+        return self.detail_map(self.normalize(pixels[:offset], h, w)), b

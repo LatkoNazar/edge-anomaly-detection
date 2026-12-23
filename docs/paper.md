@@ -115,6 +115,12 @@ At a fixed virtual 60 FPS input (640 × 480, bottle bank), the live path deliver
 
 In an earlier Chromium trial, the local GPU processed a virtual 640 × 480 bottle stream at 29.97 updates/s for 30 seconds. The p95 elapsed time from input preparation through the decision was 58.9 ms. Up to three frames can be in flight. During concurrent browser inference, throughput fell to 24.73 updates/s and p95 rose to 119.7 ms. [Frame log](../benchmarks/edge/dual_video.csv)
 
+### CPU camera follow-up
+
+Because the joint score is a Euclidean norm, the overview score is a lower bound. If it already exceeds the threshold, the system can reject the frame before encoding the detail view. A pass always uses both views. The [CPU live replay](../benchmarks/edge/cpu_live.csv) skipped 714 detail views and preserved all 1,725 decisions of the indexed CPU version. Mean time dropped from 103.78 to 62.36 ms. Serial throughput estimated from total model time was 16.04 images/s.
+
+A 30 Hz synthetic test pattern yielded 29.93 decisions/s, but every frame was an early rejection. A second 30 Hz stream alternating good and defective bottle images yielded **15.40 decisions/s**. The latter missed the 25–30 FPS goal. Processing a correct part still requires the full detail encoder. Frame sampling depends on load, so this test measures throughput only. [Frame log](../benchmarks/edge/cpu_video.csv) · [Reproduction](../quality/dual.md#cpu-camera-decisions)
+
 ## 7. Reproduction and remaining work
 
 Start with the [dataset and baseline](../PROJECT.md), then run the [256 px training protocol](../quality/README.md#full-reproduction). Rebuild [Dual](../quality/dual.md#reproduce) and the optional [DINOv2 comparison](../quality/vit.md#reproduction). The [deployment guide](acceptance.md) describes the webcam test and hardware migration.

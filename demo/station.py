@@ -104,7 +104,10 @@ def run(cat, mode):
     return (
         result.astype("<f4").tobytes(),
         200,
-        {"Content-Type": "application/octet-stream", "X-Inference-Ms": str(ms)},
+        {
+            "Content-Type": "application/octet-stream",
+            "X-Inference-Ms": str(ms),
+        },
     )
 
 
@@ -125,8 +128,9 @@ def load_dual(cat, mode):
         root=Path(os.getenv("STATION_MODELS", "artifacts/quality")),
         device="cpu" if mode.startswith("cpu") else "cuda",
         fp32=mode.endswith("32"),
-        indexed=mode == "cpu",
-        live=mode == "cuda" and os.getenv("STATION_EXHAUSTIVE") != "1",
+        indexed=mode in ("cpu", "cpu_live"),
+        live=mode == "cpu_live"
+        or (mode == "cuda" and os.getenv("STATION_EXHAUSTIVE") != "1"),
     )
 
 
@@ -139,7 +143,7 @@ def dual_predict(cat, mode, raw, h, w):
     if torch.get_num_threads() != n:
         torch.set_num_threads(n)
     engine = load_dual(cat, mode)
-    if mode == "cuda" and engine.fast is not None:
+    if engine.live:
         t = time.perf_counter()
         with torch.inference_mode():
             a, b = engine.fast.rgb(raw, h, w)
@@ -150,9 +154,13 @@ def dual_predict(cat, mode, raw, h, w):
         t = time.perf_counter()
         a, b = engine.maps(x, y)
     elapsed = (time.perf_counter() - t) * 1000
-    return b"".join(
-        x.astype("<f4", copy=False).tobytes() for x in (a, b, *engine.params[:2])
-    ), elapsed
+    return (
+        b"".join(
+            x.astype("<f4", copy=False).tobytes() for x in (a, b, *engine.params[:2])
+        ),
+        elapsed,
+        mode == "cpu_live" and engine.fast.early,
+    )
 
 
 @api.post("/station/dual/<cat>/<mode>")
@@ -160,7 +168,7 @@ def dual_route(cat, mode):
     if (
         not dual_enabled()
         or cat not in CATS
-        or mode not in ("cpu", "cpu32", "cuda", "cuda32")
+        or mode not in ("cpu", "cpu_live", "cpu32", "cuda", "cuda32")
     ):
         abort(404)
     if mode.startswith("cuda") and os.getenv("STATION_CUDA") != "1":
@@ -172,9 +180,15 @@ def dual_route(cat, mode):
         abort(400)
     raw = request.get_data()
     with lock:
-        result, ms = dual_worker.submit(dual_predict, cat, mode, raw, h, w).result()
+        result, ms, lower = dual_worker.submit(
+            dual_predict, cat, mode, raw, h, w
+        ).result()
     return (
         result,
         200,
-        {"Content-Type": "application/octet-stream", "X-Inference-Ms": str(ms)},
+        {
+            "Content-Type": "application/octet-stream",
+            "X-Inference-Ms": str(ms),
+            "X-Score-Lower-Bound": str(int(lower)),
+        },
     )

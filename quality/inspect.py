@@ -38,8 +38,10 @@ class Inspector:
             self.limit = float(f["threshold"])
 
         self.fast = None
-        if live:
-            if device != "cuda" or fp32:
+        if live and device == "cpu" and (not indexed or fp32):
+            raise ValueError("CPU live search requires the indexed model")
+        if live and device == "cuda":
+            if fp32:
                 raise ValueError("Live search requires CUDA FP16")
             from quality.live import Live
 
@@ -48,6 +50,13 @@ class Inspector:
             from quality.fast import Cpu
 
             self.fast = Cpu(self)
+
+    def live_metadata(self):
+        if not self.live:
+            return {}
+        if hasattr(self.fast, "early"):
+            return {"lower_bound": int(self.fast.early)}
+        return {"rechecked": int(self.fast.rechecked)}
 
     @torch.inference_mode()
     def maps(self, x, y):
@@ -76,7 +85,7 @@ class Inspector:
         ms = (time.perf_counter() - t) * 1000
         s = float(combine(a, b, *self.params)[0])
         return {
-            **({"rechecked": int(self.fast.rechecked)} if self.live else {}),
+            **self.live_metadata(),
             "score": s,
             "threshold": self.limit,
             "reject": int(s > self.limit),
@@ -94,11 +103,9 @@ def main():
     group.add_argument("--inspect", type=Path)
     group.add_argument("--replay", type=Path)
     p.add_argument(
-        "--live", action="store_true", help="Use the indexed CUDA webcam path"
+        "--live", action="store_true", help="Use the live CPU or CUDA webcam path"
     )
     args = p.parse_args()
-    if args.live and args.device != "cuda":
-        p.error("--live requires CUDA")
     torch.set_num_threads(6 if args.device == "cpu" else 2)
     if args.inspect:
         if not args.category:
