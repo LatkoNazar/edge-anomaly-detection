@@ -52,8 +52,8 @@ python video/prepare.py
 npm install --prefix video
 (cd video && npx remotion render index.jsx Inspection ../artifacts/render.mp4 --concurrency=4 --crf=17 --image-format=png)
 ffmpeg -y -i artifacts/render.mp4 -c copy -movflags +faststart docs/inspection-line.mp4
-ffmpeg -y -ss 2.88 -i docs/inspection-line.mp4 -frames:v 1 -q:v 2 docs/line.jpg
-ffmpeg -y -i docs/inspection-line.mp4 -vf 'fps=15,scale=960:-2:flags=lanczos' -c:v libwebp_anim -quality 77 -loop 0 -an docs/conveyor.webp
+ffmpeg -y -ss 2.88 -i docs/inspection-line.mp4 -frames:v 1 -q:v 2 artifacts/line.jpg
+ffmpeg -y -i docs/inspection-line.mp4 -vf 'fps=15,scale=960:-2:flags=lanczos' -c:v libwebp_anim -quality 77 -loop 0 -an artifacts/conveyor.webp
 python -m web.build artifacts/site web/node_modules
 ```
 

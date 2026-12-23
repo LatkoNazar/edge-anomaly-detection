@@ -68,6 +68,10 @@ A local defect can leave most patches recognizable. In [15 held-out category tri
 
 </details>
 
+## GitHub Pages
+
+Edit the [layout](web/index.html), [styles](web/style.css) and [station logic](web/app.js) in `master`. [Dual inference](web/dual.js) uses a [browser worker](web/dual-worker.js). The [build script](web/build.py) assembles the static site from local model artifacts. GitHub serves the root of [`gh-pages`](https://github.com/LatkoNazar/edge-anomaly-detection/tree/gh-pages). Changes to `master` require a separate publish to that branch.
+
 ## Experiment setup
 
 We used seed 42, 2,900 normal training images to build the banks and 729 separate normals for calibration. We repeatedly examined the test set during development. Results are exploratory and need an independent production trial.

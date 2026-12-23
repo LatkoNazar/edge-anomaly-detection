@@ -47,7 +47,7 @@ coverage.xml
 *.mo
 *.pot
 
-# Django stuff:
+# Logs
 *.log
 
 # Sphinx documentation
@@ -58,6 +58,9 @@ target/
 
 # DotEnv configuration
 .env
+.env.*
+!.env.example
+!.env.*.example
 
 # Database
 *.db
@@ -75,8 +78,6 @@ target/
 # Jupyter NB Checkpoints
 .ipynb_checkpoints/
 
-# exclude data from source control by default
-
 # Mac OS-specific storage files
 .DS_Store
 
@@ -87,14 +88,14 @@ target/
 # Mypy cache
 .mypy_cache/
 
-# Data Folder
-
-/data/mvtec/
-/artifacts/
+# Local environments and caches
 .venv/
-__pycache__/
+.gpu/
 .pytest_cache/
 .ruff_cache/
-/video/node_modules
+node_modules
+
+# Dataset, generated measurements and video inputs
+/data/mvtec/
+/artifacts/
 /video/cases.json
-node_modules/
