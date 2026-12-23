@@ -5,8 +5,8 @@ const Root = () => (
   <Composition
     id="Inspection"
     component={Line}
-    durationInFrames={900}
-    fps={30}
+    durationInFrames={1800}
+    fps={60}
     width={1600}
     height={900}
   />

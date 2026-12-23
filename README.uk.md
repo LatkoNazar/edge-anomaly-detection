@@ -6,11 +6,11 @@
 
 [Відкрити демо](https://latkonazar.github.io/edge-anomaly-detection/) · [Дослідження англійською](docs/paper.md) · [PDF](paper/quality.pdf) · [Локальний запуск](#локальний-запуск)
 
-[![Конвеєр розділяє справні та дефектні пляшки, гайки й горіхи. Натисніть, щоб відкрити відеопрогравач.](docs/conveyor.webp)](https://latkonazar.github.io/edge-anomaly-detection/inspection-line.mp4)
+[![Конвеєр розділяє справні та дефектні пляшки, гайки й горіхи. Натисніть, щоб відкрити відеопрогравач.](docs/conveyor.webp)](https://latkonazar.github.io/edge-anomaly-detection/inspection-line.mp4?v=dual60)
 
-[Відкрити програвач](https://latkonazar.github.io/edge-anomaly-detection/inspection-line.mp4) · [Завантажити MP4](https://raw.githubusercontent.com/LatkoNazar/edge-anomaly-detection/master/docs/inspection-line.mp4) · 30 секунд, без звуку
+[Відкрити програвач](https://latkonazar.github.io/edge-anomaly-detection/inspection-line.mp4?v=dual60) · [Завантажити MP4](https://raw.githubusercontent.com/LatkoNazar/edge-anomaly-detection/master/docs/inspection-line.mp4?v=dual60) · 30 секунд · 1600 × 900 · 60 FPS · без звуку
 
-Анімація відтворює [записані рішення](video/prepare.py) першої INT8-моделі з вхідним зображенням 96 × 96. Швидкість стрічки умовна. В інтерактивному демо **PatchCore Dual** обчислює результат для кожного прийнятого кадру.
+Конвеєр відтворює [24 рішення](benchmarks/edge/live.csv) **PatchCore Dual Live**. Після кожного сканування видно оцінку, поріг для виробу й виміряний час обробки на GPU. Рух стрічки сповільнено для наочності. Наприкінці порівнюємо [два 30-секундні прогони](benchmarks/edge/live_video.csv) на одному віртуальному джерелі 60 FPS.
 
 На тестовій вибірці MVTec AD модель Dual правильно оцінила **1 645 із 1 725 зображень (95,36%)**. Комплект для одного типу виробу займає до **14,284 МБ**. Медіана часу інференсу склала **99,27 мс на CPU** та **14,03 мс на GPU в режимі Live**. Гібрид із DINOv2 досяг 96,99% за розміру до 75,15 МБ. [Як ліміт розміру впливає на якість](docs/paper.md#4-what-the-size-limit-costs)
 

@@ -52,8 +52,11 @@ uv pip install reportlab==5.2.0
 python paper/render.py
 python video/prepare.py
 npm install --prefix video
-(cd video && npx remotion render index.jsx Inspection ../docs/inspection-line.mp4 --concurrency=2)
+(cd video && npx remotion render index.jsx Inspection ../artifacts/render.mp4 --concurrency=4 --crf=22 --x264-preset=veryfast)
+ffmpeg -y -i artifacts/render.mp4 -c copy -movflags +faststart docs/inspection-line.mp4
+ffmpeg -y -ss 3.95 -i docs/inspection-line.mp4 -frames:v 1 -q:v 2 docs/line.jpg
+ffmpeg -y -i docs/inspection-line.mp4 -vf 'fps=15,scale=960:-2:flags=lanczos' -c:v libwebp_anim -quality 72 -loop 0 -an docs/conveyor.webp
 python -m web.build artifacts/site web/node_modules
 ```
 
-The PDF renderer uses DejaVu Sans fonts from the standard Linux path. The video replays the first four normals and four round-robin defective examples for each of three categories. Each prediction comes from the stored native CPU run. The scanner position and playback speed are illustrative. A mismatched reference and decision is a real error.
+The PDF renderer uses DejaVu Sans fonts from the standard Linux path. The video replays the first four normals and four round-robin defective examples for each of three categories. Each prediction and GPU time comes from [Dual Live](benchmarks/edge/live.csv). The last three seconds compare completed updates from the [virtual camera trials](benchmarks/edge/live_video.csv). The MP4 runs at 60 FPS. The inline README copy runs at 15 FPS. The scanner position and playback speed are illustrative. A mismatched reference and decision is a real error.

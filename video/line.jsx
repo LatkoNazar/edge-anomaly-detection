@@ -1,6 +1,13 @@
 import React from "react";
-import { AbsoluteFill, Img, useCurrentFrame } from "remotion";
-import cases from "./cases.json";
+import {
+  AbsoluteFill,
+  Img,
+  useCurrentFrame,
+  useVideoConfig,
+  interpolate,
+} from "remotion";
+import data from "./cases.json";
+const { cases, stats } = data;
 const teal = "#53e1ba",
   red = "#ff865f",
   ink = "#0d1b23",
@@ -19,10 +26,88 @@ function lane(x, sign) {
   const t = Math.min(1, Math.max(0, (x - 700) / 520));
   return 455 + sign * 146 * t * t * (3 - 2 * t);
 }
+function Benchmark({ time }) {
+  const ease = (start) =>
+    interpolate(time, [start, start + 0.46], [0, 1], {
+      extrapolateLeft: "clamp",
+      extrapolateRight: "clamp",
+    });
+  return (
+    <AbsoluteFill
+      style={{ background: ink, color: "#f5faf8", fontFamily: font }}
+    >
+      <div style={abs(90, 78, { ...label, color: teal })}>
+        /// LINE 01 &nbsp; / &nbsp; VIRTUAL CAMERA BENCHMARK
+      </div>
+      <div
+        style={abs(86, 139, {
+          fontSize: 64,
+          fontWeight: 700,
+          letterSpacing: -2,
+        })}
+      >
+        How fast can the station inspect?
+      </div>
+      <div style={abs(91, 252, { color: gray, fontSize: 29 })}>
+        RTX 3050 Laptop · 640 × 480 input · 60 FPS · 30 seconds per run
+      </div>
+      {["exhaustive", "live"].map((key, i) => {
+        const c = i ? teal : "#90bad0";
+        return (
+          <div
+            key={key}
+            style={abs(90, 365 + i * 138, { width: 1420, height: 98 })}
+          >
+            <div style={abs(0, 10, { fontWeight: 700, fontSize: 32 })}>
+              {i ? "Dual Live" : "Full search"}
+            </div>
+            <div
+              style={abs(283, 0, {
+                background: "#233640",
+                borderRadius: 8,
+                width: 830,
+                height: 65,
+              })}
+            >
+              <div
+                style={{
+                  height: "100%",
+                  width: ((830 * stats[key]) / 60) * ease(i * 0.1),
+                  background: c,
+                  borderRadius: 8,
+                }}
+              />
+            </div>
+            <div
+              style={abs(1160, 0, {
+                fontFamily: mono,
+                fontSize: 48,
+                color: c,
+                fontWeight: 700,
+              })}
+            >
+              {stats[key].toFixed(2)}
+              <span style={{ fontSize: 26 }}> / s</span>
+            </div>
+          </div>
+        );
+      })}
+      <div style={abs(90, 668, { fontSize: 36, fontWeight: 700 })}>
+        {stats.frames.toLocaleString("en-US")} decisions in 30 seconds
+      </div>
+      <div style={abs(90, 745, { fontSize: 26, color: gray })}>
+        All 1,725 MVTec AD decisions matched full search · 95.36% accuracy
+      </div>
+    </AbsoluteFill>
+  );
+}
 export const Line = () => {
   const frame = useCurrentFrame(),
-    scene = Math.floor(frame / 300),
-    f = frame % 300;
+    { fps, durationInFrames } = useVideoConfig();
+  const seconds = frame / fps;
+  if (seconds >= 27) return <Benchmark time={seconds - 27} />;
+  const scene = Math.floor(seconds / 9),
+    f = ((seconds - scene * 9) * 300) / 9;
   const group = cases.slice(scene * 8, scene * 8 + 8);
   const pos = (i) => f * 12.3 - 90 - i * 260;
   const seen = group.filter((r, i) => pos(i) >= 580);
@@ -63,10 +148,10 @@ export const Line = () => {
           fontWeight: 700,
         })}
       >
-        PatchCore · INT8
+        PatchCore Dual · Live
       </div>
       <div style={abs(1080, 105, { ...label, width: 455, textAlign: "right" })}>
-        CPU &nbsp; / &nbsp; BATCH 1 &nbsp; / &nbsp; 96 × 96
+        CUDA FP16 &nbsp; / &nbsp; INT8 STORAGE
       </div>
       <svg width="1600" height="900" style={abs(0, 0)}>
         <defs>
@@ -171,30 +256,33 @@ export const Line = () => {
           boxShadow: "0 0 16px 4px #4ac6ff",
         })}
       />
-      {["DECISION", "SCORE / LIMIT", "INFERENCE", "GROUND TRUTH"].map(
-        (title, i) => (
-          <div key={title} style={abs([62, 412, 858, 1190][i], 720)}>
-            <div style={label}>{title}</div>
-            <div
-              style={{
-                marginTop: 8,
-                fontSize: 32,
-                fontWeight: 700,
-                color: i === 0 ? color : "white",
-              }}
-            >
-              {r
-                ? [
-                    (reject(r) ? "Reject" : "Pass") + "  #0" + seen.length,
-                    r.score.toFixed(3) + " / " + r.limit.toFixed(3),
-                    r.ms.toFixed(2) + " ms",
-                    r.ref.replaceAll("_", " "),
-                  ][i]
-                : ["Scanning…", "—", "—", "—"][i]}
-            </div>
+      {[
+        "DECISION",
+        "SCORE / LIMIT",
+        r?.rechecked ? "FULL RECHECK" : "GPU INFERENCE",
+        "GROUND TRUTH",
+      ].map((title, i) => (
+        <div key={title} style={abs([62, 412, 858, 1190][i], 720)}>
+          <div style={label}>{title}</div>
+          <div
+            style={{
+              marginTop: 8,
+              fontSize: 32,
+              fontWeight: 700,
+              color: i === 0 ? color : "white",
+            }}
+          >
+            {r
+              ? [
+                  (reject(r) ? "Reject" : "Pass") + "  #0" + seen.length,
+                  r.score.toFixed(3) + " / " + r.limit.toFixed(3),
+                  r.ms.toFixed(2) + " ms",
+                  r.ref.replaceAll("_", " "),
+                ][i]
+              : ["Scanning…", "—", "—", "—"][i]}
           </div>
-        ),
-      )}
+        </div>
+      ))}
       <div style={abs(62, 844, { fontSize: 18, color: gray })}>
         MVTec AD · MVTec Software GmbH · CC BY-NC-SA 4.0 · Resized samples with
         measured decisions · Illustrative belt speed
@@ -204,7 +292,7 @@ export const Line = () => {
         style={abs(0, 895, {
           background: teal,
           height: 5,
-          width: (1600 * (frame + 1)) / 900,
+          width: (1600 * (frame + 1)) / durationInFrames,
         })}
       />
     </AbsoluteFill>

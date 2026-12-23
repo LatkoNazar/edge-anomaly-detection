@@ -6,11 +6,11 @@ Choose a product, then inspect a photo or a webcam stream. PatchCore Dual compar
 
 [Try the web demo](https://latkonazar.github.io/edge-anomaly-detection/) · [Research paper](docs/paper.md) · [PDF](paper/quality.pdf) · [Run locally](#run-locally)
 
-[![A conveyor routes bottles, metal nuts and hazelnuts to separate pass and reject lanes. Open the full video with playback controls.](docs/conveyor.webp)](https://latkonazar.github.io/edge-anomaly-detection/inspection-line.mp4)
+[![A conveyor routes bottles, metal nuts and hazelnuts to separate pass and reject lanes. Open the full video with playback controls.](docs/conveyor.webp)](https://latkonazar.github.io/edge-anomaly-detection/inspection-line.mp4?v=dual60)
 
-[Watch with controls](https://latkonazar.github.io/edge-anomaly-detection/inspection-line.mp4) · [Download MP4](https://raw.githubusercontent.com/LatkoNazar/edge-anomaly-detection/master/docs/inspection-line.mp4) · 30 seconds, silent
+[Watch with controls](https://latkonazar.github.io/edge-anomaly-detection/inspection-line.mp4?v=dual60) · [Download MP4](https://raw.githubusercontent.com/LatkoNazar/edge-anomaly-detection/master/docs/inspection-line.mp4?v=dual60) · 30 seconds · 1600 × 900 · 60 FPS · silent
 
-The animation replays [recorded decisions](video/prepare.py) from the original 96 px INT8 detector. Belt speed is illustrative. The live demo runs **PatchCore Dual** on each submitted frame.
+The conveyor replays [24 recorded decisions](benchmarks/edge/live.csv) from **PatchCore Dual Live**. Each scan shows the score, product threshold and measured GPU time. The animation slows the belt for readability. The final chart compares [two 30-second runs](benchmarks/edge/live_video.csv) on the same virtual 60 FPS source.
 
 On the MVTec AD test set, Dual classified **1,645 of 1,725 images correctly (95.36%)** with up to **14.284 MB per product**. Median inference took **99.27 ms on CPU** and **14.03 ms on GPU in live mode**. A larger DINOv2 hybrid reached 96.99% and needed up to 75.15 MB. [What the size limit costs](docs/paper.md#4-what-the-size-limit-costs)
 
