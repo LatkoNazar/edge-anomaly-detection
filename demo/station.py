@@ -126,6 +126,7 @@ def load_dual(cat, mode):
         device="cpu" if mode.startswith("cpu") else "cuda",
         fp32=mode.endswith("32"),
         indexed=mode == "cpu",
+        live=mode == "cuda" and os.getenv("STATION_EXHAUSTIVE") != "1",
     )
 
 
@@ -138,11 +139,16 @@ def dual_predict(cat, mode, raw, h, w):
     if torch.get_num_threads() != n:
         torch.set_num_threads(n)
     engine = load_dual(cat, mode)
-    pixels = np.frombuffer(raw, np.uint8)
-    x = inputs(pixels[: h * w * 3].reshape(1, h, w, 3))
-    y = inputs(pixels[h * w * 3 :].reshape(1, 256, 256, 3))
-    t = time.perf_counter()
-    a, b = engine.maps(x, y)
+    if mode == "cuda" and engine.fast is not None:
+        t = time.perf_counter()
+        with torch.inference_mode():
+            a, b = engine.fast.rgb(raw, h, w)
+    else:
+        pixels = np.frombuffer(raw, np.uint8)
+        x = inputs(pixels[: h * w * 3].reshape(1, h, w, 3))
+        y = inputs(pixels[h * w * 3 :].reshape(1, 256, 256, 3))
+        t = time.perf_counter()
+        a, b = engine.maps(x, y)
     elapsed = (time.perf_counter() - t) * 1000
     return b"".join(
         x.astype("<f4", copy=False).tobytes() for x in (a, b, *engine.params[:2])

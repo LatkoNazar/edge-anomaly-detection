@@ -70,6 +70,7 @@ const { chromium } = require("playwright-core"),
           const start = performance.now();
           const obs = new MutationObserver(() =>
             frames.push({
+              frame: +$("fps").dataset.frame,
               time: +(performance.now() - start).toFixed(2),
               elapsed: +$("ms").textContent.split(" ")[0],
               model: parseFloat($("kernel").textContent.split("·")[1]),
@@ -90,6 +91,18 @@ const { chromium } = require("playwright-core"),
         Number(process.env.VIDEO_MS || 5000),
       );
       assert(video.frames.length > 0);
+      if (process.env.MIN_FPS) {
+        assert(video.sourceFps >= Number(process.env.MIN_FPS));
+        assert(
+          (video.frames.length * 1000) / video.duration >=
+            Number(process.env.MIN_FPS),
+        );
+        assert(
+          video.frames.every(
+            (f, i, a) => f.frame > 0 && (!i || f.frame > a[i - 1].frame),
+          ),
+        );
+      }
       fs.writeFileSync(
         process.argv[3] + k + "-video.json",
         JSON.stringify(video),

@@ -58,7 +58,34 @@ Open [localhost](http://127.0.0.1:5050/), choose the recipe and **PatchCore Dual
 
 To regenerate the web assets after quality.deploy and the training steps above, run `.gpu/bin/python -m quality.dual_site artifacts/site`. The build command for the included WASM binary is at the top of web/dual.c (Zig 0.13). With Playwright Core installed, set CHROME to Chromium and CAMERA to an absolute path to a 30 FPS Y4M file. Run `node web/dual.cjs http://127.0.0.1:5050/ artifacts/check-` for the webcam, comparison, upload and 180-sample replay per enabled backend.
 
-### Web verification
+### High-rate CUDA station
+
+**PatchCore Dual · GPU** with **INT8** uses the live CUDA path by default. Request a 60 FPS camera mode and keep a single product loaded. Hover over the FPS value to see the negotiated source rate. A 30 FPS camera supplies at most 30 distinct images per second. The rolling rate counts decisions applied to the matching frame and discards stale replies. Capture and display hardware can impose additional limits.
+
+The model files, view sizes and thresholds stay fixed. RGB conversion and normalization run on the GPU. The detail bank is split into 512 balanced groups at load time. Each query selects 12 groups. We sort assignments by group, pack them into 64-row tiles, mask padding and reduce the maximum similarity across tiles. Grouping does not require copying per-group counts back to the host. A full scan refines the 3 × 3 neighborhoods around 32 peaks. The context scan stays exhaustive.
+
+The first version missed a gray stroke on a tile and correctly recovered two normal carpets. We added an exhaustive detail rescan within ±5% of the decision threshold, reusing the same descriptors. This safeguard was introduced after error analysis on the test set. A stream of borderline parts can cost more time than the throughput trial. Set `STATION_EXHAUSTIVE=1` before starting the local server to use the original GPU path. The CLI keeps exhaustive CUDA as the default.
+
+**Reproduction.** Use the seed-42 Dual bundles, PyTorch 2.6.0 CUDA 12.4, two host threads, RTX 3050 Laptop and Ryzen 5 6600H. Run the web tests separately from file replay, after starting the station. Set CHROME to the Chromium executable and install the dependencies in web/package.json. The synthetic camera loops 60 distinct frames from FFmpeg testsrc2 at twice their original rate.
+
+```bash
+OPENBLAS_NUM_THREADS=1 .gpu/bin/python -m quality.inspect --live --replay artifacts/live.csv
+ffmpeg -loglevel error -f lavfi -i 'testsrc2=s=640x480:r=30' -frames:v 60 -f yuv4mpegpipe - | sed '1s/F30:1/F60:1/' > artifacts/60.y4m
+CAMERA="$PWD/artifacts/60.y4m" MODE=dual_gpu MIN_FPS=45 VIDEO_MS=30000 node web/dual.cjs http://127.0.0.1:5050/ artifacts/live-
+```
+
+For the control, restart the station with exhaustive search, omit MIN_FPS and use a different output prefix. The video test counts completed decisions from the UI over 30 seconds after warm-up. The frame number tracks submitted frames. Dropped frames before submission are absent. Elapsed time covers input preparation, loopback, queueing, inference and score calculation. It excludes camera exposure and physical display refresh. Data from the virtual source measure throughput only.
+
+[All 1,725 images](../benchmarks/edge/live.csv) produced the same binary decisions as exhaustive GPU inference with 93 near-threshold rescans. Model p50/p95/max was 14.03/25.62/35.91 ms including transfer, normalization and the initial decision check. All [180 web samples](../benchmarks/edge/live_web.csv) matched their live CLI decisions.
+
+| 60 FPS source · 30 s | Updates | Updates/s | Elapsed median | p95 | Max |
+|---|---:|---:|---:|---:|---:|
+| Full search | 1049 | 34.97 | 76.9 ms | 83.6 ms | 97.6 ms |
+| Indexed with rescans | 1744 | 58.12 | 29.8 ms | 45.1 ms | 54.8 ms |
+
+[Paired source, per-frame logs](../benchmarks/edge/live_video.csv) · Both runs use the bottle bank and identical 60 FPS camera settings. The server permits three outstanding frames, so throughput can exceed the reciprocal of latency.
+
+### Earlier web verification
 
 [Chromium replay](../benchmarks/edge/dual_web.csv) used 12 published crops per product from the same seed-42 study. All 540 decisions matched their native references. Compare dual_gpu to exhaustive CUDA, dual_cpu and dual to indexed CPU. Elapsed times include category switches and first loads. These checks establish implementation agreement on samples only.
 

@@ -102,13 +102,18 @@ The CPU builds 512 balanced groups in memory and searches six groups for each de
 | Device and path | Median | p95 | Maximum |
 |---|---:|---:|---:|
 | CPU indexed, 1,725 images | 99.27 ms | 143.53 ms | 178.65 ms |
+| GPU live, 1,725 images | 14.03 ms | 25.62 ms | 35.91 ms |
 | GPU exhaustive, 1,725 images | 22.63 ms | 26.27 ms | 28.74 ms |
 
 On 75 matching file IDs, the CPU median fell from 577.72 to 99.61 ms (5.80×). CUDA FP32 to FP16 reduced the median from 44.80 to 21.93 ms (2.04×). Both precision controls used the same stored parameters. These comparisons measure changes to execution, with no isolated estimate of an INT8 kernel speedup. Including PNG input and scoring pushed 41 CPU cases to at least 200 ms. [Paired measurements](acceptance.md#paired-execution-test)
 
 The web station sends the two RGB views to a local backend or runs the detector in a browser worker. We verified 12 published samples per category on each of three backends. All [540 decisions](../benchmarks/edge/dual_web.csv) matched their corresponding native reference. This checks implementation agreement on selected samples.
 
-In Chromium, the local GPU processed a virtual 640 × 480 bottle stream at 29.97 updates/s for 30 seconds. The p95 elapsed time from input preparation through the decision was 58.9 ms. Up to three frames can be in flight. During concurrent browser inference, throughput fell to 24.73 updates/s and p95 rose to 119.7 ms. [Frame log](../benchmarks/edge/dual_video.csv)
+In a follow-up, the [live GPU path](../quality/dual.md#high-rate-cuda-station) searched 12 of 512 groups and refined 32 neighborhoods. We introduced an exhaustive rescan within 5% of the threshold after observing a missed gray stroke. This triggered on 93 images. The final [live replay](../benchmarks/edge/live.csv) agreed with all 1,725 exhaustive decisions. The reported live times include GPU normalization and the check for rescanning.
+
+At a fixed virtual 60 FPS input (640 × 480, bottle bank), the live path delivered 58.12 updates/s against 34.97 for exhaustive search. The p95 time from frame preparation to decision was 45.1 ms in live mode. The synthetic stream measures cadence and excludes physical camera exposure. Borderline parts can reduce throughput. [Both 30-second trials](../benchmarks/edge/live_video.csv)
+
+In an earlier Chromium trial, the local GPU processed a virtual 640 × 480 bottle stream at 29.97 updates/s for 30 seconds. The p95 elapsed time from input preparation through the decision was 58.9 ms. Up to three frames can be in flight. During concurrent browser inference, throughput fell to 24.73 updates/s and p95 rose to 119.7 ms. [Frame log](../benchmarks/edge/dual_video.csv)
 
 ## 7. Reproduction and remaining work
 

@@ -707,7 +707,7 @@ para(
 )
 para(
     755,
-    "A virtual 30 FPS bottle stream gave 899 updates in 30 s on local CUDA (29.97/s, 58.9 ms p95 including loopback). With a concurrent browser replay this fell to 24.73/s. Browser-only WASM gave about 0.8/s. Validate physical cameras and sorting delays.",
+    "On virtual 60 FPS input, indexed CUDA delivered 58.12 updates/s versus 34.97 for full search. Rescanning within 5% of the threshold preserved all 1,725 GPU decisions (14.03 ms median model time). The table above uses full search. Physical validation remains open.",
     9.1,
 )
 c.save()

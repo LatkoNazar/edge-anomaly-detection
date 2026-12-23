@@ -12,7 +12,7 @@ Choose a product, then inspect a photo or a webcam stream. PatchCore Dual compar
 
 The animation replays [recorded decisions](video/prepare.py) from the original 96 px INT8 detector. Belt speed is illustrative. The live demo runs **PatchCore Dual** on each submitted frame.
 
-On the MVTec AD test set, Dual classified **1,645 of 1,725 images correctly (95.36%)** with up to **14.284 MB per product**. Median inference took **99.27 ms on CPU** and **22.63 ms on GPU**. A larger DINOv2 hybrid reached 96.99% and needed up to 75.15 MB. [What the size limit costs](docs/paper.md#4-what-the-size-limit-costs)
+On the MVTec AD test set, Dual classified **1,645 of 1,725 images correctly (95.36%)** with up to **14.284 MB per product**. Median inference took **99.27 ms on CPU** and **14.03 ms on GPU in live mode**. A larger DINOv2 hybrid reached 96.99% and needed up to 75.15 MB. [What the size limit costs](docs/paper.md#4-what-the-size-limit-costs)
 
 ## Run locally
 
@@ -40,11 +40,12 @@ We tested 15 known categories, with a separate bank and threshold for each. Defe
 | Dual backend | Accuracy | Precision | Recall | F1 | Median | p95 |
 |---|---:|---:|---:|---:|---:|---:|
 | [CPU · indexed](benchmarks/edge/indexed.csv) | 95.36% | 96.82% | 96.82% | 96.82% | 99.27 ms | 143.53 ms |
+| [GPU · Live](benchmarks/edge/live.csv) | 95.36% | 96.67% | 96.98% | 96.83% | 14.03 ms | 25.62 ms |
 | [GPU · exhaustive](benchmarks/edge/replay.csv) | 95.36% | 96.67% | 96.98% | 96.83% | 22.63 ms | 26.27 ms |
 
 **The same accuracy hides different errors.** The CPU passed two good carpet samples that the GPU rejected. It also missed glue on a grid and a gray stroke on a tile. In total the CPU missed 40 defects and rejected 40 good parts. [Per-product results and failure cases](docs/paper.md#5-where-dual-fails)
 
-**Webcam throughput depends on the backend.** Local CUDA delivered 899 decisions in 30 seconds from a virtual 30 FPS feed. A simultaneous browser replay reduced that to 742. Browser-only inference delivered about 0.8 decisions/s in a short test. A physical camera and sorter still need validation. [Video timings](benchmarks/edge/dual_video.csv)
+**60 FPS camera test.** On the same virtual 640 × 480 source, local CUDA delivered **58.12 decisions/s** in live mode versus 34.97 with exhaustive search. Live mode displayed 1744 decisions in 30 seconds, with 45.1 ms p95 from frame preparation to decision. Browser-only inference delivered about 0.8 decisions/s in a separate test. Physical capture needs validation. [Frame timings](benchmarks/edge/live_video.csv) · [Setup](quality/dual.md#high-rate-cuda-station)
 
 ## How Dual works
 

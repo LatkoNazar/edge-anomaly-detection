@@ -143,3 +143,61 @@ def test_dual_web_sample_agreement():
             assert row["reject"] == cases[key]["reject"]
             assert abs(float(row["score"]) - float(cases[key]["score"])) < 0.001
             assert float(row["elapsed_ms"]) > 0
+
+
+def test_grouped_lookup_skips_padding_and_empty_cells():
+    import pytest
+
+    torch = pytest.importorskip("torch")
+    from quality.live import grouped_max
+
+    rng = torch.Generator().manual_seed(42)
+    q = torch.randn(71, 12, generator=rng)
+    cells = torch.randn(9, 7, 12, generator=rng)
+    centers = torch.randn(12, 9, generator=rng)
+    # Only two groups receive queries in the first case. Padding must
+    # never give a query a match from a different group.
+    for queries, probes in [(q[:1].expand(71, 12), 2), (q, 3), (q, 9)]:
+        picked = (queries @ centers).topk(probes, dim=1).indices
+        expected = (queries[:, None, None, :] * cells[picked]).sum(-1).amax((1, 2))
+        torch.testing.assert_close(
+            grouped_max(queries, cells, centers, probes, width=8), expected
+        )
+
+
+def test_live_gpu_replay():
+    live = read("live")
+    ref = read("relative")
+    assert len(live) == len(ref) == 1725
+    for x, y in zip(live, ref, strict=True):
+        for k in ("product", "path", "threshold"):
+            assert x[k] == y[k]
+        assert x["rechecked"] in ("0", "1")
+        assert int(x["reject"]) == (float(x["score"]) > float(x["threshold"]))
+        assert 0 < float(x["model_ms"]) < float(x["file_ms"])
+    assert (
+        sum(x["reject"] == y["defect"] for x, y in zip(live, ref, strict=True))
+        / len(ref)
+        > 0.95
+    )
+    assert any(x["rechecked"] == "1" for x in live)
+    cases = {(r["product"], r["path"]): r for r in live}
+    samples = read("live_web")
+    assert len({(r["product"], r["path"]) for r in samples}) == 180
+    for row in samples:
+        expected = cases[row["product"], row["path"]]
+        assert row["reject"] == expected["reject"]
+        assert abs(float(row["score"]) - float(expected["score"])) < 0.001
+
+
+def test_recorded_live_cadence():
+    samples = read("live_video")
+    for trial in ("live", "exhaustive"):
+        rows = [r for r in samples if r["trial"] == trial]
+        duration = float(rows[0]["duration_ms"])
+        assert 30000 <= duration < 30100
+        assert np.all(np.diff([int(r["frame"]) for r in rows]) > 0)
+        assert np.all(np.diff([float(r["time_ms"]) for r in rows]) >= 0)
+        assert all(0 < float(r["model_ms"]) <= float(r["elapsed_ms"]) for r in rows)
+        if trial == "live":
+            assert 45 <= 1000 * len(rows) / duration <= 60.1

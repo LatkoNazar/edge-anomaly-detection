@@ -18,10 +18,13 @@ from quality.models import inputs
 
 
 class Inspector:
-    def __init__(self, cat, root=OUT, device="cuda", fp32=False, indexed=True):
+    def __init__(
+        self, cat, root=OUT, device="cuda", fp32=False, indexed=True, live=False
+    ):
         dtype = torch.float32 if device == "cpu" or fp32 else torch.float16
         d = root / cat
         self.cat = cat
+        self.live = live
         state, q = torch.load(d / "detail.pt", map_location="cpu", weights_only=True)
         self.model = load(state, device, dtype)
         self.detail = unpack(q, device, dtype)
@@ -35,7 +38,13 @@ class Inspector:
             self.limit = float(f["threshold"])
 
         self.fast = None
-        if device == "cpu" and indexed:
+        if live:
+            if device != "cuda" or fp32:
+                raise ValueError("Live search requires CUDA FP16")
+            from quality.live import Live
+
+            self.fast = Live(self)
+        elif device == "cpu" and indexed:
             from quality.fast import Cpu
 
             self.fast = Cpu(self)
@@ -54,13 +63,20 @@ class Inspector:
         start = time.perf_counter()
         with Image.open(path) as im:
             rgb = im.convert("RGB")
-        x = inputs(detail_view(rgb, self.cat)[None])
-        y = inputs(np.asarray(rgb.resize((256, 256), Image.Resampling.BILINEAR))[None])
-        t = time.perf_counter()
-        a, b = self.maps(x, y)
+        detail = detail_view(rgb, self.cat)
+        context = np.asarray(rgb.resize((256, 256), Image.Resampling.BILINEAR))
+        if self.live:
+            raw = detail.tobytes() + context.tobytes()
+            t = time.perf_counter()
+            a, b = self.fast.rgb(raw, *detail.shape[:2])
+        else:
+            x, y = inputs(detail[None]), inputs(context[None])
+            t = time.perf_counter()
+            a, b = self.maps(x, y)
         ms = (time.perf_counter() - t) * 1000
         s = float(combine(a, b, *self.params)[0])
         return {
+            **({"rechecked": int(self.fast.rechecked)} if self.live else {}),
             "score": s,
             "threshold": self.limit,
             "reject": int(s > self.limit),
@@ -77,14 +93,21 @@ def main():
     group = p.add_mutually_exclusive_group(required=True)
     group.add_argument("--inspect", type=Path)
     group.add_argument("--replay", type=Path)
+    p.add_argument(
+        "--live", action="store_true", help="Use the indexed CUDA webcam path"
+    )
     args = p.parse_args()
+    if args.live and args.device != "cuda":
+        p.error("--live requires CUDA")
     torch.set_num_threads(6 if args.device == "cpu" else 2)
     if args.inspect:
         if not args.category:
             p.error("--category required for --inspect")
         print(
             json.dumps(
-                Inspector(args.category, args.root, args.device).predict(args.inspect)
+                Inspector(
+                    args.category, args.root, args.device, live=args.live
+                ).predict(args.inspect)
             )
         )
         return
@@ -92,7 +115,7 @@ def main():
     with open("benchmarks/edge/relative.csv") as f:
         expected = list(csv.DictReader(f))
     for c in CATS:
-        engine = Inspector(c, args.root, args.device)
+        engine = Inspector(c, args.root, args.device, live=args.live)
         cases = [r for r in expected if r["product"] == c]
         for _ in range(5):
             engine.predict(ROOT / c / cases[0]["path"])
