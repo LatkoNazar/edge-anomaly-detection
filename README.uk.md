@@ -16,7 +16,7 @@ https://github.com/user-attachments/assets/1af6e46e-5a0c-4c26-b520-beb4f9d8dfda
 
 ## Локальний запуск
 
-Для першої перевірки відкрийте [демо](https://latkonazar.github.io/edge-anomaly-detection/), виберіть **bottle** і натисніть **Start line**. Щоб перевірити власний виріб, виберіть **Open image** або **Start camera**. Розташуйте виріб у центрі кадру на схожому фоні. Кнопка **Compare 256 px** порівнює три компактні моделі на одному кадрі.
+Для першої перевірки відкрийте [демо](https://latkonazar.github.io/edge-anomaly-detection/), виберіть **bottle** і натисніть **Run line**. Щоб перевірити власний виріб, виберіть **Upload image** або **Start camera**. Розташуйте виріб у центрі кадру на схожому фоні. Кнопка **Run all three** порівнює три компактні моделі на одному кадрі.
 
 Локальна копія містить моделі та приклади. Потрібні Git і Python 3. Після запуску відкрийте [localhost](http://127.0.0.1:5050/).
 

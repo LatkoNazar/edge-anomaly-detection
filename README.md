@@ -16,7 +16,7 @@ On the MVTec AD test set, Dual classified **1,645 of 1,725 images correctly (95.
 
 ## Run locally
 
-For a first inspection, open the [station](https://latkonazar.github.io/edge-anomaly-detection/), select **bottle** and click **Start line**. Try **Open image** or **Start camera** with the part centered against a similar background. **Compare 256 px** runs three smaller detectors on the same frame.
+For a first inspection, open the [station](https://latkonazar.github.io/edge-anomaly-detection/), select **bottle** and click **Run line**. Try **Upload image** or **Start camera** with the part centered against a similar background. **Run all three** runs three smaller detectors on the same frame.
 
 For a local copy with the models and samples included, use Git and Python 3. Open [localhost](http://127.0.0.1:5050/) after starting the server.
 

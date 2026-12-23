@@ -48,7 +48,7 @@ Before automatic sorting, freeze the product recipe and test independent camera 
 | CPU below 200 ms and GPU below 100 ms | Live CPU p95/max 110.00/172.40 ms. GPU live 25.62/35.91 ms, exhaustive 26.27/28.74 ms. Edge CPU p95 8.40 ms, max 12.47 ms. PatchCore FP32 256 on RTX 3050 Laptop p50 1.89 ms. [GPU data](../benchmarks/quality/overall.csv). Model timings exclude camera, browser and actuator. |
 | Lighting | For Edge 256, multiplying RGB by 0.8 or 1.2 with clipping and frozen thresholds gave 85.51% or 90.49%. False rejects rose to 126 or 137. Real capture still needs validation. |
 | Live 30 FPS | On the [60 FPS virtual input](../benchmarks/edge/live_video.csv), live CUDA delivered 58.12 updates/s versus 34.97 for full search. Earlier [Dual video logs](../benchmarks/edge/dual_video.csv) show 899 updates over 30 seconds on local CUDA and 742 with a concurrent WASM replay. Earlier 5 s tests gave 26.4–30 updates/s on GPU, 6.2–7 on CPU and about 0.8 in single-thread WASM. Chromium, virtual 640 × 480, 30 FPS input, bottle, 3 s per mode during recording. Approximate processed FPS was 30 for 96 px WASM, 10 for Edge 256 WASM, 16 for local CPU and 16 for local CUDA at 256 px. Short smoke tests only. Busy frames are skipped. |
-| Live tools | Box, heatmaps on comparison, normal percentile at 256 px, optional family softmax, latency, processed FPS, precision switch, PNG and silent video. Scores are uncalibrated for defect probability. Heatmaps show patch distances. Grad-CAM is absent. CPU and NVIDIA utilization require localhost. |
+| Live tools | Heatmaps on the active frame and comparisons, normal percentile at 256 px, optional family softmax, latency, processed FPS, precision switch, PNG and silent video. Scores are uncalibrated for defect probability. Heatmaps show patch distances. Grad-CAM is absent. CPU and NVIDIA utilization require localhost. |
 
 Measurements use seed 42, batch one, five CPU warm-ups and held-out normal calibration. See the [per-image decisions](../benchmarks/edge/decisions.csv). All 180 Edge browser sample decisions matched native CPU in one replay. This tests implementation agreement only.
 
@@ -59,9 +59,9 @@ Before the demo, grant camera access on localhost, warm each model and select bo
 | Time | Action |
 |---|---|
 | 0–10 s | Select Dual GPU INT8, start camera and recording. Show the FPS counter and a clean bottle. |
-| 10–25 s | Swap cards every 3–4 s. Show a large break, contamination and a good bottle. Compare the box and verdict with the key. |
+| 10–25 s | Swap cards every 3–4 s. Show a large break, contamination and a good bottle. Compare the heatmap and verdict with the key. |
 | 25–40 s | Stop recording. Keep Dual and select a saved sample. Compare FP32 and INT8 on that frame. Explain any differing decisions. |
-| 40–50 s | Click Compare 256 px for the three smaller detectors and their heatmaps. Mention small defects that can be missed. |
+| 40–50 s | Click Run all three for the three smaller detectors and their heatmaps. Mention small defects that can be missed. |
 | 50–60 s | Switch to Dual CPU on the laptop, show utilization and kernel timing. Save a frame. Explain the accuracy and speed trade-off. |
 
 Score all 12 printed cards before presenting. Record misses, false rejects, frame drops and swap time separately. A print test cannot establish factory accuracy.

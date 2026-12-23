@@ -11,7 +11,8 @@ const image = async (src) => {
   await im.decode();
   return im;
 };
-const text = (key, value) => ($(key).textContent = value);
+const text = (key, value) =>
+  (($(key).querySelector("span") || $(key)).textContent = value);
 let chosen,
   encoder,
   scale,
@@ -39,31 +40,43 @@ function stop() {
   completed.length = 0;
   text("fps", "—");
   text("camera", "Start camera");
-  text("play", "▶ Start line");
+  text("play", "Run line");
+  $("liveRow").hidden = true;
 }
 function failure(e) {
   stop();
+  resetResult();
+  document.querySelector(".readout").dataset.state = "error";
   text("status", "CHECK INPUT");
   text("verdict", "Unavailable");
   text("truth", e.message);
   console.error(e);
 }
+
+const heat = document.createElement("canvas"),
+  brush = heat.getContext("2d");
 function draw() {
   if (!current) return;
   ctx.drawImage(current.picture, 0, 0, 480, 480);
-  if (!$("overlay").checked || !current.bad) return;
-  const { box } = current;
-  ctx.lineWidth = 4;
-  ctx.strokeStyle = "#ff5d21";
-  ctx.fillStyle = "#ff5d2128";
-  const rect = [
-    box[0] * 5,
-    box[1] * 5,
-    (box[2] - box[0] + 1) * 5,
-    (box[3] - box[1] + 1) * 5,
-  ];
-  ctx.fillRect(...rect);
-  ctx.strokeRect(...rect);
+  if (!$("overlay").checked) return;
+  const values = current.values;
+  const size = Math.sqrt(values.length);
+  if (heat.width !== size) heat.width = heat.height = size;
+  const pixels = brush.createImageData(size, size);
+  const peak = Math.max(...values, current.limit, 1e-8);
+  values.forEach((v, i) => {
+    const t = Math.max(0, (v / peak - 0.48) / 0.52);
+    pixels.data.set([255, 215 - 193 * t, 32, 215 * t], 4 * i);
+  });
+  brush.putImageData(pixels, 0, 0);
+  ctx.drawImage(heat, 0, 0, 480, 480);
+}
+function resetResult() {
+  delete document.querySelector(".readout").dataset.state;
+  for (const key of ["ratio", "max", "limit", "kernel"]) text(key, "");
+  for (const key of ["ms", "score", "rank"]) text(key, "—");
+  $("fill").style.width = "0%";
+  $("familyRow").hidden = true;
 }
 function inspectMap(data) {
   let score = -Infinity,
@@ -99,7 +112,7 @@ function inspectMap(data) {
       y = Math.floor(peak / 12) * 8;
     box = [x, y, x + 7, y + 7];
   }
-  return { score, box, bad: score > threshold };
+  return { score, box, bad: score > threshold, values: data.slice() };
 }
 let familyNet,
   recorder,
@@ -283,8 +296,35 @@ async function infer(
       scale,
     );
   if (id !== token) return;
+  if (source !== "CAMERA" || $("compare").disabled)
+    $("compare").disabled = $("precision").disabled = false;
   const { score, box, bad, elapsed } = prediction;
-  current = { picture, box, bad, input, source, reference };
+  current = {
+    picture,
+    box,
+    bad,
+    input,
+    source,
+    reference,
+    values: prediction.values,
+    limit: threshold,
+  };
+  document.querySelector(".readout").dataset.state = bad ? "bad" : "good";
+  text(
+    "ratio",
+    (prediction.lowerBound ? "≥ " : "") +
+      (score / threshold).toFixed(2) +
+      "× limit",
+  );
+  const ceiling = Math.max(2 * threshold, 1.12 * score);
+  document
+    .querySelector(".readout")
+    .style.setProperty("--marker", (100 * threshold) / ceiling + "%");
+  text("max", ceiling.toFixed(3));
+  if (!source.startsWith("MVTec"))
+    $("samples")
+      .querySelector("[aria-current=true]")
+      ?.removeAttribute("aria-current");
   draw();
   const calibration =
     prediction.calibration ?? manifest[cat].calibration?.[prediction.tag];
@@ -308,17 +348,16 @@ async function infer(
           " ms"
       : "",
   );
-  const color = bad ? "#b43519" : "#066d4d";
+
   text("verdict", bad ? "Reject" : "Pass");
-  $("verdict").style.color = color;
+
   $("ms").dataset.time = elapsed;
   text("ms", elapsed.toFixed(1) + " ms");
   text("score", (prediction.lowerBound ? "≥ " : "") + score.toFixed(4));
   $("score").dataset.lowerBound = prediction.lowerBound ? "1" : "0";
   text(
     "status",
-    "●  " +
-      labels[chosen] +
+    labels[chosen] +
       " / " +
       cat.replace("_", " ").toUpperCase() +
       "  /  " +
@@ -327,8 +366,8 @@ async function infer(
   text("truth", reference);
   text("limit", "Limit " + threshold.toFixed(4));
   text("source", source);
-  $("fill").style.width = Math.min(100, (50 * score) / threshold) + "%";
-  $("fill").style.background = color;
+  $("fill").style.width = (100 * score) / ceiling + "%";
+
   if (stream) {
     const now = performance.now();
     completed.push(now);
@@ -358,27 +397,42 @@ async function sample(n, id) {
     el.setAttribute("aria-current", String(i === n)),
   );
   text("count", n + 1 + " / 12");
+
+  current = null;
+  resetResult();
+  ctx.drawImage(view, 0, 0, 480, 480);
+  text("truth", row.name.replaceAll("_", " "));
+  text("source", "MVTec AD  /  " + row.file);
+  text("verdict", "Inspecting…");
+  $("compare").disabled = $("precision").disabled = true;
+  text("status", "Inspecting sample " + (n + 1) + "…");
   return infer(
     view,
     im,
     "MVTec AD  /  " + row.file,
-    "Label · " + row.name.replaceAll("_", " "),
+    row.name.replaceAll("_", " "),
     id,
   );
 }
 function updateLine() {
+  if (!results.length)
+    for (const b of $("samples").children) delete b.dataset.result;
   const rejected = results.filter(Boolean).length;
   text("pass", "Pass · " + (results.length - rejected));
   text("reject", "Reject · " + rejected);
   $("history").replaceChildren(
-    ...results.map((v) => {
+    ...results.map((v, i) => {
       const mark = document.createElement("i");
-      mark.style.background = v ? "#b43519" : "#066d4d";
+      mark.style.background = v ? "var(--red)" : "var(--green)";
+      const button = $("samples").children[i];
+      button.dataset.result = v ? "reject" : "pass";
+      button.style.setProperty("--result", mark.style.background);
       return mark;
     }),
   );
 }
 const lock = (busy) => {
+  $("prev").disabled = $("next").disabled = busy;
   for (const k of [
     "camera",
     "upload",
@@ -392,6 +446,7 @@ const lock = (busy) => {
   ])
     $(k).disabled = busy;
   $("samples").inert = busy;
+  if (!busy && chosen === "native" && !cudaEnabled) $("mode").disabled = true;
 };
 async function load() {
   stop();
@@ -404,17 +459,17 @@ async function load() {
   updateLine();
   $("samples").replaceChildren();
   current = null;
+  resetResult();
+  lock(true);
   ctx.clearRect(0, 0, 480, 480);
   text("status", "LOADING MODEL");
-  text("ms", "—");
-  text("score", "—");
+
   text("truth", "Loading input…");
-  text("limit", "");
-  $("fill").style.width = "0%";
+
   text("verdict", "Preparing…");
   chosen = $("detector").value;
   text("precision", isDual() ? "Dual · FP32 vs INT8" : "256 px · FP32 vs INT8");
-  text("compare", isDual() ? "Compare 256 px" : "Run all three");
+  text("compare", "Run all three");
   text(
     "help",
     !isDual()
@@ -428,22 +483,7 @@ async function load() {
         }[chosen] +
           " Normal percentile ranks the score against calibration images.",
   );
-  text("rank", "—");
-  text("kernel", "");
-  $("familyRow").hidden = true;
-  const controls = [
-    "camera",
-    "upload",
-    "play",
-    "mode",
-    "category",
-    "save",
-    "compare",
-    "precision",
-    "detector",
-  ];
   $("comparison").replaceChildren();
-  controls.forEach((k) => ($(k).disabled = true));
   try {
     if (session) {
       await session.release();
@@ -474,6 +514,7 @@ async function load() {
         img = new Image();
       img.src = cat + "/" + i + ".png";
       img.alt = s.name + " " + s.file;
+      b.title = i + 1 + " · " + s.name.replaceAll("_", " ");
       b.append(img);
       b.onclick = () => {
         stop();
@@ -483,7 +524,7 @@ async function load() {
     });
     if (custom) await infer(custom, custom, "LOCAL IMAGE", "Unlabelled", id);
     else await sample(index, id);
-    controls.forEach((k) => ($(k).disabled = false));
+    lock(false);
     $("mode").disabled = chosen === "native" && !cudaEnabled;
   } catch (e) {
     failure(e);
@@ -495,7 +536,8 @@ async function load() {
 }
 $("play").onclick = async () => {
   if (line) {
-    stop();
+    line = false;
+    text("play", "Run line");
     return;
   }
   stop();
@@ -503,9 +545,9 @@ $("play").onclick = async () => {
   line = true;
   results = [];
   updateLine();
-  text("play", "Ⅱ Stop line");
+  text("play", "Stop line");
   try {
-    for (let n = 0; n < 12 && id === token; n++) {
+    for (let n = 0; n < 12 && line && id === token; n++) {
       const bad = await sample(n, id);
       if (id !== token) return;
       results.push(bad);
@@ -546,6 +588,7 @@ $("camera").onclick = async () => {
     await video.play();
     text("camera", "Stop camera");
     text("count", "LIVE");
+    $("liveRow").hidden = false;
     // Bound the camera queue and discard stale replies.
     $("fps").title =
       "Camera input: " +
@@ -762,6 +805,42 @@ $("record").onclick = () => {
   text("record", "Stop recording");
   $("record").classList.add("active");
 };
+
+$("watch").onclick = () => {
+  if (stream) $("camera").click();
+  if (line) $("play").click();
+  $("movie").showModal();
+  $("movie")
+    .querySelector("video")
+    .play()
+    .catch(() => {});
+};
+$("close").onclick = () => $("movie").close();
+$("movie").onclose = () => $("movie").querySelector("video").pause();
+function expand() {
+  const on = $("viewer").classList.toggle("zoom");
+  $("expand").title = on ? "Exit enlarged view" : "Expand image";
+  $("expand").setAttribute("aria-label", $("expand").title);
+  for (const node of document.querySelectorAll(
+    "header,.heading,.settings,.readout,.samples,.comparison,details,footer",
+  ))
+    node.inert = on;
+}
+$("expand").onclick = expand;
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && $("viewer").classList.contains("zoom")) expand();
+});
+for (const [key, step] of [
+  ["prev", -1],
+  ["next", 1],
+]) {
+  $(key).onclick = () => {
+    const buttons = $("samples").children;
+    if (buttons.length)
+      buttons[(index + step + buttons.length) % buttons.length].click();
+  };
+}
+lock(true);
 window.addEventListener("pagehide", stop);
 fetch("manifest.json?v=5")
   .then((r) => r.json())
