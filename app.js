@@ -26,7 +26,7 @@ let manifest,
   token = 0,
   stream,
   line = false,
-  previous = 0,
+  completed = [],
   current,
   results = [];
 ort.env.wasm.numThreads = 1;
@@ -36,7 +36,7 @@ function stop() {
   if (stream) stream.getTracks().forEach((t) => t.stop());
   stream = null;
   $("feed").srcObject = null;
-  previous = 0;
+  completed.length = 0;
   text("fps", "—");
   text("camera", "Start camera");
   text("play", "▶ Start line");
@@ -328,8 +328,16 @@ async function infer(
   $("fill").style.background = color;
   if (stream) {
     const now = performance.now();
-    if (previous) text("fps", (1000 / (now - previous)).toFixed(1));
-    previous = now;
+    completed.push(now);
+    // Count completed decisions over a rolling second, keeping one prior
+    // timestamp so slow browser backends still report a rate.
+    while (completed.length > 2 && completed[1] <= now - 1000)
+      completed.shift();
+    if (completed.length > 1 && now > completed[0])
+      text(
+        "fps",
+        ((1000 * (completed.length - 1)) / (now - completed[0])).toFixed(1),
+      );
   }
   return bad;
 }
@@ -413,7 +421,7 @@ async function load() {
           dual_cpu:
             "Two views · Local CPU. INT8 storage with indexed FP32 search. FP32 control scans the complete bank. Frames stay on this machine.",
           dual_gpu:
-            "Two views · Local GPU. INT8 weights expand to FP16. FP32 control uses the same weights. Frames stay on this machine.",
+            "Two views · Local GPU. INT8 weights expand to FP16. FP32 scans the full bank. Live FPS counts completed decisions. Frames stay on this machine.",
         }[chosen] +
           " Normal percentile ranks the score against calibration images.",
   );
@@ -516,8 +524,12 @@ $("camera").onclick = async () => {
   const id = token;
   try {
     const video = $("feed");
+    const highRate = chosen === "dual_gpu" && $("mode").value === "int8";
     const media = await navigator.mediaDevices.getUserMedia({
-      video: { frameRate: { ideal: 30 }, width: { ideal: 720 } },
+      video: {
+        frameRate: { ideal: highRate ? 60 : 30 },
+        width: { ideal: 720 },
+      },
       audio: false,
     });
     if (id !== token) {
@@ -532,23 +544,28 @@ $("camera").onclick = async () => {
     text("camera", "Stop camera");
     text("count", "LIVE");
     // Bound the GPU queue and discard stale replies.
-    const slots = Array.from(
-      { length: chosen === "dual_gpu" && $("mode").value === "int8" ? 3 : 1 },
-      () => {
-        const snap = document.createElement("canvas");
-        snap.width = snap.height = isDual()
-          ? Math.min(1024, video.videoHeight, video.videoWidth)
-          : 480;
-        return snap;
-      },
-    );
+    $("fps").title =
+      "Camera input: " +
+      (media.getVideoTracks()[0].getSettings().frameRate ?? "unknown") +
+      " FPS. Counter shows completed decisions/s.";
+    const slots = Array.from({ length: highRate ? 3 : 1 }, () => {
+      const snap = document.createElement("canvas");
+      snap.width = snap.height = isDual()
+        ? Math.min(1024, video.videoHeight, video.videoWidth)
+        : 480;
+      return snap;
+    });
     let submitted = 0,
       displayed = 0;
-    const loop = async () => {
+    let lastTime = -1;
+    const loop = async (_now, metadata) => {
       if (id !== token) return;
       if (video.requestVideoFrameCallback)
         video.requestVideoFrameCallback(loop);
       else requestAnimationFrame(loop);
+      const sourceTime = metadata?.mediaTime ?? video.currentTime;
+      if (sourceTime === lastTime) return;
+      lastTime = sourceTime;
       const snap = slots.pop();
       if (!snap) return;
       const seq = ++submitted;
@@ -572,6 +589,7 @@ $("camera").onclick = async () => {
         await infer(snap, snap, "CAMERA", "Unlabelled", id, () => {
           if (seq <= displayed) return false;
           displayed = seq;
+          $("fps").dataset.frame = seq;
           return true;
         });
       } catch (e) {
@@ -580,7 +598,8 @@ $("camera").onclick = async () => {
         slots.push(snap);
       }
     };
-    loop();
+    if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(loop);
+    else requestAnimationFrame(loop);
   } catch (e) {
     failure(e);
   }
