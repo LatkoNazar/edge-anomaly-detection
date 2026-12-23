@@ -1,4 +1,4 @@
-> Historical bottle pilot. [Full 15-category paper](inspection.pdf) · [Frozen pilot measurements](https://github.com/LatkoNazar/edge-anomaly-detection/tree/9ee737a/benchmarks/bottle)
+> Historical bottle pilot. [Full 15-category paper](inspection.md) · [Frozen pilot measurements](https://github.com/LatkoNazar/edge-anomaly-detection/tree/9ee737a/benchmarks/bottle)
 
 # When smaller models miss defects
 ## A CPU comparison of distillation and patch retrieval on MVTec AD bottles
@@ -59,4 +59,4 @@ We report image and pooled pixel AUROC, defect-class F1 and normalized area unde
 
 For this bottle setup, PatchCore FP16 offers a useful combination of localization, file size and latency. A decision based solely on the smallest file would select Student–Teacher INT8. Neither choice has been validated on an embedded board. One category, a small negative class, one training seed, low resolution and one timing pass limit generalization. Bootstrap intervals capture test-image sampling only. A larger study should repeat across categories, seeds and devices, record energy use, and compare recalibrated feature banks.
 
-[Per-image observations](../benchmarks/bottle) · [Bootstrap code](../benchmarks/uncertainty.py) · [Reproduction instructions](../README.md#run-the-demo) · [Українською](study.uk.md)
+[Per-image observations](../benchmarks/bottle) · [Bootstrap code](../benchmarks/uncertainty.py) · [Reproduction instructions](../README.md#run-locally) · [Українською](study.uk.md)

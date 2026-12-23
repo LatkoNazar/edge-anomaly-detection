@@ -2,7 +2,7 @@
 
 For the 256 px browser models and DINOv2 GPU experiments, see [the second study](quality/README.md). The steps below reproduce the 96 px baseline.
 
-[Report](paper/inspection.pdf) · [Demo](https://latkonazar.github.io/edge-anomaly-detection/) · [Acceptance checks](docs/acceptance.md)
+[Report](paper/inspection.md) · [Demo](https://latkonazar.github.io/edge-anomaly-detection/) · [Acceptance checks](docs/acceptance.md)
 
 Use a clean checkout on Linux x86-64 with curl, Git, uv, Node 24 and npm. Allow room for the full dataset, runtime and 150 ONNX exports. Download requests can be throttled. Rerunning reuses completed images. The commands rewrite local benchmark files.
 
@@ -48,15 +48,13 @@ Run the station in another shell. Set CHROME to a local Chromium executable. The
 ffmpeg -f lavfi -i testsrc2=size=640x480:rate=30 -t 2 -pix_fmt yuv420p artifacts/camera.y4m
 CAMERA="$(realpath artifacts/camera.y4m)" node web/test.cjs http://127.0.0.1:5050/ benchmarks/browser.json
 python web/compare.py
-uv pip install reportlab==5.2.0
-python paper/render.py
 python video/prepare.py
 npm install --prefix video
-(cd video && npx remotion render index.jsx Inspection ../artifacts/render.mp4 --concurrency=4 --crf=22 --x264-preset=veryfast)
+(cd video && npx remotion render index.jsx Inspection ../artifacts/render.mp4 --concurrency=4 --crf=17 --image-format=png)
 ffmpeg -y -i artifacts/render.mp4 -c copy -movflags +faststart docs/inspection-line.mp4
-ffmpeg -y -ss 3.95 -i docs/inspection-line.mp4 -frames:v 1 -q:v 2 docs/line.jpg
-ffmpeg -y -i docs/inspection-line.mp4 -vf 'fps=15,scale=960:-2:flags=lanczos' -c:v libwebp_anim -quality 72 -loop 0 -an docs/conveyor.webp
+ffmpeg -y -ss 2.88 -i docs/inspection-line.mp4 -frames:v 1 -q:v 2 docs/line.jpg
+ffmpeg -y -i docs/inspection-line.mp4 -vf 'fps=15,scale=960:-2:flags=lanczos' -c:v libwebp_anim -quality 77 -loop 0 -an docs/conveyor.webp
 python -m web.build artifacts/site web/node_modules
 ```
 
-The PDF renderer uses DejaVu Sans fonts from the standard Linux path. The video replays the first four normals and four round-robin defective examples for each of three categories. Each prediction and GPU time comes from [Dual Live](benchmarks/edge/live.csv). The last three seconds compare completed updates from the [virtual camera trials](benchmarks/edge/live_video.csv). The MP4 runs at 60 FPS. Both READMEs use the original MP4 as a GitHub video attachment. The optional WebP preview runs at 15 FPS. The scanner position and playback speed are illustrative. A mismatched reference and decision is a real error.
+The video replays the first four normals and four round-robin defective examples for each of three categories. Each prediction and GPU time comes from [Dual Live](benchmarks/edge/live.csv). The last three seconds compare completed updates from the [virtual camera trials](benchmarks/edge/live_video.csv). The MP4 runs at 60 FPS. Both READMEs use the original MP4 as a GitHub video attachment. The optional WebP preview runs at 15 FPS. The scanner position and playback speed are illustrative. A mismatched reference and decision is a real error.

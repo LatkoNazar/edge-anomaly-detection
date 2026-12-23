@@ -1,18 +1,22 @@
 # Two-scale visual inspection under a 15 MB model budget
 
-Nazar Latko · MVTec AD · 15 product categories
+Nazar Latko · Technical report · MVTec AD, 15 product categories
 
-[Repository](../README.md) · [Full report with figures (PDF)](../paper/quality.pdf) · [Interactive inspection](https://latkonazar.github.io/edge-anomaly-detection/) · [Measurements](../benchmarks/edge/)
+[Repository](../README.md) · [Research index](README.md) · [Interactive inspection](https://latkonazar.github.io/edge-anomaly-detection/) · [Measurements](../benchmarks/edge/)
 
 ## Abstract
 
-Can a laptop detect small defects while keeping the model and reference data for one product below 15 MB? We compared two distillation methods with patch retrieval, then varied the input scale, search algorithm and encoder. Two-scale PatchCore classified 1,645 of 1,725 test images correctly with a maximum bundle size of 14.284 MB. An indexed CPU search preserved the number of correct decisions while changing four individual outcomes. The best larger model combined DINOv2 and PatchCore and made 28 fewer errors. The study supports testing the smaller detector on a fixed-product line, particularly where a compact CPU fallback matters.
+We evaluated binary inspection of a known product under a 15 MB storage limit. On 1,725 MVTec AD test images, a two-scale PatchCore detector classified 1,645 correctly (95.36%). The GPU configuration missed 38 of 1,258 defects and rejected 42 of 467 good parts. An indexed CPU implementation reached the same accuracy with four different decisions. The largest single-product bundle occupied 14.284 MB. A DINOv2 hybrid made 28 fewer errors but required up to 75.15 MB.
+
+We used the test set repeatedly to choose model variants. The results describe this benchmark. Estimating performance on a production line requires independent camera captures and a product-specific decision threshold.
+
+[Methods](#2-training-and-calibration) · [Detector comparison](#3-which-detector-to-start-with) · [Failure analysis](#5-where-dual-fails) · [Latency](#6-from-model-time-to-webcam-throughput) · [Reproduction](#7-reproduction-and-remaining-work)
 
 ## 1. Task and measurement
 
 An operator selects the product. Given one RGB image, the detector either accepts the part or flags it for inspection. A strongly damaged screw still belongs to the screw category. Choosing the correct product automatically is a separate [open-set experiment](../paper/consensus.md).
 
-We set the following engineering targets before comparing deployments. Pooled accuracy, precision, recall and F1 should exceed 95%. Warm model inference should take less than 100 ms on GPU or 200 ms on CPU. A single active product should fit below 15 million bytes on disk. The storage budget includes the encoder, both banks and calibration. All 15 products together require more space. The runtime also allocates expanded weights and temporary buffers.
+We evaluated the following engineering targets. Pooled accuracy, precision, recall and F1 should exceed 95%. Warm model inference should take less than 100 ms on GPU or 200 ms on CPU. A single active product should fit below 15 million bytes on disk. The storage budget includes the encoder, both banks and calibration. All 15 products together require more space. The runtime also allocates expanded weights and temporary buffers.
 
 A defect is the positive class. A miss lets a defective part through. A false reject sends a good part to inspection. We count each test image once for accuracy, precision, recall and F1. For image AUROC we calculate each category separately and average the 15 values. AUROC measures ranking over thresholds. Only the frozen threshold determines which way a part goes.
 
@@ -24,6 +28,17 @@ For Dual we scored each calibration image using spatial weights and background s
 
 We used test errors to guide subsequent choices of framing, normalization and model family. Test labels stayed out of bank fitting and threshold estimation. The final comparison is exploratory because we repeatedly inspected the same test set.
 
+### Decision rule
+
+Let $u$ and $v$ denote the calibrated detail and overview scores. For category $c$, let $C_c$ be the normal calibration set. The superscript $(-i)$ indicates that image $i$ was excluded when estimating the spatial weights and background statistics used to score it.
+
+$$
+s(x) = \sqrt{u(x)^2+v(x)^2}, \qquad
+\tau_c = Q_{0.95}\left(\{s^{(-i)}(x_i): i \in C_c\}\right)
+$$
+
+We reject an item when $s(x) > \tau_c$. A score exactly at the threshold passes. The heatmap in the [demo](https://latkonazar.github.io/edge-anomaly-detection/) shows the spatial distribution of patch responses. Its colors do not estimate the probability of a defect.
+
 ## 3. Which detector to start with
 
 All three 256 px variants share an ImageNet-pretrained ResNet-18 teacher. We pool features from stages two and three on a 32 × 32 grid. Student–Teacher predicts the teacher’s 384 feature channels from RGB. Our EfficientAD adaptation adds reconstruction and a second prediction head. We trained each student for 320 AdamW steps with batches of eight. PatchCore instead selects 1,024 representative normal descriptors per product and measures the distance from a query patch to its nearest reference.
@@ -34,7 +49,7 @@ All three 256 px variants share an ImageNet-pretrained ResNet-18 teacher. We poo
 | EfficientAD adaptation | 0.871 | 72.17% | 390 | 90 | 2.69 ms |
 | PatchCore | 0.960 | 88.52% | 135 | 63 | 1.89 ms |
 
-[CUDA results](../benchmarks/quality/overall.csv) · [Training protocol](../quality/README.md) · [Implementations](../quality/models.py)
+[Full tables for CPU, GPU and browser](../paper/quality.md) · [CUDA results](../benchmarks/quality/overall.csv) · [Training protocol](../quality/README.md) · [Implementations](../quality/models.py)
 
 PatchCore made 255 fewer misses than the EfficientAD adaptation and rejected 27 fewer good parts. It also left room in the latency budget for a second view. These results apply to the implementations and training budget above.
 
@@ -42,7 +57,7 @@ PatchCore made 255 fewer misses than the EfficientAD adaptation and rejected 27 
 
 Dual keeps the 256 px overview and adds a detailed 640 × 640 view. Screws are aligned by their silhouette and cropped to 960 × 320. Capsules use a central 800 × 480 crop. A second bank holds up to 28,672 detail descriptors. Both views share the same frozen encoder.
 
-For each scale, we smooth patch distances over 3 × 3 neighborhoods, downweight positions that often score high on good parts and average the four strongest remaining responses. We normalize by the median normal score. For textures we also correct for shifts in the median patch distance across the whole image. The final score is the Euclidean norm of the two scale scores. A score strictly above the category threshold triggers rejection. [Scoring code](../quality/dual.py)
+For each scale, we smooth patch distances over 3 × 3 neighborhoods, downweight positions that often score high on good parts and average the four strongest remaining responses. We exclude a border of three detail cells and one overview cell, then normalize each view by its median score on calibration normals. For textures we also correct for shifts in the median patch distance across the whole image. The final score is the Euclidean norm of the two scale scores. A score strictly above the category threshold triggers rejection. [Scoring code](../quality/dual.py)
 
 | Configuration | Correct | Accuracy | Misses | False rejects | Largest bundle |
 |---|---:|---:|---:|---:|---:|
@@ -56,6 +71,17 @@ For each scale, we smooth patch distances over 3 × 3 neighborhoods, downweight 
 The standalone DINOv2 detail model reduced misses by seven and false rejects by one compared with CUDA Dual. The four-view geometric mean reduced both error types relative to CUDA Dual, with 21 fewer misses and seven fewer false rejects. This distinction matters when the cost of shipping a defect exceeds the cost of a second inspection.
 
 ## 5. Where Dual fails
+
+### Binary classification
+
+| Backend | True positives | True negatives | False positives | False negatives | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GPU live | 1,220 | 425 | 42 | 38 | 96.67% | 96.98% | 96.83% |
+| CPU indexed | 1,218 | 427 | 40 | 40 | 96.82% | 96.82% | 96.82% |
+
+On GPU, **3.02% of defective parts passed** and **8.99% of good parts were rejected**. The corresponding CPU rates were 3.18% and 8.57%. The denominators differ because 72.93% of test images contain a defect. A factory with fewer defects may see a much smaller fraction of genuine faults among its rejected items.
+
+### Product breakdown
 
 The per-product counts below use the same images and thresholds on both devices. The last two columns show the CPU errors.
 
@@ -123,8 +149,24 @@ A 30 Hz synthetic test pattern yielded 29.93 decisions/s, but every frame was an
 
 ## 7. Reproduction and remaining work
 
-Start with the [dataset and baseline](../PROJECT.md), then run the [256 px training protocol](../quality/README.md#full-reproduction). Rebuild [Dual](../quality/dual.md#reproduce) and the optional [DINOv2 comparison](../quality/vit.md#reproduction). The [deployment guide](acceptance.md) describes the webcam test and hardware migration.
+To check the reported decisions without downloading images, run this command from the repository root with Python 3.12.
+
+```bash
+python3 paper/verify.py
+```
+
+The [audit script](../paper/verify.py) joins four execution logs by product and file path, checks each decision against its recorded threshold and recalculates pooled metrics and median model time. It uses the labels in [relative.csv](../benchmarks/edge/relative.csv). It does not run inference.
+
+To repeat the full experiment, start with the [dataset and baseline](../PROJECT.md), then run the [256 px training protocol](../quality/README.md#full-reproduction). Rebuild [Dual](../quality/dual.md#reproduce) and the optional [DINOv2 comparison](../quality/vit.md#reproduction). The [deployment guide](acceptance.md) describes the webcam test and hardware migration.
 
 For a known product under the storage limit, we would pilot Dual with GPU inference and the indexed CPU fallback. Keep physical sorting disabled until a separate run measures missed defects, false rejects, dropped triggers and trigger-to-diverter latency under actual lighting. On mixed lines, severe damage can resemble [a new product](../paper/online.md). Updating a bank from unverified items risks learning a recurring defect as normal.
 
-[Full PDF and references](../paper/quality.pdf) · [Dataset attribution](../README.md#credits) · [Earlier experiments](../paper/study.md)
+## References
+
+1. Bergmann et al. [MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection](https://www.mvtec.com/research-teaching/datasets/mvtec-ad). CVPR, 2019. [Dataset attribution](../README.md#credits).
+2. Bergmann et al. [Uninformed Students: Student-Teacher Anomaly Detection with Discriminative Latent Embeddings](https://arxiv.org/abs/1911.02357). CVPR, 2020.
+3. Batzner et al. [EfficientAD: Accurate Visual Anomaly Detection at Millisecond-Level Latencies](https://arxiv.org/abs/2303.14535). WACV, 2024.
+4. Roth et al. [Towards Total Recall in Industrial Anomaly Detection](https://arxiv.org/abs/2106.08265). CVPR, 2022.
+5. Oquab et al. [DINOv2: Learning Robust Visual Features without Supervision](https://arxiv.org/abs/2304.07193). 2023.
+
+[Research index](README.md) · [96 px baseline and localization examples](../paper/inspection.md) · [Detector comparison](../paper/quality.md)

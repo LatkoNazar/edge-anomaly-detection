@@ -4,7 +4,7 @@
 
 Виберіть тип виробу й відкрийте фото або ввімкніть камеру. PatchCore Dual порівняє виріб зі справними зразками, виділить підозрілі ділянки й покаже рішення **Pass** або **Reject**. На одному ноутбуці можна перевіряти 15 категорій, перемикаючи банки еталонів.
 
-[Відкрити демо](https://latkonazar.github.io/edge-anomaly-detection/) · [Дослідження англійською](docs/paper.md) · [PDF](paper/quality.pdf) · [Локальний запуск](#локальний-запуск)
+[Відкрити демо](https://latkonazar.github.io/edge-anomaly-detection/) · [Дослідження англійською](docs/paper.md) · [Усі дослідження](docs/README.md) · [Локальний запуск](#локальний-запуск)
 
 [Відкрити програвач](https://latkonazar.github.io/edge-anomaly-detection/inspection-line.mp4?v=lab60) · [Завантажити MP4](https://raw.githubusercontent.com/LatkoNazar/edge-anomaly-detection/master/docs/inspection-line.mp4?v=lab60) · 30 секунд · 1600 × 900 · 60 FPS · без звуку
 

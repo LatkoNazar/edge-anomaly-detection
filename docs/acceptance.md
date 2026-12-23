@@ -1,6 +1,6 @@
 # Inspection station • acceptance and migration
 
-[Station](https://latkonazar.github.io/edge-anomaly-detection/) · [Paper](../paper/quality.pdf) · [Raw CPU results](../benchmarks/edge/runs.csv) · [Training](../quality/README.md)
+[Station](https://latkonazar.github.io/edge-anomaly-detection/) · [Paper](paper.md) · [Raw CPU results](../benchmarks/edge/runs.csv) · [Training](../quality/README.md)
 
 Use [PatchCore Dual](../quality/dual.md#web-station) for a known product. One frozen ResNet-18 embeds two views. Each bank supplies patch distances, each view contributes its four strongest weighted responses and the calibrated joint score determines rejection. The browser uses WebAssembly. For laptop timings select the local native backend. The separate Edge 256 experiment includes an optional fault classifier.
 

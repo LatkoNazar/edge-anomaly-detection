@@ -1,6 +1,6 @@
 # Higher-resolution experiment
 
-[Report](../paper/quality.pdf) · [All results](../benchmarks/quality/overall.csv) · [Online inspection](https://latkonazar.github.io/edge-anomaly-detection/)
+[Detector comparison](../paper/quality.md) · [Main study](../docs/paper.md) · [All results](../benchmarks/quality/overall.csv) · [Online inspection](https://latkonazar.github.io/edge-anomaly-detection/)
 
 [DINOv2 experiments](vit.md) compare 17 profiles, including two-view retrieval and score fusion with PatchCore. The highest exploratory accuracy was 96.99% on CUDA.
 
@@ -52,7 +52,7 @@ python -m web.build artifacts/site web/node_modules
 python -m demo.app
 ```
 
-In a second shell with CHROME set to the local Chromium binary, run the browser audit and rebuild the PDF. The browser audit executes 1,080 sample decisions and tests an upload and mobile layout. CPU timings vary under load. Browser results are illustrative and may differ across WebAssembly implementations.
+In a second shell with CHROME set to the local Chromium binary, run the browser audit and recompute the result tables. The browser audit executes 1,080 sample decisions and tests an upload and mobile layout. CPU timings vary under load. Browser results are illustrative and may differ across WebAssembly implementations.
 
 ```bash
 source .venv/bin/activate
@@ -61,7 +61,6 @@ cp artifacts/browser.json benchmarks/quality/browser.json
 python -m quality.report
 python -m pytest -q
 uv pip install reportlab==5.2.0
-python -m paper.quality
 python -m paper.cards artifacts/cards.pdf
 ```
 
@@ -74,6 +73,6 @@ python -m paper.cards artifacts/cards.pdf
 
 ## Edge validation
 
-Read the [acceptance matrix](../docs/acceptance.md) for deployment results, settings and limitations. The 192 px ablation is offline only. The website uses the 256 px Edge graph with the original 256 px FP32 graph as comparator. Legacy measurements in benchmarks/quality remain unchanged.
+Read the [acceptance matrix](../docs/acceptance.md) for deployment results, settings and limitations. The 192 px ablation is offline only. The station defaults to Dual. Selecting Edge 256 pairs its INT8 graph with the original 256 px FP32 comparator. Legacy measurements in benchmarks/quality remain unchanged.
 
 With playwright-core installed, set CHROME to Chromium and CAMERA to the absolute path of a synthetic 30 FPS Y4M file. Run `node web/edge.cjs http://127.0.0.1:5050/ artifacts/check` to exercise paired precision, 180 samples, mobile width, camera and recording. The local routes also run when detected. The script saves an array of product, test path, binary decision, score and family hint plus a screenshot. Compare the decisions with the edge rows of benchmarks/edge/decisions.csv.

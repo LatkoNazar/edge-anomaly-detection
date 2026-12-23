@@ -4,7 +4,7 @@
 
 Choose a product, then inspect a photo or a webcam stream. PatchCore Dual compares each part with examples of good parts, highlights suspicious regions and returns **Pass** or **Reject**. The same laptop can inspect 15 product categories by switching reference banks.
 
-[Try the web demo](https://latkonazar.github.io/edge-anomaly-detection/) · [Research paper](docs/paper.md) · [PDF](paper/quality.pdf) · [Run locally](#run-locally)
+[Try the web demo](https://latkonazar.github.io/edge-anomaly-detection/) · [Research paper](docs/paper.md) · [All studies](docs/README.md) · [Run locally](#run-locally)
 
 [Watch with controls](https://latkonazar.github.io/edge-anomaly-detection/inspection-line.mp4?v=lab60) · [Download MP4](https://raw.githubusercontent.com/LatkoNazar/edge-anomaly-detection/master/docs/inspection-line.mp4?v=lab60) · 30 seconds · 1600 × 900 · 60 FPS · silent
 
