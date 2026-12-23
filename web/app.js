@@ -101,7 +101,56 @@ function inspectMap(data) {
   }
   return { score, box, bad: score > threshold };
 }
+let familyNet,
+  recorder,
+  cudaEnabled = false;
+function tagFor(kind, mode) {
+  if (kind === "edge" || kind === "native")
+    return mode === "int8" ? "edge" : "patchcore_fp32";
+  return kind + "_" + mode;
+}
+async function classify(x, map) {
+  const z = new Float32Array(4 * 128 * 128);
+  const peak = Math.max(1e-7, ...map);
+  for (let j = 0; j < 128; j++)
+    for (let i = 0; i < 128; i++) {
+      let at = j * 128 + i;
+      for (let c = 0; c < 3; c++) {
+        let k = c * 65536 + j * 512 + i * 2;
+        z[c * 16384 + at] =
+          (x.data[k] + x.data[k + 1] + x.data[k + 256] + x.data[k + 257]) / 4;
+      }
+      const u = (i + 0.5) / 4 - 0.5,
+        v = (j + 0.5) / 4 - 0.5,
+        a = Math.floor(u),
+        b = Math.floor(v),
+        du = u - a,
+        dv = v - b;
+      const get = (col, row) =>
+        map[
+          Math.min(31, Math.max(0, row)) * 32 + Math.min(31, Math.max(0, col))
+        ];
+      z[49152 + at] =
+        ((1 - dv) * ((1 - du) * get(a, b) + du * get(a + 1, b)) +
+          dv * ((1 - du) * get(a, b + 1) + du * get(a + 1, b + 1))) /
+        peak;
+    }
+  const { prob } = await familyNet.run({
+    image: new ort.Tensor("float32", z, [1, 4, 128, 128]),
+  });
+  const high = Math.max(...prob.data);
+  return (
+    ["Scratch / cut", "Spot / hole", "Surface change", "Shape / assembly"][
+      prob.data.indexOf(high)
+    ] +
+    " · " +
+    (100 * high).toFixed(0) +
+    "%"
+  );
+}
 const labels = {
+  edge: "PatchCore Edge",
+  native: "Native",
   patchcore: "PatchCore",
   student_teacher: "Student–Teacher",
   efficientad: "EfficientAD",
@@ -151,14 +200,39 @@ async function runQuality(model, kind, mode, input, w) {
   const start = performance.now();
   const x = tensor(input, 256);
   let feeds = { image: x };
-  if (mode === "fp32") {
-    const features = await encoder.run(feeds);
-    feeds = kind === "patchcore" ? features : { ...features, image: x };
+  let map, kernel;
+  if (kind === "native") {
+    const device = mode === "int8" ? "cpu" : "cuda";
+    const response = await fetch("/station/run/" + cat + "/" + device, {
+      method: "POST",
+      headers: { "Content-Type": "application/octet-stream" },
+      body: x.data,
+    });
+    if (!response.ok) throw Error("Native inference unavailable");
+    kernel = Number(response.headers.get("X-Inference-Ms"));
+    map = new Float32Array(await response.arrayBuffer());
+  } else {
+    if (mode === "fp32") {
+      const features = await encoder.run(feeds);
+      feeds = ["patchcore", "edge"].includes(kind)
+        ? features
+        : { ...features, image: x };
+    }
+    const out = await model.run(feeds);
+    map = out.map.data;
   }
-  const out = await model.run(feeds);
-  const limit = manifest[cat][kind + "_" + mode];
+  const tag = tagFor(kind, mode);
+  const limit = manifest[cat][tag],
+    result = qualityMap(map, w, limit);
+  const family =
+    familyNet && result.bad && ["patchcore", "edge", "native"].includes(kind)
+      ? await classify(x, map)
+      : null;
   return {
-    ...qualityMap(out.map.data, w, limit),
+    ...result,
+    kernel,
+    family,
+    tag,
     elapsed: performance.now() - start,
     limit,
   };
@@ -186,6 +260,27 @@ async function infer(picture, input, source, reference, id) {
   const { score, box, bad, elapsed } = prediction;
   current = { picture, box, bad, input, source, reference };
   draw();
+  const calibration = manifest[cat].calibration?.[prediction.tag];
+  text(
+    "rank",
+    calibration
+      ? (
+          (100 * calibration.filter((v) => v <= score).length) /
+          calibration.length
+        ).toFixed(1) + "%"
+      : "—",
+  );
+  $("familyRow").hidden = !prediction.family;
+  text("family", prediction.family || "—");
+  text(
+    "kernel",
+    prediction.kernel != null
+      ? ($("mode").value === "int8" ? "CPU" : "CUDA") +
+          " kernel · " +
+          prediction.kernel.toFixed(2) +
+          " ms"
+      : "",
+  );
   const color = bad ? "#b43519" : "#066d4d";
   text("verdict", bad ? "Reject" : "Pass");
   $("verdict").style.color = color;
@@ -257,6 +352,7 @@ const lock = (busy) => {
     "detector",
     "save",
     "compare",
+    "precision",
   ])
     $(k).disabled = busy;
   $("samples").inert = busy;
@@ -265,6 +361,8 @@ async function load() {
   stop();
   const id = token;
   cat = $("category").value;
+  if ($("detector").value === "native" && !cudaEnabled)
+    $("mode").value = "int8";
   const mode = $("mode").value;
   results = [];
   updateLine();
@@ -287,6 +385,7 @@ async function load() {
     "category",
     "save",
     "compare",
+    "precision",
     "detector",
   ];
   $("comparison").replaceChildren();
@@ -308,8 +407,9 @@ async function load() {
       threshold = manifest[cat][mode];
     } else {
       if (mode === "fp32" && !encoder) encoder = await graph("encoder.onnx");
-      const tag = chosen + "_" + mode;
-      session = await graph(cat + "/" + tag + ".onnx");
+      const tag = tagFor(chosen, mode);
+      session =
+        chosen === "native" ? null : await graph(cat + "/" + tag + ".onnx");
       scale = await weights(tag);
       threshold = manifest[cat][tag];
     }
@@ -328,6 +428,7 @@ async function load() {
     if (custom) await infer(custom, custom, "LOCAL IMAGE", "Unlabelled", id);
     else await sample(index, id);
     controls.forEach((k) => ($(k).disabled = false));
+    $("mode").disabled = chosen === "native" && !cudaEnabled;
   } catch (e) {
     failure(e);
     $("detector").disabled =
@@ -446,9 +547,15 @@ $("category").onchange = () => {
   index = 1;
   load();
 };
-$("mode").onchange = load;
+$("mode").onchange = async () => {
+  const running = !!stream;
+  await load();
+  if (running && !$("camera").disabled) $("camera").click();
+};
 $("detector").onchange = load;
-$("compare").onclick = async () => {
+$("compare").onclick = () => compare(false);
+$("precision").onclick = () => compare(true);
+async function compare(pair) {
   if (!current) return;
   const camera = !!stream;
   if (camera) {
@@ -470,13 +577,21 @@ $("compare").onclick = async () => {
     }
     if (!custom) input = await image(cat + "/input" + index + ".png");
     if (mode === "fp32" && !encoder) encoder = await graph("encoder.onnx");
-    for (const kind of ["patchcore", "student_teacher", "efficientad"]) {
-      const tag = kind + "_" + mode,
+    const selected =
+      chosen === "fast" ? "patchcore" : chosen === "native" ? "edge" : chosen;
+    const jobs = pair
+      ? ["fp32", "int8"].map((m) => [selected, m])
+      : ["patchcore", "student_teacher", "efficientad"].map((k) => [k, mode]);
+    if (pair && !encoder) encoder = await graph("encoder.onnx");
+    for (const [kind, mode] of jobs) {
+      const tag = tagFor(kind, mode),
         card = document.createElement("div");
       panel.append(card);
       card.textContent = labels[kind] + " · Loading…";
       const m =
-        kind === chosen ? session : await graph(cat + "/" + tag + ".onnx");
+        kind === chosen && mode === $("mode").value
+          ? session
+          : await graph(cat + "/" + tag + ".onnx");
       try {
         const r = await runQuality(m, kind, mode, input, await weights(tag));
         const title = document.createElement("b"),
@@ -515,12 +630,71 @@ $("compare").onclick = async () => {
   } finally {
     lock(false);
   }
+}
+$("record").hidden = !window.MediaRecorder || !frame.captureStream;
+$("record").onclick = () => {
+  if (recorder?.state === "recording") {
+    recorder.stop();
+    return;
+  }
+  const media = frame.captureStream(30),
+    parts = [];
+  recorder = new MediaRecorder(media);
+  recorder.ondataavailable = (e) => parts.push(e.data);
+  recorder.onstop = () => {
+    media.getTracks().forEach((t) => t.stop());
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(parts, { type: recorder.mimeType }));
+    a.download =
+      "inspection." + (recorder.mimeType.includes("mp4") ? "mp4" : "webm");
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    text("record", "Record");
+    $("record").classList.remove("active");
+  };
+  recorder.start();
+  text("record", "Stop recording");
+  $("record").classList.add("active");
 };
 window.addEventListener("pagehide", stop);
-fetch("manifest.json?v=2")
+fetch("manifest.json?v=4")
   .then((r) => r.json())
-  .then((data) => {
+  .then(async (data) => {
     manifest = data;
+    if (!Object.values(data)[0]?.edge && $("detector").value === "edge")
+      $("detector").value = "patchcore";
+    if (Object.values(data)[0]?.edge) {
+      $("detector").querySelector('[value="edge"]').hidden = false;
+      familyNet = await graph("family.onnx");
+      if (["127.0.0.1", "localhost", "[::1]"].includes(location.hostname)) {
+        async function usage() {
+          try {
+            let r = await fetch("/station/usage");
+            if (!r.ok) return;
+            let u = await r.json();
+            cudaEnabled = u.cuda;
+            if (!$("detector").querySelector('[value="native"]'))
+              $("detector").add(
+                new Option(
+                  u.cuda ? "Local · CPU INT8 / CUDA FP32" : "Local · CPU INT8",
+                  "native",
+                ),
+              );
+            text(
+              "usage",
+              "Host CPU " +
+                (u.cpu == null ? "n/a" : u.cpu + "%") +
+                " · NVIDIA GPU " +
+                (u.gpu == null ? "n/a" : u.gpu + "%"),
+            );
+            setTimeout(usage, 2500);
+          } catch {
+            text("usage", "Monitor disconnected");
+          }
+        }
+        usage();
+      }
+    }
     for (const key of Object.keys(data))
       $("category").add(new Option(key.replace("_", " "), key));
     return load();

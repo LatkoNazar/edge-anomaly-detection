@@ -1,0 +1,14 @@
+**
+!requirements-demo.txt
+!demo/
+!demo/*.py
+!demo/templates/**
+!shared/
+!shared/*.py
+!quality/
+!quality/cache.py
+!quality/__init__.py
+!artifacts/
+!artifacts/site/
+!artifacts/site/**
+artifacts/site/.git

@@ -57,6 +57,13 @@ def build(site):
     for name in ("app.js", "index.html", "style.css"):
         shutil.copy(Path("web") / name, site / name)
 
+    if Path("artifacts/family.onnx").exists() and all(
+        (OUT / c / "edge.npz").exists() for c in CATS
+    ):
+        from quality.deploy import deploy
+
+        deploy(site)
+
 
 if __name__ == "__main__":
     build(Path(sys.argv[1]))

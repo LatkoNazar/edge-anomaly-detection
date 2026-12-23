@@ -40,6 +40,10 @@ wait
 .gpu/bin/python -m quality.reference
 .gpu/bin/python -m quality.reference --large
 for run in cpu gpu dino large; do python -m quality.metrics "$run"; done
+python -m quality.edge
+.gpu/bin/python -m quality.compact
+.gpu/bin/python -m quality.families
+python -m quality.family_eval
 python -m web.build artifacts/site web/node_modules
 python -m demo.app
 ```
@@ -53,7 +57,8 @@ cp artifacts/browser.json benchmarks/quality/browser.json
 python -m quality.report
 python -m pytest -q
 uv pip install reportlab==5.2.0
-python paper/quality.py
+python -m paper.quality
+python -m paper.cards artifacts/cards.pdf
 ```
 
 ## Reading the evidence
@@ -61,4 +66,10 @@ python paper/quality.py
 - Per-image CSV files contain scores, true binary labels, graph timings and decisions. The pooled column weights images equally. AUROC, F1, precision, recall and the accuracy column give each category equal weight.
 - CPU measurements use ONNX Runtime on Ryzen 5 6600H. GPU measurements use a 4 GB RTX 3050 Laptop. Compact CUDA runs use FP32. DINOv2 uses FP16. Benchmarks exclude image decoding and camera transport.
 - Students see only fit normals. Weighting and the 95th-percentile limit use the same held-out calibration normals. Test masks are evaluated at 96 px to preserve comparability with the pilot. Each run includes threshold recalibration.
-- The 560 px run changes resolution and bank capacity together. The test set had already been examined. Validate on independent camera captures before production use. No method here identifies a defect subtype.
+- The 560 px run changes resolution and bank capacity together. The test set had already been examined. Validate on independent camera captures before production use. The separate synthetic fault classifier is exploratory. Its suggestions do not control sorting.
+
+## Edge validation
+
+Read the [acceptance matrix](../docs/acceptance.md) for deployment results, settings and limitations. The 192 px ablation is offline only. The website uses the 256 px Edge graph with the original 256 px FP32 graph as comparator. Legacy measurements in benchmarks/quality remain unchanged.
+
+With playwright-core installed, set CHROME to Chromium and CAMERA to the absolute path of a synthetic 30 FPS Y4M file. Run `node web/edge.cjs http://127.0.0.1:5050/ artifacts/check` to exercise paired precision, 180 samples, mobile width, camera and recording. The local routes also run when detected. The script saves an array of product, test path, binary decision, score and family hint plus a screenshot. Compare the decisions with the edge rows of benchmarks/edge/decisions.csv.

@@ -8,12 +8,14 @@ from torchvision.models import resnet18
 from approaches.patchcore import PatchCore
 
 
-def encoder():
+def encoder(grid=32):
     backbone = resnet18(weights=None)
     backbone.load_state_dict(
         torch.load("artifacts/resnet.pth", map_location="cpu", weights_only=True)
     )
-    return Encoder(backbone).eval().requires_grad_(False)
+    net = Encoder(backbone).eval().requires_grad_(False)
+    net.grid = grid
+    return net
 
 
 class Encoder(PatchCore):
@@ -28,7 +30,10 @@ class Encoder(PatchCore):
             [
                 pool(a),
                 F.interpolate(
-                    pool(b), size=(32, 32), mode="bilinear", align_corners=False
+                    pool(b),
+                    size=(self.grid, self.grid),
+                    mode="bilinear",
+                    align_corners=False,
                 ),
             ],
             1,
@@ -118,7 +123,9 @@ class Retrieval(nn.Module):
     def forward(self, x):
         f = descriptors(self.encoder(x))
         d = 4 - 2 * (f @ self.bank).amax(-1)
-        return smooth(d.clamp_min(0).reshape(-1, 1, 32, 32))
+        return smooth(
+            d.clamp_min(0).reshape(-1, 1, self.encoder.grid, self.encoder.grid)
+        )
 
 
 @torch.no_grad()

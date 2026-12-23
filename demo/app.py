@@ -1,6 +1,7 @@
 import base64
 import io
 import json
+import os
 from functools import lru_cache
 from pathlib import Path
 
@@ -8,10 +9,12 @@ import numpy as np
 from flask import Flask, abort, render_template, request, send_from_directory
 from PIL import Image, ImageOps, UnidentifiedImageError
 
+from demo.station import api
 from shared.images import tensor
 from shared.runtime import predict, session
 
 app = Flask(__name__)
+app.register_blueprint(api)
 app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
 ROOT = Path("artifacts/bottle")
 NAMES = {
@@ -69,7 +72,7 @@ def analyze(im, suffix):
     return png(preview), rows
 
 
-SITE = Path("artifacts/site").resolve()
+SITE = Path(os.getenv("STATION_SITE", "artifacts/site")).resolve()
 
 
 @app.get("/<path:asset>")
@@ -110,4 +113,7 @@ def index():
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5050)
+    app.run(
+        host=os.getenv("STATION_HOST", "127.0.0.1"),
+        port=int(os.getenv("STATION_PORT", "5050")),
+    )

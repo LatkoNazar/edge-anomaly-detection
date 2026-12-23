@@ -1,21 +1,70 @@
-# Acceptance checks against the inspection brief
+# Inspection station • acceptance and migration
 
-These measurements refer to the 96 px pilot. See the [updated study](../paper/quality.pdf) for 256 px models and the separate 560 px GPU reference.
+[Station](https://latkonazar.github.io/edge-anomaly-detection/) · [Paper](../paper/quality.pdf) · [Raw CPU results](../benchmarks/edge/runs.csv) · [Training](../quality/README.md)
 
-| Check | Measurement | Outcome |
+Select a product by recipe. A frozen ResNet-18 encodes each frame, PatchCore compares patches with that product's normal references, and the four strongest weighted distances determine the decision. A separate CNN suggests a fault family after rejection. It cannot release a part or update the references.
+
+## Evidence against the GlobalLogic brief
+
+| Requirement | Finding |
+|---|---|
+| Above 95% binary accuracy | Edge 256 scored **88.00%** on 1,725 images across 15 products. Precision 93.97%, recall 89.27%, F1 91.56%. 135 defects passed and 72 good parts failed. Only the separate DINOv2 560 reference reached 95.13%. It exceeds the size budget. |
+| Classify defects | [Four-family pilot](../benchmarks/edge/family_metrics.csv) scored 31.21% on 1,163 mapped defects. With 467 good items and the binary gate, 43.31% were correct. 95 defects were unmapped (55 combined, 30 generic defective, 10 poke_insulation). Collect independent real examples by fault type before relying on these labels. |
+| Under 15 MB and 4× smaller | Largest per-product graph 12.708 → 3.135 MB (4.05×). Excludes runtime, calibration, optional 102 KB family head and other products. Static INT8 convolutions, bank pruned from 1,024 to 704 vectors, stored INT8 and matched after dequantization. No convolution channels removed. ONNX Runtime graph optimization enabled. |
+| Over 2× faster within 2 percentage points | **Unmet together.** Ryzen 5 6600H, 4 threads, 256 px, FP32 9.89 ms → Edge 7.61 ms (1.30×), loss 0.52 pp. Single-thread FP32 was 37 ms. [192 px](../benchmarks/edge/small.csv) reached 4.22 ms and 84.70%, losing 3.83 pp against 256 FP32. |
+| CPU below 200 ms and GPU below 100 ms | Edge CPU p95 8.40 ms, max 12.47 ms. PatchCore FP32 256 on RTX 3050 Laptop p50 1.89 ms. [GPU data](../benchmarks/quality/overall.csv). Model timings exclude camera, browser and actuator. |
+| Lighting | Multiplying RGB by 0.8 or 1.2 with clipping and frozen thresholds gave 85.51% or 90.49%. False rejects rose to 126 or 137. Real capture still needs validation. |
+| Live 30 FPS | Chromium, virtual 640 × 480, 30 FPS input, bottle, 3 s per mode during recording. Approximate processed FPS was 30 for 96 px WASM, 10 for Edge 256 WASM, 16 for local CPU and 16 for local CUDA at 256 px. Short smoke tests only. Busy frames are skipped. |
+| Live tools | Box, heatmaps on comparison, normal percentile at 256 px, optional family softmax, latency, processed FPS, precision switch, PNG and silent video. Scores are uncalibrated for defect probability. Heatmaps show patch distances. Grad-CAM is absent. CPU and NVIDIA utilization require localhost. |
+
+Measurements use seed 42, batch one, five CPU warm-ups and held-out normal calibration. See the [per-image decisions](../benchmarks/edge/decisions.csv). All 180 Edge browser sample decisions matched native CPU in one replay. This tests implementation agreement only.
+
+## 60-second presentation
+
+Before the demo, grant camera access on localhost, warm each model and select bottle. Generate the [cards](../paper/cards.py) with `python -m paper.cards artifacts/cards.pdf` after preparing the dataset, demo assets and ReportLab. Print them at actual size on matte paper and put the IDs on the back after trimming. Set up a white backdrop and a diffuse desk lamp. Fix the camera 20–30 cm above the card, center the square crop and lock focus and exposure. Keep IDs outside the crop.
+
+| Time | Action |
+|---|---|
+| 0–10 s | Select 96 fast INT8, start camera and recording. Show the FPS counter and a clean bottle. |
+| 10–25 s | Swap cards every 3–4 s. Show a large break, contamination and a good bottle. Compare the box and verdict with the key. |
+| 25–40 s | Stop recording. Select Edge 256 and a saved sample. Compare FP32 and INT8 on that frame. Explain any differing decisions. |
+| 40–50 s | Run all three detectors and show the heatmaps. Mention small defects that can be missed. |
+| 50–60 s | Select Local on the laptop, show utilization and kernel timing. Save a frame. Explain the accuracy and speed trade-off. |
+
+Score all 12 printed cards before presenting. Record misses, false rejects, frame drops and swap time separately. A print test cannot establish factory accuracy.
+
+## Local laptop and Linux container
+
+From a clean checkout of master, prepare the published models once. Keep the model directory separate from the source tree when serving untrusted clients. This server is for local demonstration only.
+
+```bash
+mkdir -p artifacts/site
+git clone --depth 1 --branch gh-pages https://github.com/LatkoNazar/edge-anomaly-detection.git artifacts/published
+git -C artifacts/published archive HEAD | tar -x -C artifacts/site
+python3.12 -m venv .station
+.station/bin/python -m pip install -r requirements-demo.txt
+STATION_THREADS=4 .station/bin/python -m demo.app
+```
+
+Open [localhost](http://127.0.0.1:5050/). The public site processes images in the browser. The Local option sends normalized frames to the loopback server. For CUDA FP32 first build the training artifacts in the [GPU protocol](../quality/README.md), then launch with `STATION_CUDA=1 .gpu/bin/python -m demo.app`. The paired comparison uses browser graphs even in Local mode.
+
+For CPU Docker, use the same prepared artifacts/site directory. The image includes browser assets and all product graphs. It does not require a camera device mount.
+
+```bash
+docker build -t inspection-local .
+docker run --rm -p 127.0.0.1:5050:5050 inspection-local
+```
+
+## Migration plan
+
+| Target | Initial configuration | Measurement |
 |---|---|---|
-| CPU latency below 200 ms | Rebuilt PatchCore INT8, p50 5.26 ms, p95 7.58 ms, maximum 24.13 ms | Met in this run |
-| Laptop GPU below 100 ms | RTX 3050 Laptop FP32, p50 1.26 ms, p95 1.45 ms, maximum 2.26 ms | Met in this run |
-| INT8 under 15 MB | 3.65 MB per native PatchCore graph including the reference bank | Met |
-| Over 2× faster and 4× smaller | 1.06× ratio of median latencies and 3.27× size ratio relative to FP32 | Unmet |
-| Over 95% accuracy | Rebuilt INT8 classified 71.5% of the 1,725 test images correctly | Unmet |
-| Multiclass defect identification | Known product category and binary pass/reject decision. Reference labels are displayed only for samples | Outside this detector |
-| 30 FPS live feed | Synthetic 640 × 480 feed at 30 FPS sustained about 30 processed frames/s over five seconds | Physical camera unverified |
-| Overlay, model selection and capture | High-score box, distance and threshold, measured inference time, processed FPS, snapshot and FP32/INT8 selector | Implemented |
-| Resource monitoring and industrial robustness | No live GPU/CPU telemetry, production triggers or controlled lighting sweep | Unverified |
+| Laptop | CPU ONNX Runtime, four threads or CUDA PyTorch FP32 | Measured above |
+| Raspberry Pi | 64-bit Linux, compatible ARM64 ONNX Runtime, start with two threads and one product | Pending hardware |
+| Jetson | Match runtime to JetPack, test CPU first, then validate TensorRT layer support and precision | Pending hardware |
 
-The reference bank is calibrated for its runtime. Distances are not calibrated defect probabilities. The browser tests compare against the respective reference decision for each backend. They do not imply perfect prediction accuracy.
-
-## Moving to another device
-
-Start with the CPU provider and the same RGB crop, channel statistics, 96 × 96 input and batch size one. Record the camera timestamp before preprocessing. Use a one-frame queue to avoid inspecting stale products. On Jetson, validate supported ONNX operators and precision on the target runtime. On Raspberry Pi, measure memory, sustained frame rate and thermal throttling with a single category loaded. Recompute nominal embeddings, thresholds and test results when kernels change. Repeat latency measurements with capture, transfer, preprocessing and actuation included. No board measurements have been made.
+1. Transfer one product graph, edge.bin and its manifest threshold. Verify runtime availability and graph I/O. Run reference images through the same Python CPU path before enabling accelerators. Configure STATION_SITE and STATION_THREADS per device. The CUDA switch requires PyTorch and original weights.
+2. Replace browser capture with the industrial camera SDK. Associate each trigger, serial number and encoder position with one frame. Convert BGR or Bayer to RGB, crop to the reference viewpoint, resize to 256 square and use [the same normalization](../quality/models.py).
+3. Compare distances and decisions against native reference outputs. Rebuild calibration on verified normals from the target camera. Reserve separate real defects and normal parts for final testing.
+4. Sweep thread count and log sustained throughput, p95 trigger-to-output time, memory, temperature and dropped frames. For each skipped or missing trigger, hold that part for review. Check that latency plus actuator delay fits the distance to the sorter divided by belt speed.
+5. Validate in shadow mode with the diverter disabled. Version thresholds and banks together. Restore the previous validated version if false releases increase.

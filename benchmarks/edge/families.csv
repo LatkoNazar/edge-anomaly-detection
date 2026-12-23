@@ -1,0 +1,1726 @@
+product,path,truth,family,prob,pipeline,ms
+screw,test/good/000.png,good,shape / assembly,0.9966188669204712,good,3.62703
+screw,test/good/001.png,good,surface change,0.5765823721885681,good,1.34389
+screw,test/good/002.png,good,shape / assembly,0.9615194201469421,good,1.2397
+screw,test/good/003.png,good,shape / assembly,0.9702265858650208,good,1.21457
+screw,test/good/004.png,good,shape / assembly,0.9947944283485413,shape / assembly,1.20732
+screw,test/good/005.png,good,shape / assembly,0.9979572296142578,shape / assembly,1.2277
+screw,test/good/006.png,good,shape / assembly,0.9950607419013977,good,1.22675
+screw,test/good/007.png,good,shape / assembly,0.8843710422515869,good,1.20215
+screw,test/good/008.png,good,shape / assembly,0.9960505366325378,good,1.19313
+screw,test/good/009.png,good,shape / assembly,0.982528805732727,good,1.21562
+screw,test/good/010.png,good,shape / assembly,0.9950227737426758,good,1.24043
+screw,test/good/011.png,good,surface change,0.7095909118652344,good,1.20314
+screw,test/good/012.png,good,surface change,0.7424156665802002,good,1.19148
+screw,test/good/013.png,good,shape / assembly,0.8683392405509949,good,1.19996
+screw,test/good/014.png,good,shape / assembly,0.9957979321479797,good,1.22424
+screw,test/good/015.png,good,shape / assembly,0.9981398582458496,good,1.21482
+screw,test/good/016.png,good,surface change,0.9617072939872742,good,1.25638
+screw,test/good/017.png,good,shape / assembly,0.950437068939209,good,1.24241
+screw,test/good/018.png,good,shape / assembly,0.984907865524292,good,1.19974
+screw,test/good/019.png,good,shape / assembly,0.9973898530006409,good,1.2307
+screw,test/good/020.png,good,shape / assembly,0.9256374835968018,good,1.23314
+screw,test/good/021.png,good,shape / assembly,0.9224109649658203,good,1.24618
+screw,test/good/022.png,good,shape / assembly,0.8939182758331299,good,1.20859
+screw,test/good/023.png,good,shape / assembly,0.9506974220275879,good,1.23019
+screw,test/good/024.png,good,shape / assembly,0.7524293661117554,good,1.21009
+screw,test/good/025.png,good,shape / assembly,0.9966228008270264,good,1.26115
+screw,test/good/026.png,good,shape / assembly,0.7605077624320984,good,1.22646
+screw,test/good/027.png,good,shape / assembly,0.7495945692062378,good,1.21334
+screw,test/good/028.png,good,shape / assembly,0.9590707421302795,good,1.20066
+screw,test/good/029.png,good,shape / assembly,0.9273838400840759,good,1.25337
+screw,test/good/030.png,good,surface change,0.662261962890625,good,1.2169
+screw,test/good/031.png,good,shape / assembly,0.9958153367042542,shape / assembly,1.22321
+screw,test/good/032.png,good,shape / assembly,0.9208754301071167,good,1.20225
+screw,test/good/033.png,good,shape / assembly,0.9751943349838257,good,1.23182
+screw,test/good/034.png,good,shape / assembly,0.9537467360496521,good,1.24152
+screw,test/good/035.png,good,shape / assembly,0.9893379211425781,good,1.21016
+screw,test/good/036.png,good,shape / assembly,0.9975583553314209,good,1.23324
+screw,test/good/037.png,good,shape / assembly,0.9980819225311279,good,1.20473
+screw,test/good/038.png,good,shape / assembly,0.981291651725769,good,1.2203
+screw,test/good/039.png,good,shape / assembly,0.9659380912780762,good,1.26825
+screw,test/good/040.png,good,shape / assembly,0.953317403793335,good,1.21755
+screw,test/manipulated_front/000.png,shape / assembly,shape / assembly,0.9981897473335266,good,1.20266
+screw,test/manipulated_front/001.png,shape / assembly,shape / assembly,0.9873830676078796,good,1.19816
+screw,test/manipulated_front/002.png,shape / assembly,shape / assembly,0.9984865188598633,good,1.20495
+screw,test/manipulated_front/003.png,shape / assembly,shape / assembly,0.9989173412322998,shape / assembly,1.24685
+screw,test/manipulated_front/004.png,shape / assembly,shape / assembly,0.9971418976783752,good,1.21623
+screw,test/manipulated_front/005.png,shape / assembly,shape / assembly,0.9875413775444031,good,1.26411
+screw,test/manipulated_front/006.png,shape / assembly,shape / assembly,0.9990519881248474,good,1.25541
+screw,test/manipulated_front/007.png,shape / assembly,shape / assembly,0.9980448484420776,good,1.24067
+screw,test/manipulated_front/008.png,shape / assembly,shape / assembly,0.9961283206939697,shape / assembly,1.25666
+screw,test/manipulated_front/009.png,shape / assembly,shape / assembly,0.9863957166671753,shape / assembly,1.27367
+screw,test/manipulated_front/010.png,shape / assembly,shape / assembly,0.993894636631012,shape / assembly,1.26084
+screw,test/manipulated_front/011.png,shape / assembly,shape / assembly,0.994424045085907,shape / assembly,1.23395
+screw,test/manipulated_front/012.png,shape / assembly,shape / assembly,0.9329347610473633,good,1.21749
+screw,test/manipulated_front/013.png,shape / assembly,shape / assembly,0.9795091152191162,good,1.19977
+screw,test/manipulated_front/014.png,shape / assembly,shape / assembly,0.9779754877090454,shape / assembly,1.22833
+screw,test/manipulated_front/015.png,shape / assembly,shape / assembly,0.9993174076080322,shape / assembly,1.24241
+screw,test/manipulated_front/016.png,shape / assembly,shape / assembly,0.9962395429611206,shape / assembly,1.20414
+screw,test/manipulated_front/017.png,shape / assembly,shape / assembly,0.999340832233429,good,1.24648
+screw,test/manipulated_front/018.png,shape / assembly,shape / assembly,0.9642387628555298,good,1.24939
+screw,test/manipulated_front/019.png,shape / assembly,shape / assembly,0.9708734750747681,good,1.23209
+screw,test/manipulated_front/020.png,shape / assembly,shape / assembly,0.9908977150917053,good,1.21625
+screw,test/manipulated_front/021.png,shape / assembly,shape / assembly,0.9947330951690674,good,1.20053
+screw,test/manipulated_front/022.png,shape / assembly,shape / assembly,0.9992984533309937,good,1.24301
+screw,test/manipulated_front/023.png,shape / assembly,shape / assembly,0.9858986139297485,good,1.28716
+screw,test/scratch_head/000.png,scratch / cut,shape / assembly,0.9969800114631653,good,1.21134
+screw,test/scratch_head/001.png,scratch / cut,shape / assembly,0.9390707015991211,good,1.2214
+screw,test/scratch_head/002.png,scratch / cut,shape / assembly,0.999417781829834,good,1.20459
+screw,test/scratch_head/003.png,scratch / cut,shape / assembly,0.9972405433654785,good,1.26665
+screw,test/scratch_head/004.png,scratch / cut,shape / assembly,0.9990401864051819,good,1.20461
+screw,test/scratch_head/005.png,scratch / cut,shape / assembly,0.9992185831069946,shape / assembly,1.23774
+screw,test/scratch_head/006.png,scratch / cut,shape / assembly,0.998206615447998,good,1.25793
+screw,test/scratch_head/007.png,scratch / cut,shape / assembly,0.9989472031593323,shape / assembly,1.23967
+screw,test/scratch_head/008.png,scratch / cut,shape / assembly,0.9994749426841736,good,1.26988
+screw,test/scratch_head/009.png,scratch / cut,shape / assembly,0.8346415162086487,good,1.22313
+screw,test/scratch_head/010.png,scratch / cut,shape / assembly,0.9483067989349365,good,1.27229
+screw,test/scratch_head/011.png,scratch / cut,shape / assembly,0.9993407130241394,shape / assembly,1.29496
+screw,test/scratch_head/012.png,scratch / cut,shape / assembly,0.997168242931366,shape / assembly,1.23153
+screw,test/scratch_head/013.png,scratch / cut,shape / assembly,0.9975428581237793,good,1.21831
+screw,test/scratch_head/014.png,scratch / cut,shape / assembly,0.9896314740180969,shape / assembly,1.21873
+screw,test/scratch_head/015.png,scratch / cut,shape / assembly,0.9959750771522522,shape / assembly,1.21942
+screw,test/scratch_head/016.png,scratch / cut,shape / assembly,0.9976250529289246,shape / assembly,1.20775
+screw,test/scratch_head/017.png,scratch / cut,shape / assembly,0.9983711838722229,shape / assembly,1.23558
+screw,test/scratch_head/018.png,scratch / cut,shape / assembly,0.9892165660858154,good,1.27587
+screw,test/scratch_head/019.png,scratch / cut,shape / assembly,0.9964052438735962,shape / assembly,1.19959
+screw,test/scratch_head/020.png,scratch / cut,shape / assembly,0.9995549321174622,good,1.21346
+screw,test/scratch_head/021.png,scratch / cut,shape / assembly,0.9985544085502625,shape / assembly,1.19705
+screw,test/scratch_head/022.png,scratch / cut,shape / assembly,0.9935331344604492,good,1.23483
+screw,test/scratch_head/023.png,scratch / cut,shape / assembly,0.9992042183876038,shape / assembly,1.28366
+screw,test/scratch_neck/000.png,scratch / cut,shape / assembly,0.9988493919372559,good,1.21985
+screw,test/scratch_neck/001.png,scratch / cut,shape / assembly,0.8878050446510315,shape / assembly,1.21072
+screw,test/scratch_neck/002.png,scratch / cut,shape / assembly,0.9967169165611267,good,1.20041
+screw,test/scratch_neck/003.png,scratch / cut,shape / assembly,0.8413575291633606,shape / assembly,1.22537
+screw,test/scratch_neck/004.png,scratch / cut,shape / assembly,0.9927876591682434,shape / assembly,1.25096
+screw,test/scratch_neck/005.png,scratch / cut,shape / assembly,0.9993269443511963,shape / assembly,1.23783
+screw,test/scratch_neck/006.png,scratch / cut,shape / assembly,0.9939261078834534,shape / assembly,1.20918
+screw,test/scratch_neck/007.png,scratch / cut,shape / assembly,0.9960054755210876,shape / assembly,1.20566
+screw,test/scratch_neck/008.png,scratch / cut,shape / assembly,0.5933958292007446,shape / assembly,1.23957
+screw,test/scratch_neck/009.png,scratch / cut,shape / assembly,0.6925787329673767,shape / assembly,1.24078
+screw,test/scratch_neck/010.png,scratch / cut,shape / assembly,0.9993669390678406,good,1.20684
+screw,test/scratch_neck/011.png,scratch / cut,shape / assembly,0.9991507530212402,good,1.28455
+screw,test/scratch_neck/012.png,scratch / cut,shape / assembly,0.9983192086219788,good,1.23208
+screw,test/scratch_neck/013.png,scratch / cut,shape / assembly,0.9819737672805786,shape / assembly,1.27963
+screw,test/scratch_neck/014.png,scratch / cut,shape / assembly,0.9994148015975952,good,1.22568
+screw,test/scratch_neck/015.png,scratch / cut,shape / assembly,0.9712879657745361,shape / assembly,1.26664
+screw,test/scratch_neck/016.png,scratch / cut,shape / assembly,0.939598560333252,shape / assembly,1.23905
+screw,test/scratch_neck/017.png,scratch / cut,shape / assembly,0.9994638562202454,good,1.21856
+screw,test/scratch_neck/018.png,scratch / cut,shape / assembly,0.9950414299964905,shape / assembly,1.22704
+screw,test/scratch_neck/019.png,scratch / cut,shape / assembly,0.9910844564437866,shape / assembly,1.24878
+screw,test/scratch_neck/020.png,scratch / cut,shape / assembly,0.905890166759491,shape / assembly,1.22864
+screw,test/scratch_neck/021.png,scratch / cut,shape / assembly,0.9918279647827148,good,1.23605
+screw,test/scratch_neck/022.png,scratch / cut,shape / assembly,0.9907930493354797,good,1.22704
+screw,test/scratch_neck/023.png,scratch / cut,shape / assembly,0.9991453886032104,good,1.24747
+screw,test/scratch_neck/024.png,scratch / cut,shape / assembly,0.9742348194122314,shape / assembly,1.22109
+screw,test/thread_side/000.png,shape / assembly,shape / assembly,0.8703972697257996,good,1.21876
+screw,test/thread_side/001.png,shape / assembly,shape / assembly,0.999251663684845,shape / assembly,1.20059
+screw,test/thread_side/002.png,shape / assembly,shape / assembly,0.9992889165878296,shape / assembly,1.20768
+screw,test/thread_side/003.png,shape / assembly,shape / assembly,0.9979351758956909,shape / assembly,1.24441
+screw,test/thread_side/004.png,shape / assembly,shape / assembly,0.9479331970214844,good,1.21383
+screw,test/thread_side/005.png,shape / assembly,shape / assembly,0.9841738939285278,shape / assembly,1.22176
+screw,test/thread_side/006.png,shape / assembly,shape / assembly,0.9990575909614563,good,1.2507
+screw,test/thread_side/007.png,shape / assembly,shape / assembly,0.9992468357086182,good,1.2369
+screw,test/thread_side/008.png,shape / assembly,shape / assembly,0.995732843875885,good,1.2467
+screw,test/thread_side/009.png,shape / assembly,shape / assembly,0.9961503744125366,good,1.23251
+screw,test/thread_side/010.png,shape / assembly,shape / assembly,0.9977253079414368,shape / assembly,1.27176
+screw,test/thread_side/011.png,shape / assembly,shape / assembly,0.9949513673782349,shape / assembly,1.24829
+screw,test/thread_side/012.png,shape / assembly,shape / assembly,0.9986311793327332,good,1.26938
+screw,test/thread_side/013.png,shape / assembly,shape / assembly,0.9984808564186096,good,1.48742
+screw,test/thread_side/014.png,shape / assembly,shape / assembly,0.9949554800987244,good,1.36324
+screw,test/thread_side/015.png,shape / assembly,shape / assembly,0.9955816864967346,good,1.36491
+screw,test/thread_side/016.png,shape / assembly,shape / assembly,0.9988715052604675,shape / assembly,1.31837
+screw,test/thread_side/017.png,shape / assembly,shape / assembly,0.9987621307373047,good,1.37074
+screw,test/thread_side/018.png,shape / assembly,shape / assembly,0.9957448840141296,shape / assembly,1.28312
+screw,test/thread_side/019.png,shape / assembly,shape / assembly,0.9984069466590881,good,1.24238
+screw,test/thread_side/020.png,shape / assembly,shape / assembly,0.9992755055427551,good,1.24623
+screw,test/thread_side/021.png,shape / assembly,shape / assembly,0.9990645051002502,good,1.23162
+screw,test/thread_side/022.png,shape / assembly,shape / assembly,0.9993742108345032,good,1.22961
+screw,test/thread_top/000.png,shape / assembly,shape / assembly,0.9990585446357727,shape / assembly,1.22265
+screw,test/thread_top/001.png,shape / assembly,shape / assembly,0.9988547563552856,good,1.24335
+screw,test/thread_top/002.png,shape / assembly,shape / assembly,0.9993355870246887,good,1.24449
+screw,test/thread_top/003.png,shape / assembly,shape / assembly,0.9942898750305176,good,1.22714
+screw,test/thread_top/004.png,shape / assembly,shape / assembly,0.9082187414169312,good,1.30116
+screw,test/thread_top/005.png,shape / assembly,shape / assembly,0.9911267161369324,shape / assembly,1.26552
+screw,test/thread_top/006.png,shape / assembly,shape / assembly,0.9980419874191284,good,1.24567
+screw,test/thread_top/007.png,shape / assembly,shape / assembly,0.9976480603218079,shape / assembly,1.26023
+screw,test/thread_top/008.png,shape / assembly,shape / assembly,0.9982444047927856,shape / assembly,1.29761
+screw,test/thread_top/009.png,shape / assembly,shape / assembly,0.999153733253479,good,1.24068
+screw,test/thread_top/010.png,shape / assembly,shape / assembly,0.9992597699165344,good,1.25049
+screw,test/thread_top/011.png,shape / assembly,shape / assembly,0.9990237951278687,shape / assembly,1.22065
+screw,test/thread_top/012.png,shape / assembly,shape / assembly,0.9581707715988159,shape / assembly,1.24224
+screw,test/thread_top/013.png,shape / assembly,shape / assembly,0.9932872653007507,good,1.21892
+screw,test/thread_top/014.png,shape / assembly,shape / assembly,0.9979206919670105,shape / assembly,1.28291
+screw,test/thread_top/015.png,shape / assembly,shape / assembly,0.9982845187187195,good,1.26427
+screw,test/thread_top/016.png,shape / assembly,shape / assembly,0.9918185472488403,shape / assembly,1.2249
+screw,test/thread_top/017.png,shape / assembly,shape / assembly,0.9903481006622314,good,1.23009
+screw,test/thread_top/018.png,shape / assembly,shape / assembly,0.9904962778091431,shape / assembly,1.32652
+screw,test/thread_top/019.png,shape / assembly,shape / assembly,0.9993205070495605,shape / assembly,1.23774
+screw,test/thread_top/020.png,shape / assembly,shape / assembly,0.9851155877113342,shape / assembly,1.2485
+screw,test/thread_top/021.png,shape / assembly,shape / assembly,0.9994885921478271,good,1.21412
+screw,test/thread_top/022.png,shape / assembly,shape / assembly,0.9912665486335754,good,1.23828
+grid,test/bent/000.png,shape / assembly,shape / assembly,0.8814986348152161,shape / assembly,1.89292
+grid,test/bent/001.png,shape / assembly,shape / assembly,0.7022873163223267,shape / assembly,1.35522
+grid,test/bent/002.png,shape / assembly,shape / assembly,0.5147765278816223,good,1.26547
+grid,test/bent/003.png,shape / assembly,shape / assembly,0.6340773701667786,shape / assembly,1.25411
+grid,test/bent/004.png,shape / assembly,shape / assembly,0.7377070188522339,shape / assembly,1.26089
+grid,test/bent/005.png,shape / assembly,shape / assembly,0.7261865139007568,shape / assembly,1.224
+grid,test/bent/006.png,shape / assembly,shape / assembly,0.6177427768707275,shape / assembly,1.22288
+grid,test/bent/007.png,shape / assembly,shape / assembly,0.8960865139961243,good,1.20805
+grid,test/bent/008.png,shape / assembly,shape / assembly,0.7758138179779053,good,1.24833
+grid,test/bent/009.png,shape / assembly,shape / assembly,0.6965388655662537,shape / assembly,1.2496
+grid,test/bent/010.png,shape / assembly,shape / assembly,0.6345840096473694,shape / assembly,1.27151
+grid,test/bent/011.png,shape / assembly,shape / assembly,0.7455645799636841,shape / assembly,1.24269
+grid,test/broken/000.png,shape / assembly,shape / assembly,0.7988472580909729,shape / assembly,1.26072
+grid,test/broken/001.png,shape / assembly,shape / assembly,0.7387917637825012,shape / assembly,1.2304
+grid,test/broken/002.png,shape / assembly,shape / assembly,0.7173669338226318,shape / assembly,1.30495
+grid,test/broken/003.png,shape / assembly,shape / assembly,0.5593050122261047,shape / assembly,1.25204
+grid,test/broken/004.png,shape / assembly,shape / assembly,0.6371556520462036,shape / assembly,1.24858
+grid,test/broken/005.png,shape / assembly,shape / assembly,0.581774890422821,shape / assembly,1.27971
+grid,test/broken/006.png,shape / assembly,shape / assembly,0.7304597496986389,shape / assembly,1.32626
+grid,test/broken/007.png,shape / assembly,shape / assembly,0.7605912685394287,shape / assembly,1.32792
+grid,test/broken/008.png,shape / assembly,shape / assembly,0.6876453161239624,shape / assembly,1.31377
+grid,test/broken/009.png,shape / assembly,scratch / cut,0.4135671854019165,scratch / cut,1.25151
+grid,test/broken/010.png,shape / assembly,shape / assembly,0.711327314376831,shape / assembly,1.24233
+grid,test/broken/011.png,shape / assembly,shape / assembly,0.6578161120414734,shape / assembly,1.25003
+grid,test/glue/000.png,spot / hole,shape / assembly,0.8110305070877075,shape / assembly,1.28106
+grid,test/glue/001.png,spot / hole,shape / assembly,0.6825539469718933,good,1.26395
+grid,test/glue/002.png,spot / hole,shape / assembly,0.7496216893196106,shape / assembly,1.23135
+grid,test/glue/003.png,spot / hole,shape / assembly,0.852196455001831,good,1.2297
+grid,test/glue/004.png,spot / hole,shape / assembly,0.7131817936897278,shape / assembly,1.25807
+grid,test/glue/005.png,spot / hole,scratch / cut,0.48590490221977234,scratch / cut,1.30546
+grid,test/glue/006.png,spot / hole,shape / assembly,0.7928532958030701,good,1.2788
+grid,test/glue/007.png,spot / hole,shape / assembly,0.8463544845581055,good,1.26453
+grid,test/glue/008.png,spot / hole,shape / assembly,0.7812775373458862,good,1.27026
+grid,test/glue/009.png,spot / hole,shape / assembly,0.44318315386772156,shape / assembly,1.2222
+grid,test/glue/010.png,spot / hole,shape / assembly,0.6927592158317566,shape / assembly,1.24317
+grid,test/good/000.png,good,shape / assembly,0.735990583896637,good,1.24869
+grid,test/good/001.png,good,shape / assembly,0.731025755405426,good,1.25351
+grid,test/good/002.png,good,shape / assembly,0.9851593375205994,good,1.24804
+grid,test/good/003.png,good,shape / assembly,0.8226122856140137,good,1.21264
+grid,test/good/004.png,good,shape / assembly,0.658283531665802,good,1.24009
+grid,test/good/005.png,good,shape / assembly,0.6565371155738831,good,1.23188
+grid,test/good/006.png,good,shape / assembly,0.9175392389297485,shape / assembly,1.25776
+grid,test/good/007.png,good,shape / assembly,0.9859027862548828,good,1.23429
+grid,test/good/008.png,good,shape / assembly,0.8596303462982178,good,1.22483
+grid,test/good/009.png,good,shape / assembly,0.970666766166687,good,1.25632
+grid,test/good/010.png,good,shape / assembly,0.8192570209503174,good,1.25447
+grid,test/good/011.png,good,shape / assembly,0.6178373098373413,good,1.23348
+grid,test/good/012.png,good,shape / assembly,0.9215231537818909,good,1.24107
+grid,test/good/013.png,good,shape / assembly,0.6746404767036438,good,1.24952
+grid,test/good/014.png,good,shape / assembly,0.982271671295166,good,1.29469
+grid,test/good/015.png,good,shape / assembly,0.6808915138244629,good,1.29607
+grid,test/good/016.png,good,shape / assembly,0.7156807780265808,good,1.27067
+grid,test/good/017.png,good,shape / assembly,0.6386932134628296,good,1.28481
+grid,test/good/018.png,good,shape / assembly,0.9422093629837036,shape / assembly,1.2507
+grid,test/good/019.png,good,shape / assembly,0.7407002449035645,good,1.23962
+grid,test/good/020.png,good,shape / assembly,0.6749191880226135,good,1.23766
+grid,test/metal_contamination/000.png,spot / hole,shape / assembly,0.8509519696235657,good,1.26943
+grid,test/metal_contamination/001.png,spot / hole,shape / assembly,0.7444507479667664,shape / assembly,1.21884
+grid,test/metal_contamination/002.png,spot / hole,scratch / cut,0.40860873460769653,scratch / cut,1.24272
+grid,test/metal_contamination/003.png,spot / hole,shape / assembly,0.5517460703849792,shape / assembly,1.29332
+grid,test/metal_contamination/004.png,spot / hole,shape / assembly,0.7521101832389832,shape / assembly,1.2777
+grid,test/metal_contamination/005.png,spot / hole,shape / assembly,0.46139445900917053,shape / assembly,1.29634
+grid,test/metal_contamination/006.png,spot / hole,shape / assembly,0.7942056059837341,good,1.2275
+grid,test/metal_contamination/007.png,spot / hole,shape / assembly,0.7944060564041138,shape / assembly,1.25121
+grid,test/metal_contamination/008.png,spot / hole,shape / assembly,0.39189594984054565,shape / assembly,1.24747
+grid,test/metal_contamination/009.png,spot / hole,shape / assembly,0.8938908576965332,shape / assembly,1.24215
+grid,test/metal_contamination/010.png,spot / hole,shape / assembly,0.7565845847129822,shape / assembly,1.235
+grid,test/thread/000.png,shape / assembly,shape / assembly,0.8443964719772339,shape / assembly,1.21462
+grid,test/thread/001.png,shape / assembly,shape / assembly,0.41704732179641724,shape / assembly,1.27031
+grid,test/thread/002.png,shape / assembly,shape / assembly,0.9853398203849792,shape / assembly,1.24079
+grid,test/thread/003.png,shape / assembly,shape / assembly,0.7671626806259155,good,1.2143
+grid,test/thread/004.png,shape / assembly,shape / assembly,0.9239422082901001,shape / assembly,1.22944
+grid,test/thread/005.png,shape / assembly,shape / assembly,0.511644184589386,shape / assembly,1.2613
+grid,test/thread/006.png,shape / assembly,shape / assembly,0.6727181673049927,shape / assembly,1.24264
+grid,test/thread/007.png,shape / assembly,shape / assembly,0.9088204503059387,shape / assembly,1.30076
+grid,test/thread/008.png,shape / assembly,shape / assembly,0.9577891826629639,shape / assembly,1.24557
+grid,test/thread/009.png,shape / assembly,shape / assembly,0.7213926315307617,shape / assembly,1.29515
+grid,test/thread/010.png,shape / assembly,shape / assembly,0.8107171654701233,shape / assembly,1.22864
+bottle,test/broken_large/000.png,shape / assembly,shape / assembly,0.8139227628707886,shape / assembly,1.75156
+bottle,test/broken_large/001.png,shape / assembly,shape / assembly,0.760057270526886,shape / assembly,1.46792
+bottle,test/broken_large/002.png,shape / assembly,shape / assembly,0.8360328078269958,shape / assembly,1.2778
+bottle,test/broken_large/003.png,shape / assembly,shape / assembly,0.9180469512939453,shape / assembly,1.28383
+bottle,test/broken_large/004.png,shape / assembly,scratch / cut,0.5795606374740601,scratch / cut,1.28999
+bottle,test/broken_large/005.png,shape / assembly,scratch / cut,0.4644688367843628,scratch / cut,1.26388
+bottle,test/broken_large/006.png,shape / assembly,shape / assembly,0.6800689697265625,shape / assembly,1.23795
+bottle,test/broken_large/007.png,shape / assembly,shape / assembly,0.8605945706367493,shape / assembly,1.22645
+bottle,test/broken_large/008.png,shape / assembly,shape / assembly,0.8805325031280518,shape / assembly,1.25054
+bottle,test/broken_large/009.png,shape / assembly,shape / assembly,0.6446872353553772,shape / assembly,1.29815
+bottle,test/broken_large/010.png,shape / assembly,shape / assembly,0.6233372092247009,shape / assembly,1.28493
+bottle,test/broken_large/011.png,shape / assembly,shape / assembly,0.7377638816833496,shape / assembly,1.234
+bottle,test/broken_large/012.png,shape / assembly,shape / assembly,0.5021762847900391,shape / assembly,1.28521
+bottle,test/broken_large/013.png,shape / assembly,shape / assembly,0.8677211403846741,shape / assembly,1.25278
+bottle,test/broken_large/014.png,shape / assembly,scratch / cut,0.4230455756187439,scratch / cut,1.23682
+bottle,test/broken_large/015.png,shape / assembly,shape / assembly,0.5747316479682922,shape / assembly,1.28466
+bottle,test/broken_large/016.png,shape / assembly,shape / assembly,0.8506683111190796,shape / assembly,1.21607
+bottle,test/broken_large/017.png,shape / assembly,shape / assembly,0.8454868197441101,shape / assembly,1.20879
+bottle,test/broken_large/018.png,shape / assembly,shape / assembly,0.8376668095588684,shape / assembly,1.26937
+bottle,test/broken_large/019.png,shape / assembly,shape / assembly,0.8195061683654785,shape / assembly,1.27444
+bottle,test/broken_small/000.png,shape / assembly,shape / assembly,0.5513496398925781,shape / assembly,1.28462
+bottle,test/broken_small/001.png,shape / assembly,scratch / cut,0.5992795825004578,scratch / cut,1.26709
+bottle,test/broken_small/002.png,shape / assembly,scratch / cut,0.5839844942092896,scratch / cut,1.25788
+bottle,test/broken_small/003.png,shape / assembly,scratch / cut,0.49679282307624817,scratch / cut,1.22618
+bottle,test/broken_small/004.png,shape / assembly,scratch / cut,0.5088265538215637,scratch / cut,1.22447
+bottle,test/broken_small/005.png,shape / assembly,scratch / cut,0.4591671824455261,scratch / cut,1.28996
+bottle,test/broken_small/006.png,shape / assembly,scratch / cut,0.5587564706802368,scratch / cut,1.21416
+bottle,test/broken_small/007.png,shape / assembly,scratch / cut,0.5192403793334961,scratch / cut,1.23127
+bottle,test/broken_small/008.png,shape / assembly,shape / assembly,0.6080484986305237,shape / assembly,1.2202
+bottle,test/broken_small/009.png,shape / assembly,scratch / cut,0.5811853408813477,scratch / cut,1.24506
+bottle,test/broken_small/010.png,shape / assembly,scratch / cut,0.548129677772522,scratch / cut,1.22256
+bottle,test/broken_small/011.png,shape / assembly,scratch / cut,0.569185197353363,scratch / cut,1.26331
+bottle,test/broken_small/012.png,shape / assembly,scratch / cut,0.4570580720901489,scratch / cut,1.42
+bottle,test/broken_small/013.png,shape / assembly,shape / assembly,0.539213240146637,shape / assembly,1.32093
+bottle,test/broken_small/014.png,shape / assembly,scratch / cut,0.5358679294586182,scratch / cut,1.31924
+bottle,test/broken_small/015.png,shape / assembly,shape / assembly,0.5591590404510498,shape / assembly,1.25275
+bottle,test/broken_small/016.png,shape / assembly,scratch / cut,0.5372438430786133,scratch / cut,1.24364
+bottle,test/broken_small/017.png,shape / assembly,scratch / cut,0.5954070687294006,scratch / cut,1.33967
+bottle,test/broken_small/018.png,shape / assembly,scratch / cut,0.5024054646492004,scratch / cut,1.24955
+bottle,test/broken_small/019.png,shape / assembly,scratch / cut,0.4869798719882965,scratch / cut,1.23609
+bottle,test/broken_small/020.png,shape / assembly,scratch / cut,0.5628588199615479,scratch / cut,1.24507
+bottle,test/broken_small/021.png,shape / assembly,scratch / cut,0.5905745625495911,scratch / cut,1.2295
+bottle,test/contamination/000.png,spot / hole,shape / assembly,0.844458818435669,shape / assembly,1.21577
+bottle,test/contamination/001.png,spot / hole,shape / assembly,0.9011159539222717,shape / assembly,1.2286
+bottle,test/contamination/002.png,spot / hole,shape / assembly,0.7026565670967102,shape / assembly,1.28706
+bottle,test/contamination/003.png,spot / hole,shape / assembly,0.9014362692832947,shape / assembly,1.23431
+bottle,test/contamination/004.png,spot / hole,shape / assembly,0.9378730058670044,shape / assembly,1.24258
+bottle,test/contamination/005.png,spot / hole,shape / assembly,0.5939712524414062,shape / assembly,1.22603
+bottle,test/contamination/006.png,spot / hole,shape / assembly,0.6272493004798889,shape / assembly,1.238
+bottle,test/contamination/007.png,spot / hole,shape / assembly,0.3338816463947296,shape / assembly,1.23151
+bottle,test/contamination/008.png,spot / hole,shape / assembly,0.8737335205078125,shape / assembly,1.21596
+bottle,test/contamination/009.png,spot / hole,shape / assembly,0.7745845913887024,shape / assembly,1.22391
+bottle,test/contamination/010.png,spot / hole,shape / assembly,0.7877917885780334,shape / assembly,1.24475
+bottle,test/contamination/011.png,spot / hole,shape / assembly,0.9411466121673584,shape / assembly,1.30595
+bottle,test/contamination/012.png,spot / hole,shape / assembly,0.9844925403594971,shape / assembly,1.25267
+bottle,test/contamination/013.png,spot / hole,shape / assembly,0.5431059002876282,shape / assembly,1.2147
+bottle,test/contamination/014.png,spot / hole,scratch / cut,0.5670651793479919,scratch / cut,1.24565
+bottle,test/contamination/015.png,spot / hole,shape / assembly,0.6530015468597412,shape / assembly,1.25399
+bottle,test/contamination/016.png,spot / hole,shape / assembly,0.9203726649284363,shape / assembly,1.2585
+bottle,test/contamination/017.png,spot / hole,shape / assembly,0.61134272813797,shape / assembly,1.22528
+bottle,test/contamination/018.png,spot / hole,scratch / cut,0.5833344459533691,scratch / cut,1.23374
+bottle,test/contamination/019.png,spot / hole,shape / assembly,0.6865860223770142,shape / assembly,1.22718
+bottle,test/contamination/020.png,spot / hole,shape / assembly,0.9828488230705261,shape / assembly,1.29086
+bottle,test/good/000.png,good,shape / assembly,0.9983052015304565,good,1.3179
+bottle,test/good/001.png,good,shape / assembly,0.9943941831588745,good,1.21639
+bottle,test/good/002.png,good,shape / assembly,0.9908931255340576,good,1.23775
+bottle,test/good/003.png,good,shape / assembly,0.9811490178108215,good,1.25979
+bottle,test/good/004.png,good,shape / assembly,0.9874695539474487,good,1.56684
+bottle,test/good/005.png,good,shape / assembly,0.9962263107299805,good,1.46631
+bottle,test/good/006.png,good,shape / assembly,0.9966278672218323,good,1.3316
+bottle,test/good/007.png,good,shape / assembly,0.9688337445259094,good,1.26008
+bottle,test/good/008.png,good,shape / assembly,0.9975000023841858,good,1.24845
+bottle,test/good/009.png,good,shape / assembly,0.9982049465179443,good,1.24899
+bottle,test/good/010.png,good,shape / assembly,0.9986646175384521,good,1.22977
+bottle,test/good/011.png,good,shape / assembly,0.8969951272010803,good,1.2337
+bottle,test/good/012.png,good,shape / assembly,0.9655222296714783,good,1.24094
+bottle,test/good/013.png,good,shape / assembly,0.9709116816520691,good,1.24557
+bottle,test/good/014.png,good,shape / assembly,0.9907494187355042,good,1.24791
+bottle,test/good/015.png,good,shape / assembly,0.9904558062553406,shape / assembly,1.23048
+bottle,test/good/016.png,good,shape / assembly,0.9875340461730957,good,1.23265
+bottle,test/good/017.png,good,shape / assembly,0.9489216804504395,good,1.22222
+bottle,test/good/018.png,good,shape / assembly,0.9977306723594666,good,1.22968
+bottle,test/good/019.png,good,shape / assembly,0.9944789409637451,good,1.36388
+capsule,test/crack/000.png,scratch / cut,shape / assembly,0.9812643527984619,shape / assembly,1.73968
+capsule,test/crack/001.png,scratch / cut,scratch / cut,0.5812256932258606,scratch / cut,1.43352
+capsule,test/crack/002.png,scratch / cut,shape / assembly,0.9129592180252075,shape / assembly,1.2913
+capsule,test/crack/003.png,scratch / cut,shape / assembly,0.7348828911781311,shape / assembly,1.28104
+capsule,test/crack/004.png,scratch / cut,scratch / cut,0.43892762064933777,scratch / cut,1.28688
+capsule,test/crack/005.png,scratch / cut,shape / assembly,0.7480847835540771,shape / assembly,1.34579
+capsule,test/crack/006.png,scratch / cut,scratch / cut,0.4720812439918518,scratch / cut,1.24452
+capsule,test/crack/007.png,scratch / cut,scratch / cut,0.5487385988235474,scratch / cut,1.28354
+capsule,test/crack/008.png,scratch / cut,shape / assembly,0.9899314641952515,good,1.22773
+capsule,test/crack/009.png,scratch / cut,shape / assembly,0.8269065618515015,shape / assembly,1.24794
+capsule,test/crack/010.png,scratch / cut,scratch / cut,0.4606982171535492,scratch / cut,1.25671
+capsule,test/crack/011.png,scratch / cut,scratch / cut,0.5627699494361877,scratch / cut,1.3026
+capsule,test/crack/012.png,scratch / cut,scratch / cut,0.5460080504417419,scratch / cut,1.25101
+capsule,test/crack/013.png,scratch / cut,shape / assembly,0.6254381537437439,shape / assembly,1.24094
+capsule,test/crack/014.png,scratch / cut,scratch / cut,0.5587555766105652,scratch / cut,1.25433
+capsule,test/crack/015.png,scratch / cut,scratch / cut,0.5934959053993225,scratch / cut,1.30194
+capsule,test/crack/016.png,scratch / cut,shape / assembly,0.9678096175193787,good,1.24512
+capsule,test/crack/017.png,scratch / cut,scratch / cut,0.4717954099178314,scratch / cut,1.2774
+capsule,test/crack/018.png,scratch / cut,scratch / cut,0.5091408491134644,scratch / cut,1.23972
+capsule,test/crack/019.png,scratch / cut,shape / assembly,0.8914839625358582,shape / assembly,1.28044
+capsule,test/crack/020.png,scratch / cut,shape / assembly,0.9875882267951965,good,1.23536
+capsule,test/crack/021.png,scratch / cut,shape / assembly,0.9878135919570923,good,1.26614
+capsule,test/crack/022.png,scratch / cut,shape / assembly,0.9547966122627258,good,1.22577
+capsule,test/faulty_imprint/000.png,surface change,shape / assembly,0.9815973043441772,good,1.24644
+capsule,test/faulty_imprint/001.png,surface change,shape / assembly,0.9862980842590332,good,1.23754
+capsule,test/faulty_imprint/002.png,surface change,shape / assembly,0.9629155397415161,good,1.24086
+capsule,test/faulty_imprint/003.png,surface change,shape / assembly,0.9621092081069946,good,1.23463
+capsule,test/faulty_imprint/004.png,surface change,scratch / cut,0.4241137206554413,scratch / cut,1.26062
+capsule,test/faulty_imprint/005.png,surface change,scratch / cut,0.4648711383342743,scratch / cut,1.22005
+capsule,test/faulty_imprint/006.png,surface change,shape / assembly,0.9752981662750244,good,1.27065
+capsule,test/faulty_imprint/007.png,surface change,shape / assembly,0.9906091690063477,good,1.27445
+capsule,test/faulty_imprint/008.png,surface change,shape / assembly,0.99186110496521,shape / assembly,1.25553
+capsule,test/faulty_imprint/009.png,surface change,shape / assembly,0.9801433682441711,shape / assembly,1.22794
+capsule,test/faulty_imprint/010.png,surface change,shape / assembly,0.8621768355369568,shape / assembly,1.29556
+capsule,test/faulty_imprint/011.png,surface change,shape / assembly,0.962384819984436,good,1.3406
+capsule,test/faulty_imprint/012.png,surface change,shape / assembly,0.9933848977088928,good,1.25468
+capsule,test/faulty_imprint/013.png,surface change,shape / assembly,0.9803360104560852,good,1.23346
+capsule,test/faulty_imprint/014.png,surface change,shape / assembly,0.9736364483833313,shape / assembly,1.2416
+capsule,test/faulty_imprint/015.png,surface change,shape / assembly,0.996868908405304,good,1.21202
+capsule,test/faulty_imprint/016.png,surface change,shape / assembly,0.9897937774658203,good,1.2972
+capsule,test/faulty_imprint/017.png,surface change,shape / assembly,0.9937334656715393,good,1.26862
+capsule,test/faulty_imprint/018.png,surface change,shape / assembly,0.9978524446487427,good,1.24734
+capsule,test/faulty_imprint/019.png,surface change,shape / assembly,0.9908754825592041,good,1.24598
+capsule,test/faulty_imprint/020.png,surface change,shape / assembly,0.7381892204284668,shape / assembly,1.3219
+capsule,test/faulty_imprint/021.png,surface change,shape / assembly,0.9853881001472473,shape / assembly,1.24697
+capsule,test/good/000.png,good,surface change,0.9806767702102661,good,1.2636
+capsule,test/good/001.png,good,shape / assembly,0.9795218110084534,good,1.24252
+capsule,test/good/002.png,good,shape / assembly,0.9492224454879761,good,1.27234
+capsule,test/good/003.png,good,shape / assembly,0.908493161201477,good,1.22019
+capsule,test/good/004.png,good,shape / assembly,0.9787750244140625,good,1.29772
+capsule,test/good/005.png,good,surface change,0.9926111102104187,good,1.3343
+capsule,test/good/006.png,good,shape / assembly,0.9853727221488953,shape / assembly,1.29313
+capsule,test/good/007.png,good,surface change,0.7840263247489929,good,1.28908
+capsule,test/good/008.png,good,surface change,0.6058648824691772,good,1.32927
+capsule,test/good/009.png,good,shape / assembly,0.9787172675132751,good,1.26656
+capsule,test/good/010.png,good,shape / assembly,0.9873912930488586,good,1.2733
+capsule,test/good/011.png,good,shape / assembly,0.9862598180770874,good,1.22262
+capsule,test/good/012.png,good,surface change,0.7819040417671204,good,1.25063
+capsule,test/good/013.png,good,surface change,0.940883219242096,good,1.25396
+capsule,test/good/014.png,good,shape / assembly,0.8021659851074219,good,1.25683
+capsule,test/good/015.png,good,surface change,0.848279595375061,good,1.21425
+capsule,test/good/016.png,good,surface change,0.9374302625656128,good,1.29548
+capsule,test/good/017.png,good,surface change,0.5942899584770203,good,1.26021
+capsule,test/good/018.png,good,surface change,0.7624298930168152,good,1.31538
+capsule,test/good/019.png,good,shape / assembly,0.9918919801712036,good,1.25287
+capsule,test/good/020.png,good,surface change,0.9753040671348572,good,1.25691
+capsule,test/good/021.png,good,shape / assembly,0.9958612322807312,good,1.22907
+capsule,test/good/022.png,good,shape / assembly,0.9875444173812866,good,1.30179
+capsule,test/poke/000.png,spot / hole,scratch / cut,0.5265015363693237,scratch / cut,1.28012
+capsule,test/poke/001.png,spot / hole,shape / assembly,0.580392599105835,shape / assembly,1.26049
+capsule,test/poke/002.png,spot / hole,shape / assembly,0.9670475125312805,shape / assembly,1.2278
+capsule,test/poke/003.png,spot / hole,shape / assembly,0.9642583727836609,shape / assembly,1.26928
+capsule,test/poke/004.png,spot / hole,shape / assembly,0.902987539768219,shape / assembly,1.25843
+capsule,test/poke/005.png,spot / hole,shape / assembly,0.7958619594573975,shape / assembly,1.28098
+capsule,test/poke/006.png,spot / hole,shape / assembly,0.929086446762085,shape / assembly,1.30493
+capsule,test/poke/007.png,spot / hole,shape / assembly,0.8588506579399109,shape / assembly,1.26111
+capsule,test/poke/008.png,spot / hole,scratch / cut,0.5611729025840759,scratch / cut,1.23035
+capsule,test/poke/009.png,spot / hole,shape / assembly,0.9966444969177246,good,1.25977
+capsule,test/poke/010.png,spot / hole,shape / assembly,0.9956777691841125,good,1.2758
+capsule,test/poke/011.png,spot / hole,shape / assembly,0.478870153427124,shape / assembly,1.27939
+capsule,test/poke/012.png,spot / hole,shape / assembly,0.9383743405342102,shape / assembly,1.24774
+capsule,test/poke/013.png,spot / hole,scratch / cut,0.6622305512428284,scratch / cut,1.28141
+capsule,test/poke/014.png,spot / hole,scratch / cut,0.5297322273254395,scratch / cut,1.27627
+capsule,test/poke/015.png,spot / hole,shape / assembly,0.9641547203063965,shape / assembly,1.26327
+capsule,test/poke/016.png,spot / hole,shape / assembly,0.9394713044166565,shape / assembly,1.23289
+capsule,test/poke/017.png,spot / hole,shape / assembly,0.9844958782196045,good,1.23
+capsule,test/poke/018.png,spot / hole,shape / assembly,0.8140069842338562,shape / assembly,1.21451
+capsule,test/poke/019.png,spot / hole,shape / assembly,0.9964401125907898,good,1.24297
+capsule,test/poke/020.png,spot / hole,shape / assembly,0.9938441514968872,good,1.22277
+capsule,test/scratch/000.png,scratch / cut,shape / assembly,0.9952671527862549,good,1.24097
+capsule,test/scratch/001.png,scratch / cut,shape / assembly,0.9767634868621826,good,1.24281
+capsule,test/scratch/002.png,scratch / cut,shape / assembly,0.9945027828216553,good,1.32638
+capsule,test/scratch/003.png,scratch / cut,shape / assembly,0.9937044978141785,shape / assembly,1.23923
+capsule,test/scratch/004.png,scratch / cut,shape / assembly,0.9633537530899048,shape / assembly,1.30472
+capsule,test/scratch/005.png,scratch / cut,shape / assembly,0.9640589952468872,shape / assembly,1.26149
+capsule,test/scratch/006.png,scratch / cut,shape / assembly,0.9664552211761475,shape / assembly,1.25517
+capsule,test/scratch/007.png,scratch / cut,shape / assembly,0.937822163105011,shape / assembly,1.22173
+capsule,test/scratch/008.png,scratch / cut,shape / assembly,0.7224173545837402,shape / assembly,1.4455
+capsule,test/scratch/009.png,scratch / cut,shape / assembly,0.993012011051178,good,1.32602
+capsule,test/scratch/010.png,scratch / cut,shape / assembly,0.8956539630889893,shape / assembly,1.28279
+capsule,test/scratch/011.png,scratch / cut,shape / assembly,0.9695387482643127,shape / assembly,1.24425
+capsule,test/scratch/012.png,scratch / cut,shape / assembly,0.9953238368034363,good,1.29056
+capsule,test/scratch/013.png,scratch / cut,shape / assembly,0.9953404664993286,good,1.25842
+capsule,test/scratch/014.png,scratch / cut,scratch / cut,0.58156818151474,scratch / cut,1.26187
+capsule,test/scratch/015.png,scratch / cut,shape / assembly,0.996722400188446,good,1.24664
+capsule,test/scratch/016.png,scratch / cut,shape / assembly,0.8467475175857544,shape / assembly,1.2828
+capsule,test/scratch/017.png,scratch / cut,shape / assembly,0.566409707069397,good,1.21976
+capsule,test/scratch/018.png,scratch / cut,shape / assembly,0.5953115224838257,shape / assembly,1.24815
+capsule,test/scratch/019.png,scratch / cut,shape / assembly,0.7401238679885864,shape / assembly,1.20813
+capsule,test/scratch/020.png,scratch / cut,shape / assembly,0.8299059271812439,shape / assembly,1.31726
+capsule,test/scratch/021.png,scratch / cut,shape / assembly,0.9948365688323975,good,1.22209
+capsule,test/scratch/022.png,scratch / cut,shape / assembly,0.7999687194824219,shape / assembly,1.27124
+capsule,test/squeeze/000.png,shape / assembly,shape / assembly,0.45709314942359924,shape / assembly,1.29428
+capsule,test/squeeze/001.png,shape / assembly,shape / assembly,0.7873896360397339,shape / assembly,1.26738
+capsule,test/squeeze/002.png,shape / assembly,shape / assembly,0.9892778396606445,shape / assembly,1.25101
+capsule,test/squeeze/003.png,shape / assembly,scratch / cut,0.5604202747344971,scratch / cut,1.32263
+capsule,test/squeeze/004.png,shape / assembly,shape / assembly,0.7659333944320679,shape / assembly,1.29385
+capsule,test/squeeze/005.png,shape / assembly,shape / assembly,0.66340172290802,shape / assembly,1.35118
+capsule,test/squeeze/006.png,shape / assembly,shape / assembly,0.46968433260917664,shape / assembly,1.26954
+capsule,test/squeeze/007.png,shape / assembly,shape / assembly,0.43498629331588745,shape / assembly,1.24873
+capsule,test/squeeze/008.png,shape / assembly,scratch / cut,0.4825529456138611,scratch / cut,1.53284
+capsule,test/squeeze/009.png,shape / assembly,scratch / cut,0.49545931816101074,scratch / cut,1.26349
+capsule,test/squeeze/010.png,shape / assembly,shape / assembly,0.5044748783111572,shape / assembly,1.22425
+capsule,test/squeeze/011.png,shape / assembly,scratch / cut,0.5928253531455994,scratch / cut,1.23935
+capsule,test/squeeze/012.png,shape / assembly,shape / assembly,0.7830302119255066,shape / assembly,1.22691
+capsule,test/squeeze/013.png,shape / assembly,shape / assembly,0.6903414130210876,shape / assembly,1.28588
+capsule,test/squeeze/014.png,shape / assembly,shape / assembly,0.6423218250274658,shape / assembly,1.29047
+capsule,test/squeeze/015.png,shape / assembly,scratch / cut,0.6209864020347595,scratch / cut,1.26299
+capsule,test/squeeze/016.png,shape / assembly,scratch / cut,0.49784329533576965,scratch / cut,1.31102
+capsule,test/squeeze/017.png,shape / assembly,scratch / cut,0.559071958065033,scratch / cut,1.2913
+capsule,test/squeeze/018.png,shape / assembly,scratch / cut,0.5594664812088013,scratch / cut,1.21764
+capsule,test/squeeze/019.png,shape / assembly,shape / assembly,0.5485867857933044,shape / assembly,1.30999
+pill,test/color/000.png,surface change,shape / assembly,0.961611807346344,good,1.66406
+pill,test/color/001.png,surface change,shape / assembly,0.5954383611679077,shape / assembly,1.34537
+pill,test/color/002.png,surface change,shape / assembly,0.9831510782241821,good,1.31797
+pill,test/color/003.png,surface change,shape / assembly,0.7757324576377869,shape / assembly,1.25088
+pill,test/color/004.png,surface change,shape / assembly,0.5963425636291504,shape / assembly,1.29743
+pill,test/color/005.png,surface change,shape / assembly,0.9191403388977051,good,1.23688
+pill,test/color/006.png,surface change,shape / assembly,0.961139440536499,shape / assembly,1.27441
+pill,test/color/007.png,surface change,shape / assembly,0.9728034734725952,shape / assembly,1.25238
+pill,test/color/008.png,surface change,shape / assembly,0.7885928153991699,shape / assembly,1.24251
+pill,test/color/009.png,surface change,shape / assembly,0.9809606075286865,shape / assembly,1.27871
+pill,test/color/010.png,surface change,shape / assembly,0.9032818675041199,good,1.28798
+pill,test/color/011.png,surface change,shape / assembly,0.7317858934402466,shape / assembly,1.24556
+pill,test/color/012.png,surface change,shape / assembly,0.7267088890075684,shape / assembly,1.22265
+pill,test/color/013.png,surface change,shape / assembly,0.8092328310012817,shape / assembly,1.32051
+pill,test/color/014.png,surface change,shape / assembly,0.9095748066902161,shape / assembly,1.24406
+pill,test/color/015.png,surface change,shape / assembly,0.8774593472480774,shape / assembly,1.24088
+pill,test/color/016.png,surface change,shape / assembly,0.7786832451820374,shape / assembly,1.26784
+pill,test/color/017.png,surface change,shape / assembly,0.9294174909591675,good,1.24502
+pill,test/color/018.png,surface change,shape / assembly,0.986652672290802,shape / assembly,1.28281
+pill,test/color/019.png,surface change,shape / assembly,0.695203959941864,shape / assembly,1.28928
+pill,test/color/020.png,surface change,shape / assembly,0.8382495641708374,shape / assembly,1.25778
+pill,test/color/021.png,surface change,shape / assembly,0.7812338471412659,shape / assembly,1.31422
+pill,test/color/022.png,surface change,shape / assembly,0.6344354152679443,shape / assembly,1.27891
+pill,test/color/023.png,surface change,shape / assembly,0.5282080769538879,shape / assembly,1.24611
+pill,test/color/024.png,surface change,shape / assembly,0.9728661179542542,shape / assembly,1.22034
+pill,test/combined/000.png,unmapped,shape / assembly,0.9658127427101135,shape / assembly,1.27513
+pill,test/combined/001.png,unmapped,shape / assembly,0.903370201587677,shape / assembly,1.22924
+pill,test/combined/002.png,unmapped,shape / assembly,0.5058887004852295,shape / assembly,1.21586
+pill,test/combined/003.png,unmapped,shape / assembly,0.5718362331390381,shape / assembly,1.28118
+pill,test/combined/004.png,unmapped,shape / assembly,0.8651220202445984,shape / assembly,1.27784
+pill,test/combined/005.png,unmapped,shape / assembly,0.9911428689956665,shape / assembly,1.26071
+pill,test/combined/006.png,unmapped,shape / assembly,0.9810141921043396,shape / assembly,1.29019
+pill,test/combined/007.png,unmapped,shape / assembly,0.9661133885383606,shape / assembly,1.27474
+pill,test/combined/008.png,unmapped,shape / assembly,0.7960784435272217,shape / assembly,1.23048
+pill,test/combined/009.png,unmapped,shape / assembly,0.6873295307159424,shape / assembly,1.26927
+pill,test/combined/010.png,unmapped,shape / assembly,0.9391744136810303,shape / assembly,1.21335
+pill,test/combined/011.png,unmapped,shape / assembly,0.5460733771324158,shape / assembly,1.19722
+pill,test/combined/012.png,unmapped,shape / assembly,0.5069681406021118,shape / assembly,1.24865
+pill,test/combined/013.png,unmapped,shape / assembly,0.5701544880867004,shape / assembly,1.19889
+pill,test/combined/014.png,unmapped,shape / assembly,0.7124438881874084,shape / assembly,1.2283
+pill,test/combined/015.png,unmapped,shape / assembly,0.9797036647796631,shape / assembly,1.25794
+pill,test/combined/016.png,unmapped,shape / assembly,0.691963255405426,shape / assembly,1.2151
+pill,test/contamination/000.png,spot / hole,shape / assembly,0.8795086145401001,shape / assembly,1.29132
+pill,test/contamination/001.png,spot / hole,shape / assembly,0.8268802762031555,shape / assembly,1.28791
+pill,test/contamination/002.png,spot / hole,shape / assembly,0.7397851943969727,shape / assembly,1.26163
+pill,test/contamination/003.png,spot / hole,scratch / cut,0.47992536425590515,scratch / cut,1.25517
+pill,test/contamination/004.png,spot / hole,shape / assembly,0.9753574728965759,shape / assembly,1.33598
+pill,test/contamination/005.png,spot / hole,shape / assembly,0.9815152883529663,shape / assembly,1.238
+pill,test/contamination/006.png,spot / hole,shape / assembly,0.8693678975105286,shape / assembly,1.20399
+pill,test/contamination/007.png,spot / hole,shape / assembly,0.8312685489654541,shape / assembly,1.25517
+pill,test/contamination/008.png,spot / hole,shape / assembly,0.9855834245681763,shape / assembly,1.22445
+pill,test/contamination/009.png,spot / hole,shape / assembly,0.9126277565956116,shape / assembly,1.21113
+pill,test/contamination/010.png,spot / hole,shape / assembly,0.9817725419998169,shape / assembly,1.24372
+pill,test/contamination/011.png,spot / hole,shape / assembly,0.6721702814102173,shape / assembly,1.20629
+pill,test/contamination/012.png,spot / hole,shape / assembly,0.7336281538009644,shape / assembly,1.23857
+pill,test/contamination/013.png,spot / hole,shape / assembly,0.9724141955375671,shape / assembly,1.23533
+pill,test/contamination/014.png,spot / hole,shape / assembly,0.8330277800559998,shape / assembly,1.22766
+pill,test/contamination/015.png,spot / hole,shape / assembly,0.6274718642234802,shape / assembly,1.22619
+pill,test/contamination/016.png,spot / hole,shape / assembly,0.7134138345718384,shape / assembly,1.26216
+pill,test/contamination/017.png,spot / hole,shape / assembly,0.832514226436615,shape / assembly,1.27716
+pill,test/contamination/018.png,spot / hole,shape / assembly,0.812874436378479,shape / assembly,1.20523
+pill,test/contamination/019.png,spot / hole,shape / assembly,0.9329565763473511,shape / assembly,1.28328
+pill,test/contamination/020.png,spot / hole,shape / assembly,0.9814205765724182,shape / assembly,1.28905
+pill,test/crack/000.png,scratch / cut,shape / assembly,0.9548313617706299,shape / assembly,1.24426
+pill,test/crack/001.png,scratch / cut,shape / assembly,0.8045642971992493,good,1.30461
+pill,test/crack/002.png,scratch / cut,shape / assembly,0.9623423218727112,shape / assembly,1.2309
+pill,test/crack/003.png,scratch / cut,shape / assembly,0.9672667384147644,good,1.25026
+pill,test/crack/004.png,scratch / cut,shape / assembly,0.6400126218795776,shape / assembly,1.25949
+pill,test/crack/005.png,scratch / cut,shape / assembly,0.7077558040618896,shape / assembly,1.2198
+pill,test/crack/006.png,scratch / cut,shape / assembly,0.7601014375686646,shape / assembly,1.28329
+pill,test/crack/007.png,scratch / cut,shape / assembly,0.6688109040260315,shape / assembly,1.27139
+pill,test/crack/008.png,scratch / cut,shape / assembly,0.7975097298622131,shape / assembly,1.26683
+pill,test/crack/009.png,scratch / cut,shape / assembly,0.9853622913360596,shape / assembly,1.22225
+pill,test/crack/010.png,scratch / cut,shape / assembly,0.9404467344284058,shape / assembly,1.31655
+pill,test/crack/011.png,scratch / cut,shape / assembly,0.8333184123039246,shape / assembly,1.23862
+pill,test/crack/012.png,scratch / cut,shape / assembly,0.920710563659668,shape / assembly,1.24512
+pill,test/crack/013.png,scratch / cut,shape / assembly,0.7003437876701355,good,1.33087
+pill,test/crack/014.png,scratch / cut,shape / assembly,0.9457096457481384,good,1.28696
+pill,test/crack/015.png,scratch / cut,shape / assembly,0.898781955242157,good,1.24177
+pill,test/crack/016.png,scratch / cut,shape / assembly,0.985200047492981,good,1.28514
+pill,test/crack/017.png,scratch / cut,shape / assembly,0.7905404567718506,shape / assembly,1.2697
+pill,test/crack/018.png,scratch / cut,shape / assembly,0.9519977569580078,shape / assembly,1.21905
+pill,test/crack/019.png,scratch / cut,shape / assembly,0.9381932020187378,shape / assembly,1.26607
+pill,test/crack/020.png,scratch / cut,shape / assembly,0.9594738483428955,good,1.22825
+pill,test/crack/021.png,scratch / cut,shape / assembly,0.8133103251457214,shape / assembly,1.24119
+pill,test/crack/022.png,scratch / cut,shape / assembly,0.9839698672294617,shape / assembly,1.26499
+pill,test/crack/023.png,scratch / cut,shape / assembly,0.9493551254272461,shape / assembly,1.2201
+pill,test/crack/024.png,scratch / cut,surface change,0.9614777565002441,good,1.23028
+pill,test/crack/025.png,scratch / cut,shape / assembly,0.861983597278595,shape / assembly,1.2898
+pill,test/faulty_imprint/000.png,surface change,shape / assembly,0.9829141497612,shape / assembly,1.21591
+pill,test/faulty_imprint/001.png,surface change,shape / assembly,0.892990231513977,shape / assembly,1.24955
+pill,test/faulty_imprint/002.png,surface change,shape / assembly,0.8189581632614136,shape / assembly,1.30553
+pill,test/faulty_imprint/003.png,surface change,shape / assembly,0.9771825671195984,shape / assembly,1.27098
+pill,test/faulty_imprint/004.png,surface change,shape / assembly,0.9719504714012146,shape / assembly,1.21874
+pill,test/faulty_imprint/005.png,surface change,shape / assembly,0.9573268294334412,shape / assembly,1.39579
+pill,test/faulty_imprint/006.png,surface change,shape / assembly,0.9665398597717285,shape / assembly,1.42817
+pill,test/faulty_imprint/007.png,surface change,shape / assembly,0.9016760587692261,shape / assembly,1.26827
+pill,test/faulty_imprint/008.png,surface change,shape / assembly,0.879733681678772,shape / assembly,1.32485
+pill,test/faulty_imprint/009.png,surface change,shape / assembly,0.8959928154945374,shape / assembly,1.28049
+pill,test/faulty_imprint/010.png,surface change,shape / assembly,0.7674518823623657,shape / assembly,1.25997
+pill,test/faulty_imprint/011.png,surface change,shape / assembly,0.9010449647903442,shape / assembly,1.27259
+pill,test/faulty_imprint/012.png,surface change,shape / assembly,0.866769552230835,shape / assembly,1.21961
+pill,test/faulty_imprint/013.png,surface change,shape / assembly,0.9769047498703003,shape / assembly,1.23282
+pill,test/faulty_imprint/014.png,surface change,shape / assembly,0.9865554571151733,good,1.24441
+pill,test/faulty_imprint/015.png,surface change,shape / assembly,0.8287947773933411,shape / assembly,1.23255
+pill,test/faulty_imprint/016.png,surface change,shape / assembly,0.9551275968551636,shape / assembly,1.21342
+pill,test/faulty_imprint/017.png,surface change,shape / assembly,0.922247052192688,shape / assembly,1.26028
+pill,test/faulty_imprint/018.png,surface change,shape / assembly,0.7317386865615845,shape / assembly,1.21266
+pill,test/good/000.png,good,shape / assembly,0.8087623119354248,shape / assembly,1.22771
+pill,test/good/001.png,good,shape / assembly,0.8501407504081726,good,1.25076
+pill,test/good/002.png,good,shape / assembly,0.7729895114898682,good,1.2581
+pill,test/good/003.png,good,shape / assembly,0.9661363959312439,good,1.27389
+pill,test/good/004.png,good,shape / assembly,0.9676039814949036,good,1.28031
+pill,test/good/005.png,good,shape / assembly,0.9373584389686584,good,1.22122
+pill,test/good/006.png,good,shape / assembly,0.8743110299110413,good,1.23778
+pill,test/good/007.png,good,shape / assembly,0.9846609234809875,good,1.26661
+pill,test/good/008.png,good,shape / assembly,0.8850721716880798,good,1.24868
+pill,test/good/009.png,good,surface change,0.780707836151123,good,1.21898
+pill,test/good/010.png,good,surface change,0.639372706413269,good,1.25355
+pill,test/good/011.png,good,surface change,0.531610906124115,good,1.21558
+pill,test/good/012.png,good,shape / assembly,0.6898307204246521,good,1.21901
+pill,test/good/013.png,good,shape / assembly,0.9506076574325562,good,1.30104
+pill,test/good/014.png,good,shape / assembly,0.9641887545585632,good,1.21032
+pill,test/good/015.png,good,surface change,0.813550591468811,good,1.19947
+pill,test/good/016.png,good,surface change,0.7872535586357117,good,1.30788
+pill,test/good/017.png,good,surface change,0.9407994151115417,good,1.25775
+pill,test/good/018.png,good,surface change,0.9864506721496582,good,1.23063
+pill,test/good/019.png,good,shape / assembly,0.8895695805549622,good,1.25809
+pill,test/good/020.png,good,shape / assembly,0.9315120577812195,good,1.25003
+pill,test/good/021.png,good,shape / assembly,0.959949254989624,good,1.22905
+pill,test/good/022.png,good,shape / assembly,0.9180211424827576,good,1.2604
+pill,test/good/023.png,good,shape / assembly,0.9238551259040833,shape / assembly,1.58996
+pill,test/good/024.png,good,shape / assembly,0.9413861036300659,good,1.21585
+pill,test/good/025.png,good,surface change,0.7236449122428894,good,1.25753
+pill,test/pill_type/000.png,shape / assembly,shape / assembly,0.9368734955787659,shape / assembly,1.78132
+pill,test/pill_type/001.png,shape / assembly,shape / assembly,0.5951657891273499,shape / assembly,1.55647
+pill,test/pill_type/002.png,shape / assembly,shape / assembly,0.8945357203483582,shape / assembly,1.24807
+pill,test/pill_type/003.png,shape / assembly,shape / assembly,0.9485865831375122,shape / assembly,1.22524
+pill,test/pill_type/004.png,shape / assembly,shape / assembly,0.9024088978767395,shape / assembly,1.23136
+pill,test/pill_type/005.png,shape / assembly,shape / assembly,0.6880384087562561,shape / assembly,1.27911
+pill,test/pill_type/006.png,shape / assembly,shape / assembly,0.7039846777915955,shape / assembly,1.53241
+pill,test/pill_type/007.png,shape / assembly,shape / assembly,0.9417300224304199,shape / assembly,1.26267
+pill,test/pill_type/008.png,shape / assembly,shape / assembly,0.9354565143585205,shape / assembly,1.26909
+pill,test/scratch/000.png,scratch / cut,shape / assembly,0.8703171014785767,shape / assembly,1.27512
+pill,test/scratch/001.png,scratch / cut,shape / assembly,0.9364475011825562,shape / assembly,1.26804
+pill,test/scratch/002.png,scratch / cut,shape / assembly,0.9141908288002014,shape / assembly,1.27713
+pill,test/scratch/003.png,scratch / cut,shape / assembly,0.7403285503387451,shape / assembly,1.2326
+pill,test/scratch/004.png,scratch / cut,shape / assembly,0.95074862241745,shape / assembly,1.29335
+pill,test/scratch/005.png,scratch / cut,shape / assembly,0.9287745356559753,shape / assembly,1.36623
+pill,test/scratch/006.png,scratch / cut,shape / assembly,0.8279433846473694,shape / assembly,1.24158
+pill,test/scratch/007.png,scratch / cut,shape / assembly,0.9745352268218994,shape / assembly,1.23223
+pill,test/scratch/008.png,scratch / cut,shape / assembly,0.9447571039199829,shape / assembly,1.25709
+pill,test/scratch/009.png,scratch / cut,shape / assembly,0.869079053401947,shape / assembly,1.23005
+pill,test/scratch/010.png,scratch / cut,shape / assembly,0.7271472811698914,shape / assembly,1.20929
+pill,test/scratch/011.png,scratch / cut,shape / assembly,0.6922656297683716,shape / assembly,1.26393
+pill,test/scratch/012.png,scratch / cut,shape / assembly,0.8721785545349121,shape / assembly,1.25167
+pill,test/scratch/013.png,scratch / cut,shape / assembly,0.8499411344528198,shape / assembly,1.23984
+pill,test/scratch/014.png,scratch / cut,shape / assembly,0.8626689910888672,shape / assembly,1.29653
+pill,test/scratch/015.png,scratch / cut,shape / assembly,0.839531660079956,shape / assembly,1.28847
+pill,test/scratch/016.png,scratch / cut,shape / assembly,0.9774041175842285,good,1.2348
+pill,test/scratch/017.png,scratch / cut,shape / assembly,0.9060048460960388,shape / assembly,1.25767
+pill,test/scratch/018.png,scratch / cut,shape / assembly,0.791776716709137,shape / assembly,1.62308
+pill,test/scratch/019.png,scratch / cut,shape / assembly,0.7193571329116821,shape / assembly,1.24529
+pill,test/scratch/020.png,scratch / cut,shape / assembly,0.6610206365585327,shape / assembly,1.27802
+pill,test/scratch/021.png,scratch / cut,shape / assembly,0.6076951622962952,shape / assembly,1.22924
+pill,test/scratch/022.png,scratch / cut,shape / assembly,0.5818401575088501,good,1.24249
+pill,test/scratch/023.png,scratch / cut,shape / assembly,0.9695987701416016,shape / assembly,1.25154
+metal_nut,test/bent/000.png,shape / assembly,shape / assembly,0.4769732654094696,shape / assembly,1.64319
+metal_nut,test/bent/001.png,shape / assembly,scratch / cut,0.4937649369239807,scratch / cut,1.27697
+metal_nut,test/bent/002.png,shape / assembly,scratch / cut,0.5662269592285156,scratch / cut,1.21681
+metal_nut,test/bent/003.png,shape / assembly,scratch / cut,0.4597652852535248,scratch / cut,1.51458
+metal_nut,test/bent/004.png,shape / assembly,scratch / cut,0.5047566890716553,scratch / cut,1.40299
+metal_nut,test/bent/005.png,shape / assembly,scratch / cut,0.5191197991371155,scratch / cut,1.22703
+metal_nut,test/bent/006.png,shape / assembly,scratch / cut,0.5152884125709534,scratch / cut,1.20873
+metal_nut,test/bent/007.png,shape / assembly,shape / assembly,0.6255956292152405,shape / assembly,1.26678
+metal_nut,test/bent/008.png,shape / assembly,scratch / cut,0.4178607165813446,scratch / cut,1.27005
+metal_nut,test/bent/009.png,shape / assembly,scratch / cut,0.5094603896141052,scratch / cut,1.24772
+metal_nut,test/bent/010.png,shape / assembly,scratch / cut,0.4738985002040863,scratch / cut,1.22171
+metal_nut,test/bent/011.png,shape / assembly,scratch / cut,0.48150834441185,scratch / cut,1.27784
+metal_nut,test/bent/012.png,shape / assembly,scratch / cut,0.5396983027458191,scratch / cut,1.31564
+metal_nut,test/bent/013.png,shape / assembly,scratch / cut,0.46785488724708557,scratch / cut,1.24747
+metal_nut,test/bent/014.png,shape / assembly,scratch / cut,0.5137103199958801,scratch / cut,1.23873
+metal_nut,test/bent/015.png,shape / assembly,shape / assembly,0.7563072443008423,shape / assembly,1.25355
+metal_nut,test/bent/016.png,shape / assembly,scratch / cut,0.5135253071784973,scratch / cut,1.24329
+metal_nut,test/bent/017.png,shape / assembly,shape / assembly,0.4259377121925354,shape / assembly,1.22909
+metal_nut,test/bent/018.png,shape / assembly,shape / assembly,0.7742850184440613,shape / assembly,1.33006
+metal_nut,test/bent/019.png,shape / assembly,scratch / cut,0.49788644909858704,scratch / cut,1.27168
+metal_nut,test/bent/020.png,shape / assembly,scratch / cut,0.4527167081832886,scratch / cut,1.21481
+metal_nut,test/bent/021.png,shape / assembly,shape / assembly,0.5194072723388672,shape / assembly,1.26533
+metal_nut,test/bent/022.png,shape / assembly,shape / assembly,0.7344784140586853,shape / assembly,1.28386
+metal_nut,test/bent/023.png,shape / assembly,shape / assembly,0.5294362902641296,shape / assembly,1.24368
+metal_nut,test/bent/024.png,shape / assembly,scratch / cut,0.4822184145450592,scratch / cut,1.22131
+metal_nut,test/color/000.png,surface change,shape / assembly,0.5792515277862549,shape / assembly,1.22223
+metal_nut,test/color/001.png,surface change,shape / assembly,0.48130249977111816,shape / assembly,1.21112
+metal_nut,test/color/002.png,surface change,scratch / cut,0.39548441767692566,scratch / cut,1.25478
+metal_nut,test/color/003.png,surface change,scratch / cut,0.4667399525642395,scratch / cut,1.26173
+metal_nut,test/color/004.png,surface change,shape / assembly,0.9803407192230225,shape / assembly,1.21938
+metal_nut,test/color/005.png,surface change,shape / assembly,0.61212557554245,shape / assembly,1.2144
+metal_nut,test/color/006.png,surface change,scratch / cut,0.45189976692199707,scratch / cut,1.22778
+metal_nut,test/color/007.png,surface change,scratch / cut,0.5606843829154968,scratch / cut,1.26653
+metal_nut,test/color/008.png,surface change,shape / assembly,0.45791104435920715,shape / assembly,1.25172
+metal_nut,test/color/009.png,surface change,scratch / cut,0.40055978298187256,scratch / cut,1.20718
+metal_nut,test/color/010.png,surface change,shape / assembly,0.5029035806655884,shape / assembly,1.23465
+metal_nut,test/color/011.png,surface change,shape / assembly,0.5058687329292297,shape / assembly,1.21044
+metal_nut,test/color/012.png,surface change,surface change,0.49384742975234985,surface change,1.35271
+metal_nut,test/color/013.png,surface change,shape / assembly,0.7280139327049255,shape / assembly,1.23424
+metal_nut,test/color/014.png,surface change,scratch / cut,0.48371100425720215,scratch / cut,1.23195
+metal_nut,test/color/015.png,surface change,shape / assembly,0.6415144205093384,shape / assembly,1.211
+metal_nut,test/color/016.png,surface change,shape / assembly,0.6428416967391968,shape / assembly,1.63941
+metal_nut,test/color/017.png,surface change,shape / assembly,0.6564361453056335,shape / assembly,1.24951
+metal_nut,test/color/018.png,surface change,shape / assembly,0.4975424110889435,shape / assembly,1.25504
+metal_nut,test/color/019.png,surface change,shape / assembly,0.5719962120056152,shape / assembly,1.21526
+metal_nut,test/color/020.png,surface change,shape / assembly,0.29999393224716187,shape / assembly,1.24392
+metal_nut,test/color/021.png,surface change,shape / assembly,0.4749669134616852,shape / assembly,1.27531
+metal_nut,test/flip/000.png,shape / assembly,surface change,0.9013355374336243,surface change,1.26529
+metal_nut,test/flip/001.png,shape / assembly,shape / assembly,0.5888113379478455,shape / assembly,1.2099
+metal_nut,test/flip/002.png,shape / assembly,shape / assembly,0.5409701466560364,shape / assembly,1.23158
+metal_nut,test/flip/003.png,shape / assembly,surface change,0.892376720905304,surface change,1.23621
+metal_nut,test/flip/004.png,shape / assembly,surface change,0.5740165710449219,surface change,1.2903
+metal_nut,test/flip/005.png,shape / assembly,surface change,0.7198988795280457,surface change,1.23609
+metal_nut,test/flip/006.png,shape / assembly,shape / assembly,0.5944707989692688,shape / assembly,1.20554
+metal_nut,test/flip/007.png,shape / assembly,surface change,0.6873478889465332,surface change,1.2072
+metal_nut,test/flip/008.png,shape / assembly,surface change,0.9430856108665466,surface change,1.26509
+metal_nut,test/flip/009.png,shape / assembly,surface change,0.8413605093955994,surface change,1.23993
+metal_nut,test/flip/010.png,shape / assembly,surface change,0.9234763383865356,surface change,1.21509
+metal_nut,test/flip/011.png,shape / assembly,shape / assembly,0.8569179177284241,shape / assembly,1.20004
+metal_nut,test/flip/012.png,shape / assembly,surface change,0.9266406297683716,surface change,1.23557
+metal_nut,test/flip/013.png,shape / assembly,shape / assembly,0.6227056980133057,shape / assembly,1.22296
+metal_nut,test/flip/014.png,shape / assembly,surface change,0.5997585654258728,surface change,1.21421
+metal_nut,test/flip/015.png,shape / assembly,surface change,0.8072895407676697,surface change,1.22017
+metal_nut,test/flip/016.png,shape / assembly,shape / assembly,0.8106421232223511,shape / assembly,1.24276
+metal_nut,test/flip/017.png,shape / assembly,shape / assembly,0.9412710666656494,shape / assembly,1.24206
+metal_nut,test/flip/018.png,shape / assembly,surface change,0.732452929019928,surface change,1.22497
+metal_nut,test/flip/019.png,shape / assembly,shape / assembly,0.6275267601013184,shape / assembly,1.20428
+metal_nut,test/flip/020.png,shape / assembly,surface change,0.7365602254867554,surface change,1.27472
+metal_nut,test/flip/021.png,shape / assembly,surface change,0.7839366793632507,surface change,1.22289
+metal_nut,test/flip/022.png,shape / assembly,shape / assembly,0.7796478867530823,shape / assembly,1.28834
+metal_nut,test/good/000.png,good,shape / assembly,0.9859569072723389,good,1.23263
+metal_nut,test/good/001.png,good,shape / assembly,0.9889673590660095,good,1.24979
+metal_nut,test/good/002.png,good,shape / assembly,0.9886555671691895,shape / assembly,1.20805
+metal_nut,test/good/003.png,good,shape / assembly,0.9867212772369385,good,1.26983
+metal_nut,test/good/004.png,good,shape / assembly,0.9778212308883667,shape / assembly,1.21406
+metal_nut,test/good/005.png,good,shape / assembly,0.8921834826469421,good,1.22876
+metal_nut,test/good/006.png,good,shape / assembly,0.9639302492141724,shape / assembly,1.21934
+metal_nut,test/good/007.png,good,shape / assembly,0.7995284795761108,good,1.2127
+metal_nut,test/good/008.png,good,shape / assembly,0.8455927968025208,good,1.19333
+metal_nut,test/good/009.png,good,surface change,0.5403753519058228,good,1.25107
+metal_nut,test/good/010.png,good,surface change,0.6172323226928711,good,1.20149
+metal_nut,test/good/011.png,good,shape / assembly,0.6076651215553284,good,1.21121
+metal_nut,test/good/012.png,good,shape / assembly,0.8520580530166626,good,1.19161
+metal_nut,test/good/013.png,good,shape / assembly,0.7985721230506897,good,1.25362
+metal_nut,test/good/014.png,good,shape / assembly,0.7859811782836914,good,1.24573
+metal_nut,test/good/015.png,good,shape / assembly,0.9214091897010803,good,1.22092
+metal_nut,test/good/016.png,good,shape / assembly,0.8258331418037415,shape / assembly,1.21312
+metal_nut,test/good/017.png,good,shape / assembly,0.7800517082214355,good,1.24039
+metal_nut,test/good/018.png,good,shape / assembly,0.7506368160247803,good,1.24374
+metal_nut,test/good/019.png,good,shape / assembly,0.7907935976982117,shape / assembly,1.20823
+metal_nut,test/good/020.png,good,shape / assembly,0.6894912123680115,shape / assembly,1.1974
+metal_nut,test/good/021.png,good,shape / assembly,0.7359989285469055,good,1.23453
+metal_nut,test/scratch/000.png,scratch / cut,shape / assembly,0.8727247714996338,shape / assembly,1.20414
+metal_nut,test/scratch/001.png,scratch / cut,shape / assembly,0.8656489849090576,shape / assembly,1.21829
+metal_nut,test/scratch/002.png,scratch / cut,shape / assembly,0.8479859828948975,shape / assembly,1.22828
+metal_nut,test/scratch/003.png,scratch / cut,shape / assembly,0.8013720512390137,shape / assembly,1.24396
+metal_nut,test/scratch/004.png,scratch / cut,shape / assembly,0.6637026071548462,shape / assembly,1.2196
+metal_nut,test/scratch/005.png,scratch / cut,shape / assembly,0.7359167337417603,shape / assembly,1.2562
+metal_nut,test/scratch/006.png,scratch / cut,shape / assembly,0.8237952589988708,shape / assembly,1.21552
+metal_nut,test/scratch/007.png,scratch / cut,shape / assembly,0.45003145933151245,shape / assembly,1.24954
+metal_nut,test/scratch/008.png,scratch / cut,shape / assembly,0.5834928154945374,shape / assembly,1.19924
+metal_nut,test/scratch/009.png,scratch / cut,shape / assembly,0.8705008029937744,shape / assembly,1.22235
+metal_nut,test/scratch/010.png,scratch / cut,shape / assembly,0.9426220655441284,shape / assembly,1.20141
+metal_nut,test/scratch/011.png,scratch / cut,shape / assembly,0.7781186103820801,shape / assembly,1.26041
+metal_nut,test/scratch/012.png,scratch / cut,shape / assembly,0.773150622844696,shape / assembly,1.22515
+metal_nut,test/scratch/013.png,scratch / cut,shape / assembly,0.6555632948875427,shape / assembly,1.23034
+metal_nut,test/scratch/014.png,scratch / cut,shape / assembly,0.5234787464141846,shape / assembly,1.20666
+metal_nut,test/scratch/015.png,scratch / cut,shape / assembly,0.5063284039497375,shape / assembly,1.24237
+metal_nut,test/scratch/016.png,scratch / cut,shape / assembly,0.7232059836387634,shape / assembly,1.2414
+metal_nut,test/scratch/017.png,scratch / cut,shape / assembly,0.5100964903831482,shape / assembly,1.21496
+metal_nut,test/scratch/018.png,scratch / cut,shape / assembly,0.5044984221458435,shape / assembly,1.20225
+metal_nut,test/scratch/019.png,scratch / cut,shape / assembly,0.6702908277511597,shape / assembly,1.2543
+metal_nut,test/scratch/020.png,scratch / cut,shape / assembly,0.7455828189849854,shape / assembly,1.43821
+metal_nut,test/scratch/021.png,scratch / cut,shape / assembly,0.915280818939209,shape / assembly,1.68877
+metal_nut,test/scratch/022.png,scratch / cut,shape / assembly,0.9687963724136353,shape / assembly,1.2113
+cable,test/bent_wire/000.png,shape / assembly,scratch / cut,0.4435506761074066,scratch / cut,1.63174
+cable,test/bent_wire/001.png,shape / assembly,scratch / cut,0.5731363296508789,scratch / cut,1.2432
+cable,test/bent_wire/002.png,shape / assembly,scratch / cut,0.5824241042137146,scratch / cut,1.44104
+cable,test/bent_wire/003.png,shape / assembly,scratch / cut,0.5569366812705994,scratch / cut,1.20831
+cable,test/bent_wire/004.png,shape / assembly,scratch / cut,0.527991771697998,scratch / cut,1.21623
+cable,test/bent_wire/005.png,shape / assembly,scratch / cut,0.5378788113594055,scratch / cut,1.24209
+cable,test/bent_wire/006.png,shape / assembly,scratch / cut,0.5081154108047485,scratch / cut,1.35298
+cable,test/bent_wire/007.png,shape / assembly,scratch / cut,0.47109687328338623,scratch / cut,1.23107
+cable,test/bent_wire/008.png,shape / assembly,scratch / cut,0.554273247718811,scratch / cut,1.20018
+cable,test/bent_wire/009.png,shape / assembly,scratch / cut,0.5694471001625061,scratch / cut,1.3478
+cable,test/bent_wire/010.png,shape / assembly,shape / assembly,0.5394474267959595,shape / assembly,1.21369
+cable,test/bent_wire/011.png,shape / assembly,shape / assembly,0.6851812601089478,shape / assembly,1.27953
+cable,test/bent_wire/012.png,shape / assembly,scratch / cut,0.497067928314209,scratch / cut,1.69942
+cable,test/cable_swap/000.png,shape / assembly,surface change,0.9880395531654358,good,1.30921
+cable,test/cable_swap/001.png,shape / assembly,shape / assembly,0.3699286878108978,shape / assembly,1.24482
+cable,test/cable_swap/002.png,shape / assembly,surface change,0.690983772277832,surface change,1.21837
+cable,test/cable_swap/003.png,shape / assembly,surface change,0.9904430508613586,good,1.93196
+cable,test/cable_swap/004.png,shape / assembly,shape / assembly,0.6284962892532349,shape / assembly,1.26206
+cable,test/cable_swap/005.png,shape / assembly,surface change,0.9072386622428894,surface change,1.21248
+cable,test/cable_swap/006.png,shape / assembly,surface change,0.9140376448631287,surface change,1.20823
+cable,test/cable_swap/007.png,shape / assembly,shape / assembly,0.8535993695259094,shape / assembly,1.23014
+cable,test/cable_swap/008.png,shape / assembly,surface change,0.8090609312057495,surface change,1.21897
+cable,test/cable_swap/009.png,shape / assembly,surface change,0.6572890281677246,surface change,1.20342
+cable,test/cable_swap/010.png,shape / assembly,surface change,0.7099855542182922,surface change,1.20281
+cable,test/cable_swap/011.png,shape / assembly,shape / assembly,0.7853861451148987,shape / assembly,1.21488
+cable,test/combined/000.png,unmapped,scratch / cut,0.4856455624103546,scratch / cut,1.20948
+cable,test/combined/001.png,unmapped,scratch / cut,0.45130765438079834,scratch / cut,1.20268
+cable,test/combined/002.png,unmapped,scratch / cut,0.43780672550201416,scratch / cut,1.23071
+cable,test/combined/003.png,unmapped,spot / hole,0.3525960445404053,spot / hole,1.2026
+cable,test/combined/004.png,unmapped,scratch / cut,0.421188622713089,scratch / cut,1.21203
+cable,test/combined/005.png,unmapped,spot / hole,0.5680432915687561,spot / hole,1.19127
+cable,test/combined/006.png,unmapped,spot / hole,0.5034254193305969,spot / hole,1.20252
+cable,test/combined/007.png,unmapped,surface change,0.861983060836792,surface change,1.25308
+cable,test/combined/008.png,unmapped,scratch / cut,0.4102942943572998,scratch / cut,1.23201
+cable,test/combined/009.png,unmapped,shape / assembly,0.638576865196228,shape / assembly,1.21189
+cable,test/combined/010.png,unmapped,spot / hole,0.5892256498336792,spot / hole,1.20556
+cable,test/cut_inner_insulation/000.png,scratch / cut,shape / assembly,0.6479465961456299,shape / assembly,1.6273
+cable,test/cut_inner_insulation/001.png,scratch / cut,scratch / cut,0.40807878971099854,scratch / cut,1.54962
+cable,test/cut_inner_insulation/002.png,scratch / cut,shape / assembly,0.7195354700088501,shape / assembly,1.3678
+cable,test/cut_inner_insulation/003.png,scratch / cut,shape / assembly,0.5412117838859558,shape / assembly,1.22212
+cable,test/cut_inner_insulation/004.png,scratch / cut,scratch / cut,0.4341011941432953,scratch / cut,1.4154
+cable,test/cut_inner_insulation/005.png,scratch / cut,shape / assembly,0.5405587553977966,shape / assembly,1.23641
+cable,test/cut_inner_insulation/006.png,scratch / cut,shape / assembly,0.5036412477493286,shape / assembly,1.2197
+cable,test/cut_inner_insulation/007.png,scratch / cut,shape / assembly,0.6047689318656921,shape / assembly,1.21916
+cable,test/cut_inner_insulation/008.png,scratch / cut,shape / assembly,0.7417994737625122,shape / assembly,1.20707
+cable,test/cut_inner_insulation/009.png,scratch / cut,shape / assembly,0.49104103446006775,shape / assembly,1.46219
+cable,test/cut_inner_insulation/010.png,scratch / cut,shape / assembly,0.40015050768852234,shape / assembly,1.22441
+cable,test/cut_inner_insulation/011.png,scratch / cut,scratch / cut,0.4292507469654083,scratch / cut,1.2418
+cable,test/cut_inner_insulation/012.png,scratch / cut,shape / assembly,0.5909311175346375,shape / assembly,1.19956
+cable,test/cut_inner_insulation/013.png,scratch / cut,shape / assembly,0.4362121820449829,shape / assembly,1.20868
+cable,test/cut_outer_insulation/000.png,scratch / cut,scratch / cut,0.48420920968055725,scratch / cut,1.53695
+cable,test/cut_outer_insulation/001.png,scratch / cut,scratch / cut,0.5205786824226379,scratch / cut,1.26299
+cable,test/cut_outer_insulation/002.png,scratch / cut,scratch / cut,0.4987257421016693,scratch / cut,1.21805
+cable,test/cut_outer_insulation/003.png,scratch / cut,shape / assembly,0.4784412384033203,shape / assembly,1.22685
+cable,test/cut_outer_insulation/004.png,scratch / cut,shape / assembly,0.4898470342159271,shape / assembly,1.19459
+cable,test/cut_outer_insulation/005.png,scratch / cut,scratch / cut,0.5593743324279785,scratch / cut,1.2163
+cable,test/cut_outer_insulation/006.png,scratch / cut,scratch / cut,0.5254267454147339,scratch / cut,1.22911
+cable,test/cut_outer_insulation/007.png,scratch / cut,scratch / cut,0.4233728051185608,scratch / cut,1.19935
+cable,test/cut_outer_insulation/008.png,scratch / cut,scratch / cut,0.5785755515098572,scratch / cut,1.20337
+cable,test/cut_outer_insulation/009.png,scratch / cut,scratch / cut,0.5626395344734192,scratch / cut,1.19776
+cable,test/good/000.png,good,surface change,0.5762551426887512,good,1.20803
+cable,test/good/001.png,good,shape / assembly,0.5276315212249756,good,1.23444
+cable,test/good/002.png,good,shape / assembly,0.5779324173927307,good,1.20011
+cable,test/good/003.png,good,shape / assembly,0.8344447612762451,good,1.2248
+cable,test/good/004.png,good,surface change,0.9291888475418091,good,1.22905
+cable,test/good/005.png,good,surface change,0.4618850648403168,good,1.33573
+cable,test/good/006.png,good,shape / assembly,0.7280076146125793,good,1.29377
+cable,test/good/007.png,good,shape / assembly,0.5541408061981201,shape / assembly,1.25891
+cable,test/good/008.png,good,surface change,0.5985835790634155,good,1.23843
+cable,test/good/009.png,good,surface change,0.9970287680625916,good,1.27965
+cable,test/good/010.png,good,surface change,0.7806580066680908,good,1.22093
+cable,test/good/011.png,good,surface change,0.7628570199012756,good,1.21986
+cable,test/good/012.png,good,shape / assembly,0.7588076591491699,good,1.22475
+cable,test/good/013.png,good,shape / assembly,0.7435186505317688,good,1.20584
+cable,test/good/014.png,good,shape / assembly,0.7180888056755066,good,1.21664
+cable,test/good/015.png,good,shape / assembly,0.6082820892333984,good,1.20643
+cable,test/good/016.png,good,shape / assembly,0.6612083911895752,good,1.22689
+cable,test/good/017.png,good,shape / assembly,0.7046145796775818,good,1.20492
+cable,test/good/018.png,good,shape / assembly,0.5657585263252258,shape / assembly,1.20523
+cable,test/good/019.png,good,surface change,0.9876158833503723,good,1.2114
+cable,test/good/020.png,good,shape / assembly,0.6508138179779053,good,1.2126
+cable,test/good/021.png,good,shape / assembly,0.8355780839920044,good,1.29111
+cable,test/good/022.png,good,surface change,0.7573983669281006,good,1.20651
+cable,test/good/023.png,good,surface change,0.9763243198394775,good,1.21025
+cable,test/good/024.png,good,shape / assembly,0.5463541746139526,good,1.20659
+cable,test/good/025.png,good,surface change,0.7781850099563599,good,1.22133
+cable,test/good/026.png,good,shape / assembly,0.6707480549812317,good,1.19402
+cable,test/good/027.png,good,surface change,0.8447514176368713,good,1.1952
+cable,test/good/028.png,good,surface change,0.6668254137039185,good,1.19458
+cable,test/good/029.png,good,shape / assembly,0.5665945410728455,good,1.19774
+cable,test/good/030.png,good,surface change,0.9442577362060547,good,1.41527
+cable,test/good/031.png,good,surface change,0.8962574601173401,good,1.27033
+cable,test/good/032.png,good,surface change,0.9858296513557434,good,1.21671
+cable,test/good/033.png,good,surface change,0.992671012878418,good,1.22868
+cable,test/good/034.png,good,surface change,0.9943251013755798,good,1.23454
+cable,test/good/035.png,good,surface change,0.9976219534873962,good,1.24974
+cable,test/good/036.png,good,surface change,0.9993135929107666,good,1.2109
+cable,test/good/037.png,good,surface change,0.9943435192108154,good,1.2224
+cable,test/good/038.png,good,surface change,0.9999505281448364,good,1.20725
+cable,test/good/039.png,good,surface change,0.9996899366378784,good,1.22241
+cable,test/good/040.png,good,surface change,0.9036675691604614,good,1.20706
+cable,test/good/041.png,good,surface change,0.999921441078186,good,1.20561
+cable,test/good/042.png,good,surface change,0.9887278079986572,good,1.1981
+cable,test/good/043.png,good,surface change,0.999897837638855,good,1.19547
+cable,test/good/044.png,good,shape / assembly,0.7193433046340942,good,1.22057
+cable,test/good/045.png,good,surface change,0.9853752851486206,good,1.28072
+cable,test/good/046.png,good,shape / assembly,0.7136545181274414,good,1.21256
+cable,test/good/047.png,good,surface change,0.9957024455070496,good,1.19901
+cable,test/good/048.png,good,surface change,0.6252527832984924,good,1.20053
+cable,test/good/049.png,good,surface change,0.7948243021965027,good,1.22938
+cable,test/good/050.png,good,shape / assembly,0.5796988606452942,good,1.23372
+cable,test/good/051.png,good,surface change,0.9896494150161743,good,1.21198
+cable,test/good/052.png,good,surface change,0.5962989330291748,good,1.19958
+cable,test/good/053.png,good,surface change,0.9780943989753723,good,1.20088
+cable,test/good/054.png,good,surface change,0.9669988751411438,good,1.26716
+cable,test/good/055.png,good,surface change,0.949169397354126,good,1.37402
+cable,test/good/056.png,good,surface change,0.798972487449646,good,1.22398
+cable,test/good/057.png,good,shape / assembly,0.6303726434707642,good,1.22094
+cable,test/missing_cable/000.png,shape / assembly,spot / hole,0.5789123773574829,spot / hole,1.21508
+cable,test/missing_cable/001.png,shape / assembly,spot / hole,0.4574206471443176,spot / hole,1.2282
+cable,test/missing_cable/002.png,shape / assembly,spot / hole,0.46309560537338257,spot / hole,1.24237
+cable,test/missing_cable/003.png,shape / assembly,spot / hole,0.4504234492778778,spot / hole,1.21095
+cable,test/missing_cable/004.png,shape / assembly,spot / hole,0.4629959464073181,spot / hole,1.20594
+cable,test/missing_cable/005.png,shape / assembly,spot / hole,0.44059452414512634,spot / hole,1.20492
+cable,test/missing_cable/006.png,shape / assembly,surface change,0.5639068484306335,surface change,1.19943
+cable,test/missing_cable/007.png,shape / assembly,spot / hole,0.6774921417236328,spot / hole,1.25013
+cable,test/missing_cable/008.png,shape / assembly,spot / hole,0.5520385503768921,spot / hole,1.20643
+cable,test/missing_cable/009.png,shape / assembly,spot / hole,0.6300668716430664,spot / hole,1.20078
+cable,test/missing_cable/010.png,shape / assembly,spot / hole,0.5775831937789917,spot / hole,1.19735
+cable,test/missing_cable/011.png,shape / assembly,spot / hole,0.5724259614944458,spot / hole,1.22289
+cable,test/missing_wire/000.png,shape / assembly,surface change,0.49482396245002747,surface change,1.24533
+cable,test/missing_wire/001.png,shape / assembly,spot / hole,0.3626544177532196,spot / hole,1.26491
+cable,test/missing_wire/002.png,shape / assembly,shape / assembly,0.3657684028148651,shape / assembly,1.22113
+cable,test/missing_wire/003.png,shape / assembly,shape / assembly,0.600827157497406,shape / assembly,1.20359
+cable,test/missing_wire/004.png,shape / assembly,shape / assembly,0.5842446684837341,shape / assembly,1.21907
+cable,test/missing_wire/005.png,shape / assembly,shape / assembly,0.6350270509719849,shape / assembly,1.2346
+cable,test/missing_wire/006.png,shape / assembly,shape / assembly,0.3802105486392975,shape / assembly,1.19719
+cable,test/missing_wire/007.png,shape / assembly,shape / assembly,0.5695353746414185,shape / assembly,1.20501
+cable,test/missing_wire/008.png,shape / assembly,scratch / cut,0.4499949514865875,scratch / cut,1.1978
+cable,test/missing_wire/009.png,shape / assembly,shape / assembly,0.37969982624053955,shape / assembly,1.24352
+cable,test/poke_insulation/000.png,unmapped,shape / assembly,0.5181043744087219,shape / assembly,1.21884
+cable,test/poke_insulation/001.png,unmapped,scratch / cut,0.5100122690200806,scratch / cut,1.21029
+cable,test/poke_insulation/002.png,unmapped,scratch / cut,0.4616841971874237,scratch / cut,1.20124
+cable,test/poke_insulation/003.png,unmapped,shape / assembly,0.637387752532959,shape / assembly,1.19655
+cable,test/poke_insulation/004.png,unmapped,scratch / cut,0.4415073096752167,scratch / cut,1.26542
+cable,test/poke_insulation/005.png,unmapped,scratch / cut,0.48702266812324524,scratch / cut,1.36121
+cable,test/poke_insulation/006.png,unmapped,shape / assembly,0.4825341999530792,shape / assembly,1.22081
+cable,test/poke_insulation/007.png,unmapped,shape / assembly,0.3851846754550934,shape / assembly,1.24231
+cable,test/poke_insulation/008.png,unmapped,scratch / cut,0.518801748752594,scratch / cut,1.66146
+cable,test/poke_insulation/009.png,unmapped,scratch / cut,0.45867207646369934,scratch / cut,1.32165
+toothbrush,test/defective/000.png,unmapped,scratch / cut,0.36354896426200867,scratch / cut,1.54685
+toothbrush,test/defective/001.png,unmapped,shape / assembly,0.5656501650810242,shape / assembly,1.25987
+toothbrush,test/defective/002.png,unmapped,shape / assembly,0.7209749221801758,shape / assembly,1.23936
+toothbrush,test/defective/003.png,unmapped,shape / assembly,0.6001637578010559,shape / assembly,1.24194
+toothbrush,test/defective/004.png,unmapped,shape / assembly,0.5236490964889526,shape / assembly,1.25947
+toothbrush,test/defective/005.png,unmapped,scratch / cut,0.4221022129058838,scratch / cut,1.25181
+toothbrush,test/defective/006.png,unmapped,shape / assembly,0.5770647525787354,shape / assembly,1.21885
+toothbrush,test/defective/007.png,unmapped,shape / assembly,0.5013434886932373,shape / assembly,1.25121
+toothbrush,test/defective/008.png,unmapped,scratch / cut,0.4423084855079651,scratch / cut,1.25715
+toothbrush,test/defective/009.png,unmapped,shape / assembly,0.550112247467041,shape / assembly,1.22508
+toothbrush,test/defective/010.png,unmapped,spot / hole,0.41497862339019775,spot / hole,1.21877
+toothbrush,test/defective/011.png,unmapped,shape / assembly,0.6806396842002869,shape / assembly,1.20444
+toothbrush,test/defective/012.png,unmapped,scratch / cut,0.38592007756233215,scratch / cut,1.22491
+toothbrush,test/defective/013.png,unmapped,shape / assembly,0.657278835773468,shape / assembly,1.21245
+toothbrush,test/defective/014.png,unmapped,scratch / cut,0.4743245542049408,scratch / cut,1.21042
+toothbrush,test/defective/015.png,unmapped,shape / assembly,0.5392544865608215,shape / assembly,1.21586
+toothbrush,test/defective/016.png,unmapped,scratch / cut,0.4116397798061371,scratch / cut,1.21155
+toothbrush,test/defective/017.png,unmapped,scratch / cut,0.3873879909515381,scratch / cut,1.22317
+toothbrush,test/defective/018.png,unmapped,surface change,0.9683915972709656,surface change,1.2266
+toothbrush,test/defective/019.png,unmapped,scratch / cut,0.4699757397174835,scratch / cut,1.21169
+toothbrush,test/defective/020.png,unmapped,shape / assembly,0.6889825463294983,shape / assembly,1.21147
+toothbrush,test/defective/021.png,unmapped,shape / assembly,0.648037850856781,shape / assembly,1.19715
+toothbrush,test/defective/022.png,unmapped,surface change,0.7133473753929138,surface change,1.25096
+toothbrush,test/defective/023.png,unmapped,scratch / cut,0.32041695713996887,scratch / cut,1.21931
+toothbrush,test/defective/024.png,unmapped,shape / assembly,0.6468952298164368,shape / assembly,1.2061
+toothbrush,test/defective/025.png,unmapped,shape / assembly,0.4115319550037384,shape / assembly,1.20857
+toothbrush,test/defective/026.png,unmapped,scratch / cut,0.4163180887699127,scratch / cut,1.2119
+toothbrush,test/defective/027.png,unmapped,shape / assembly,0.7441673874855042,shape / assembly,1.20786
+toothbrush,test/defective/028.png,unmapped,shape / assembly,0.6232374906539917,shape / assembly,1.20994
+toothbrush,test/defective/029.png,unmapped,shape / assembly,0.4517844021320343,shape / assembly,1.25359
+toothbrush,test/good/000.png,good,shape / assembly,0.8075114488601685,good,1.26655
+toothbrush,test/good/001.png,good,shape / assembly,0.9614577293395996,good,1.21765
+toothbrush,test/good/002.png,good,shape / assembly,0.5447335243225098,shape / assembly,1.20741
+toothbrush,test/good/003.png,good,shape / assembly,0.8905693292617798,good,1.25785
+toothbrush,test/good/004.png,good,surface change,0.9416612982749939,good,1.27252
+toothbrush,test/good/005.png,good,shape / assembly,0.49220845103263855,shape / assembly,1.21485
+toothbrush,test/good/006.png,good,scratch / cut,0.4537489414215088,scratch / cut,1.20465
+toothbrush,test/good/007.png,good,scratch / cut,0.4326947331428528,scratch / cut,1.20455
+toothbrush,test/good/008.png,good,shape / assembly,0.9404829740524292,good,1.2078
+toothbrush,test/good/009.png,good,shape / assembly,0.9573386311531067,good,1.21856
+toothbrush,test/good/010.png,good,shape / assembly,0.8876803517341614,good,1.20231
+toothbrush,test/good/011.png,good,shape / assembly,0.6343297362327576,shape / assembly,1.20345
+tile,test/crack/000.png,scratch / cut,scratch / cut,0.7587445974349976,scratch / cut,1.56134
+tile,test/crack/001.png,scratch / cut,shape / assembly,0.48720765113830566,shape / assembly,1.30303
+tile,test/crack/002.png,scratch / cut,scratch / cut,0.7859430313110352,scratch / cut,1.23975
+tile,test/crack/003.png,scratch / cut,scratch / cut,0.6788375973701477,scratch / cut,1.24745
+tile,test/crack/004.png,scratch / cut,scratch / cut,0.8450416922569275,scratch / cut,1.22196
+tile,test/crack/005.png,scratch / cut,scratch / cut,0.7733644247055054,scratch / cut,1.25862
+tile,test/crack/006.png,scratch / cut,scratch / cut,0.7551883459091187,scratch / cut,1.23697
+tile,test/crack/007.png,scratch / cut,scratch / cut,0.8130295276641846,scratch / cut,1.25065
+tile,test/crack/008.png,scratch / cut,scratch / cut,0.7081085443496704,scratch / cut,1.20964
+tile,test/crack/009.png,scratch / cut,scratch / cut,0.8197193145751953,scratch / cut,1.25114
+tile,test/crack/010.png,scratch / cut,scratch / cut,0.7222229242324829,scratch / cut,1.20584
+tile,test/crack/011.png,scratch / cut,scratch / cut,0.6566629409790039,scratch / cut,1.23111
+tile,test/crack/012.png,scratch / cut,scratch / cut,0.7950124740600586,scratch / cut,1.21034
+tile,test/crack/013.png,scratch / cut,scratch / cut,0.6006438732147217,scratch / cut,1.25976
+tile,test/crack/014.png,scratch / cut,scratch / cut,0.7586754560470581,scratch / cut,1.20053
+tile,test/crack/015.png,scratch / cut,scratch / cut,0.6387306451797485,scratch / cut,1.24921
+tile,test/crack/016.png,scratch / cut,scratch / cut,0.48121657967567444,scratch / cut,1.21178
+tile,test/glue_strip/000.png,spot / hole,scratch / cut,0.4640721380710602,scratch / cut,1.23878
+tile,test/glue_strip/001.png,spot / hole,shape / assembly,0.48285815119743347,shape / assembly,1.21122
+tile,test/glue_strip/002.png,spot / hole,scratch / cut,0.5652300119400024,scratch / cut,1.22962
+tile,test/glue_strip/003.png,spot / hole,shape / assembly,0.9228013753890991,shape / assembly,1.21597
+tile,test/glue_strip/004.png,spot / hole,surface change,0.5656275749206543,surface change,1.25148
+tile,test/glue_strip/005.png,spot / hole,scratch / cut,0.4896252155303955,scratch / cut,1.21378
+tile,test/glue_strip/006.png,spot / hole,shape / assembly,0.662743866443634,shape / assembly,1.22141
+tile,test/glue_strip/007.png,spot / hole,shape / assembly,0.438959538936615,shape / assembly,1.19946
+tile,test/glue_strip/008.png,spot / hole,scratch / cut,0.2945511043071747,scratch / cut,1.24192
+tile,test/glue_strip/009.png,spot / hole,scratch / cut,0.5375238060951233,scratch / cut,1.24486
+tile,test/glue_strip/010.png,spot / hole,shape / assembly,0.5384348034858704,shape / assembly,1.23661
+tile,test/glue_strip/011.png,spot / hole,scratch / cut,0.49859586358070374,scratch / cut,1.24369
+tile,test/glue_strip/012.png,spot / hole,scratch / cut,0.47781825065612793,scratch / cut,1.23226
+tile,test/glue_strip/013.png,spot / hole,scratch / cut,0.7448123097419739,scratch / cut,1.23024
+tile,test/glue_strip/014.png,spot / hole,scratch / cut,0.341887503862381,scratch / cut,1.2333
+tile,test/glue_strip/015.png,spot / hole,scratch / cut,0.45301640033721924,scratch / cut,1.23123
+tile,test/glue_strip/016.png,spot / hole,scratch / cut,0.6677969694137573,scratch / cut,1.72125
+tile,test/glue_strip/017.png,spot / hole,shape / assembly,0.4769524335861206,shape / assembly,1.34381
+tile,test/good/000.png,good,shape / assembly,0.9920503497123718,good,1.22577
+tile,test/good/001.png,good,shape / assembly,0.994159460067749,good,1.22205
+tile,test/good/002.png,good,shape / assembly,0.9974634647369385,good,1.22493
+tile,test/good/003.png,good,shape / assembly,0.9941400289535522,good,1.20984
+tile,test/good/004.png,good,shape / assembly,0.9806355834007263,good,1.23638
+tile,test/good/005.png,good,shape / assembly,0.9943768382072449,good,1.20058
+tile,test/good/006.png,good,shape / assembly,0.9221002459526062,good,1.22404
+tile,test/good/007.png,good,shape / assembly,0.9920297861099243,good,1.20666
+tile,test/good/008.png,good,shape / assembly,0.9954747557640076,good,1.30033
+tile,test/good/009.png,good,shape / assembly,0.9987083673477173,good,1.31628
+tile,test/good/010.png,good,shape / assembly,0.9963406920433044,good,1.25416
+tile,test/good/011.png,good,shape / assembly,0.9588650465011597,good,1.21672
+tile,test/good/012.png,good,shape / assembly,0.9938445091247559,good,1.27379
+tile,test/good/013.png,good,shape / assembly,0.9973105192184448,good,1.23003
+tile,test/good/014.png,good,shape / assembly,0.988784670829773,good,1.30582
+tile,test/good/015.png,good,shape / assembly,0.9992712140083313,good,1.24218
+tile,test/good/016.png,good,shape / assembly,0.9854187965393066,good,1.26165
+tile,test/good/017.png,good,shape / assembly,0.5221917033195496,shape / assembly,1.20274
+tile,test/good/018.png,good,shape / assembly,0.9745542407035828,good,1.22611
+tile,test/good/019.png,good,shape / assembly,0.994090735912323,good,1.20379
+tile,test/good/020.png,good,shape / assembly,0.9982983469963074,good,1.23769
+tile,test/good/021.png,good,shape / assembly,0.998197615146637,good,1.21513
+tile,test/good/022.png,good,shape / assembly,0.9645333290100098,good,1.24175
+tile,test/good/023.png,good,shape / assembly,0.9991845488548279,good,1.20601
+tile,test/good/024.png,good,shape / assembly,0.9806784987449646,good,1.23007
+tile,test/good/025.png,good,shape / assembly,0.8485257625579834,shape / assembly,1.20758
+tile,test/good/026.png,good,shape / assembly,0.9933353662490845,good,1.23617
+tile,test/good/027.png,good,shape / assembly,0.9972969889640808,good,1.2069
+tile,test/good/028.png,good,shape / assembly,0.9977960586547852,good,1.21865
+tile,test/good/029.png,good,shape / assembly,0.9669763445854187,shape / assembly,1.25569
+tile,test/good/030.png,good,shape / assembly,0.9856315851211548,good,1.22243
+tile,test/good/031.png,good,shape / assembly,0.9831027388572693,good,1.19647
+tile,test/good/032.png,good,shape / assembly,0.9990359544754028,good,1.21899
+tile,test/gray_stroke/000.png,scratch / cut,shape / assembly,0.7522478103637695,shape / assembly,1.20481
+tile,test/gray_stroke/001.png,scratch / cut,shape / assembly,0.6671472191810608,shape / assembly,1.24458
+tile,test/gray_stroke/002.png,scratch / cut,shape / assembly,0.5894255042076111,shape / assembly,1.19762
+tile,test/gray_stroke/003.png,scratch / cut,shape / assembly,0.8939206004142761,shape / assembly,1.22692
+tile,test/gray_stroke/004.png,scratch / cut,shape / assembly,0.45934227108955383,shape / assembly,1.20993
+tile,test/gray_stroke/005.png,scratch / cut,shape / assembly,0.6051852107048035,shape / assembly,1.24252
+tile,test/gray_stroke/006.png,scratch / cut,shape / assembly,0.5556584596633911,shape / assembly,1.19512
+tile,test/gray_stroke/007.png,scratch / cut,shape / assembly,0.7967998385429382,shape / assembly,1.22386
+tile,test/gray_stroke/008.png,scratch / cut,scratch / cut,0.4104827046394348,scratch / cut,1.1951
+tile,test/gray_stroke/009.png,scratch / cut,shape / assembly,0.6864041686058044,shape / assembly,1.2275
+tile,test/gray_stroke/010.png,scratch / cut,shape / assembly,0.8425533771514893,shape / assembly,1.19998
+tile,test/gray_stroke/011.png,scratch / cut,shape / assembly,0.609933078289032,shape / assembly,1.22196
+tile,test/gray_stroke/012.png,scratch / cut,shape / assembly,0.4785453975200653,shape / assembly,1.1934
+tile,test/gray_stroke/013.png,scratch / cut,shape / assembly,0.5108312368392944,shape / assembly,1.23439
+tile,test/gray_stroke/014.png,scratch / cut,shape / assembly,0.8596185445785522,shape / assembly,1.22474
+tile,test/gray_stroke/015.png,scratch / cut,scratch / cut,0.5394426584243774,scratch / cut,1.25943
+tile,test/oil/000.png,spot / hole,surface change,0.6896492838859558,surface change,1.19855
+tile,test/oil/001.png,spot / hole,surface change,0.7459591031074524,surface change,1.24073
+tile,test/oil/002.png,spot / hole,surface change,0.9207026958465576,surface change,1.21688
+tile,test/oil/003.png,spot / hole,surface change,0.5857197642326355,surface change,1.23406
+tile,test/oil/004.png,spot / hole,surface change,0.8250429630279541,surface change,1.19063
+tile,test/oil/005.png,spot / hole,surface change,0.6368924975395203,surface change,1.23447
+tile,test/oil/006.png,spot / hole,surface change,0.8941877484321594,surface change,1.20953
+tile,test/oil/007.png,spot / hole,surface change,0.883571207523346,surface change,1.22598
+tile,test/oil/008.png,spot / hole,surface change,0.6267233490943909,surface change,1.19852
+tile,test/oil/009.png,spot / hole,surface change,0.9360185861587524,surface change,1.23874
+tile,test/oil/010.png,spot / hole,surface change,0.736138641834259,surface change,1.20132
+tile,test/oil/011.png,spot / hole,surface change,0.8236315250396729,surface change,1.2232
+tile,test/oil/012.png,spot / hole,surface change,0.8822751045227051,surface change,1.19354
+tile,test/oil/013.png,spot / hole,surface change,0.9283018708229065,surface change,1.23658
+tile,test/oil/014.png,spot / hole,surface change,0.7750480771064758,surface change,1.24956
+tile,test/oil/015.png,spot / hole,surface change,0.7427315711975098,surface change,1.21579
+tile,test/oil/016.png,spot / hole,surface change,0.8823791146278381,surface change,1.19771
+tile,test/oil/017.png,spot / hole,surface change,0.9336488246917725,surface change,1.22017
+tile,test/rough/000.png,surface change,shape / assembly,0.7519541382789612,shape / assembly,1.23203
+tile,test/rough/001.png,surface change,shape / assembly,0.8229261636734009,shape / assembly,1.23748
+tile,test/rough/002.png,surface change,shape / assembly,0.661586344242096,shape / assembly,1.19406
+tile,test/rough/003.png,surface change,shape / assembly,0.8867339491844177,shape / assembly,1.22852
+tile,test/rough/004.png,surface change,shape / assembly,0.5486222505569458,shape / assembly,1.20532
+tile,test/rough/005.png,surface change,shape / assembly,0.675957977771759,shape / assembly,1.22926
+tile,test/rough/006.png,surface change,shape / assembly,0.6794866919517517,shape / assembly,1.19816
+tile,test/rough/007.png,surface change,shape / assembly,0.7613171935081482,shape / assembly,1.23012
+tile,test/rough/008.png,surface change,surface change,0.52492356300354,surface change,1.32325
+tile,test/rough/009.png,surface change,shape / assembly,0.5975987911224365,shape / assembly,1.27789
+tile,test/rough/010.png,surface change,shape / assembly,0.7646539211273193,shape / assembly,1.21956
+tile,test/rough/011.png,surface change,shape / assembly,0.5049364566802979,shape / assembly,1.22526
+tile,test/rough/012.png,surface change,shape / assembly,0.8152294754981995,shape / assembly,1.20651
+tile,test/rough/013.png,surface change,shape / assembly,0.8641836047172546,shape / assembly,1.26816
+tile,test/rough/014.png,surface change,shape / assembly,0.881393313407898,shape / assembly,1.21226
+transistor,test/bent_lead/000.png,shape / assembly,scratch / cut,0.5169562697410583,scratch / cut,1.60142
+transistor,test/bent_lead/001.png,shape / assembly,shape / assembly,0.7691523432731628,shape / assembly,1.27408
+transistor,test/bent_lead/002.png,shape / assembly,scratch / cut,0.5199915766716003,scratch / cut,1.37436
+transistor,test/bent_lead/003.png,shape / assembly,shape / assembly,0.5363448262214661,shape / assembly,1.25569
+transistor,test/bent_lead/004.png,shape / assembly,scratch / cut,0.5624369382858276,scratch / cut,1.26059
+transistor,test/bent_lead/005.png,shape / assembly,scratch / cut,0.5083801746368408,scratch / cut,1.23841
+transistor,test/bent_lead/006.png,shape / assembly,shape / assembly,0.5230642557144165,shape / assembly,1.21042
+transistor,test/bent_lead/007.png,shape / assembly,scratch / cut,0.46953561902046204,scratch / cut,1.26926
+transistor,test/bent_lead/008.png,shape / assembly,shape / assembly,0.6752882599830627,shape / assembly,1.22766
+transistor,test/bent_lead/009.png,shape / assembly,scratch / cut,0.5546733736991882,scratch / cut,1.20292
+transistor,test/cut_lead/000.png,shape / assembly,shape / assembly,0.8847258687019348,shape / assembly,1.20835
+transistor,test/cut_lead/001.png,shape / assembly,shape / assembly,0.5576527118682861,shape / assembly,1.19963
+transistor,test/cut_lead/002.png,shape / assembly,shape / assembly,0.5165988802909851,shape / assembly,1.29319
+transistor,test/cut_lead/003.png,shape / assembly,shape / assembly,0.6292546987533569,shape / assembly,1.20083
+transistor,test/cut_lead/004.png,shape / assembly,shape / assembly,0.7400525212287903,shape / assembly,1.2221
+transistor,test/cut_lead/005.png,shape / assembly,shape / assembly,0.765218198299408,shape / assembly,1.20747
+transistor,test/cut_lead/006.png,shape / assembly,shape / assembly,0.6043215394020081,shape / assembly,1.22186
+transistor,test/cut_lead/007.png,shape / assembly,shape / assembly,0.6309405565261841,shape / assembly,1.25511
+transistor,test/cut_lead/008.png,shape / assembly,shape / assembly,0.7524434924125671,shape / assembly,1.20489
+transistor,test/cut_lead/009.png,shape / assembly,shape / assembly,0.6146586537361145,shape / assembly,1.21922
+transistor,test/damaged_case/000.png,shape / assembly,scratch / cut,0.4061501920223236,scratch / cut,1.20086
+transistor,test/damaged_case/001.png,shape / assembly,spot / hole,0.4447348713874817,spot / hole,1.19927
+transistor,test/damaged_case/002.png,shape / assembly,shape / assembly,0.32898440957069397,shape / assembly,1.26844
+transistor,test/damaged_case/003.png,shape / assembly,shape / assembly,0.4380659759044647,shape / assembly,1.20687
+transistor,test/damaged_case/004.png,shape / assembly,shape / assembly,0.5549914240837097,shape / assembly,1.22804
+transistor,test/damaged_case/005.png,shape / assembly,spot / hole,0.5190482139587402,spot / hole,1.22163
+transistor,test/damaged_case/006.png,shape / assembly,scratch / cut,0.36850476264953613,scratch / cut,1.19552
+transistor,test/damaged_case/007.png,shape / assembly,shape / assembly,0.5600139498710632,shape / assembly,1.25558
+transistor,test/damaged_case/008.png,shape / assembly,scratch / cut,0.3895746171474457,scratch / cut,1.20983
+transistor,test/damaged_case/009.png,shape / assembly,spot / hole,0.39717644453048706,spot / hole,1.23038
+transistor,test/good/000.png,good,shape / assembly,0.8918615579605103,good,1.1959
+transistor,test/good/001.png,good,shape / assembly,0.9552266001701355,good,1.38755
+transistor,test/good/002.png,good,shape / assembly,0.9693130850791931,good,1.24691
+transistor,test/good/003.png,good,shape / assembly,0.8851298093795776,good,1.22757
+transistor,test/good/004.png,good,shape / assembly,0.9892290830612183,good,1.21322
+transistor,test/good/005.png,good,shape / assembly,0.9599270820617676,good,1.19954
+transistor,test/good/006.png,good,shape / assembly,0.868323028087616,good,1.29619
+transistor,test/good/007.png,good,shape / assembly,0.5400219559669495,good,1.22789
+transistor,test/good/008.png,good,shape / assembly,0.9652568101882935,good,1.20309
+transistor,test/good/009.png,good,shape / assembly,0.5957349538803101,good,1.19409
+transistor,test/good/010.png,good,shape / assembly,0.9173794984817505,good,1.19852
+transistor,test/good/011.png,good,shape / assembly,0.52903151512146,good,1.22019
+transistor,test/good/012.png,good,shape / assembly,0.6860939264297485,good,1.23391
+transistor,test/good/013.png,good,shape / assembly,0.627879798412323,good,1.21381
+transistor,test/good/014.png,good,scratch / cut,0.533523678779602,scratch / cut,1.23267
+transistor,test/good/015.png,good,shape / assembly,0.7732519507408142,good,1.19672
+transistor,test/good/016.png,good,shape / assembly,0.9542021751403809,good,1.2153
+transistor,test/good/017.png,good,shape / assembly,0.9700142741203308,good,1.25884
+transistor,test/good/018.png,good,shape / assembly,0.9807676672935486,good,1.21009
+transistor,test/good/019.png,good,shape / assembly,0.9871295094490051,good,1.25752
+transistor,test/good/020.png,good,shape / assembly,0.9557417035102844,good,1.21842
+transistor,test/good/021.png,good,shape / assembly,0.8949762582778931,good,1.19744
+transistor,test/good/022.png,good,shape / assembly,0.9757577776908875,good,1.25466
+transistor,test/good/023.png,good,shape / assembly,0.7835044264793396,good,1.20988
+transistor,test/good/024.png,good,shape / assembly,0.9825214743614197,good,1.21154
+transistor,test/good/025.png,good,shape / assembly,0.8432760238647461,good,1.19165
+transistor,test/good/026.png,good,shape / assembly,0.9798039197921753,good,1.19857
+transistor,test/good/027.png,good,shape / assembly,0.5207020044326782,good,1.35088
+transistor,test/good/028.png,good,shape / assembly,0.9707338213920593,good,1.3253
+transistor,test/good/029.png,good,shape / assembly,0.940018355846405,good,1.21111
+transistor,test/good/030.png,good,shape / assembly,0.8836584091186523,good,1.21361
+transistor,test/good/031.png,good,shape / assembly,0.9593194723129272,good,1.21048
+transistor,test/good/032.png,good,shape / assembly,0.9770414233207703,good,1.215
+transistor,test/good/033.png,good,shape / assembly,0.9821809530258179,good,1.23181
+transistor,test/good/034.png,good,shape / assembly,0.971581757068634,good,1.21441
+transistor,test/good/035.png,good,shape / assembly,0.9688753485679626,good,1.21109
+transistor,test/good/036.png,good,shape / assembly,0.9656219482421875,good,1.21576
+transistor,test/good/037.png,good,shape / assembly,0.8340697288513184,shape / assembly,1.20095
+transistor,test/good/038.png,good,shape / assembly,0.929189145565033,good,1.20436
+transistor,test/good/039.png,good,shape / assembly,0.9688026309013367,good,1.20169
+transistor,test/good/040.png,good,shape / assembly,0.9230713844299316,good,1.20408
+transistor,test/good/041.png,good,shape / assembly,0.9865952730178833,good,1.21237
+transistor,test/good/042.png,good,shape / assembly,0.9491695761680603,good,1.21161
+transistor,test/good/043.png,good,shape / assembly,0.8968146443367004,good,1.2238
+transistor,test/good/044.png,good,shape / assembly,0.9436697363853455,good,1.21878
+transistor,test/good/045.png,good,shape / assembly,0.9810168147087097,good,1.20964
+transistor,test/good/046.png,good,shape / assembly,0.9791050553321838,good,1.22725
+transistor,test/good/047.png,good,shape / assembly,0.6288605332374573,good,1.20021
+transistor,test/good/048.png,good,shape / assembly,0.9301766157150269,good,1.23418
+transistor,test/good/049.png,good,shape / assembly,0.9139652848243713,good,1.20922
+transistor,test/good/050.png,good,shape / assembly,0.753730297088623,good,1.21699
+transistor,test/good/051.png,good,shape / assembly,0.8337152004241943,good,1.21438
+transistor,test/good/052.png,good,shape / assembly,0.974420964717865,good,1.28732
+transistor,test/good/053.png,good,shape / assembly,0.9497212767601013,good,1.24309
+transistor,test/good/054.png,good,shape / assembly,0.939822793006897,good,1.22379
+transistor,test/good/055.png,good,shape / assembly,0.9424759745597839,good,1.20995
+transistor,test/good/056.png,good,shape / assembly,0.536055862903595,good,1.25069
+transistor,test/good/057.png,good,shape / assembly,0.953187882900238,good,1.21584
+transistor,test/good/058.png,good,shape / assembly,0.956081211566925,good,1.22168
+transistor,test/good/059.png,good,shape / assembly,0.9680331945419312,good,1.19997
+transistor,test/misplaced/000.png,shape / assembly,shape / assembly,0.9619933366775513,shape / assembly,1.20231
+transistor,test/misplaced/001.png,shape / assembly,surface change,0.9383354187011719,surface change,1.21198
+transistor,test/misplaced/002.png,shape / assembly,shape / assembly,0.8786063194274902,good,1.22173
+transistor,test/misplaced/003.png,shape / assembly,shape / assembly,0.883171558380127,good,1.19968
+transistor,test/misplaced/004.png,shape / assembly,shape / assembly,0.8285143375396729,shape / assembly,1.20128
+transistor,test/misplaced/005.png,shape / assembly,surface change,0.6097567081451416,surface change,1.19762
+transistor,test/misplaced/006.png,shape / assembly,shape / assembly,0.9769395589828491,shape / assembly,1.22962
+transistor,test/misplaced/007.png,shape / assembly,surface change,0.7766640782356262,surface change,1.19999
+transistor,test/misplaced/008.png,shape / assembly,surface change,0.30617377161979675,surface change,1.20587
+transistor,test/misplaced/009.png,shape / assembly,shape / assembly,0.6904386878013611,shape / assembly,1.20038
+leather,test/color/000.png,surface change,scratch / cut,0.7991527915000916,scratch / cut,1.57722
+leather,test/color/001.png,surface change,scratch / cut,0.7667138576507568,scratch / cut,1.23265
+leather,test/color/002.png,surface change,scratch / cut,0.457710325717926,scratch / cut,1.23952
+leather,test/color/003.png,surface change,scratch / cut,0.7748817801475525,scratch / cut,1.1981
+leather,test/color/004.png,surface change,shape / assembly,0.6950034499168396,shape / assembly,1.23613
+leather,test/color/005.png,surface change,scratch / cut,0.7240487933158875,scratch / cut,1.23145
+leather,test/color/006.png,surface change,scratch / cut,0.5200511813163757,scratch / cut,1.33112
+leather,test/color/007.png,surface change,shape / assembly,0.5443726778030396,shape / assembly,1.21807
+leather,test/color/008.png,surface change,scratch / cut,0.8800635933876038,scratch / cut,1.25646
+leather,test/color/009.png,surface change,shape / assembly,0.681992769241333,shape / assembly,1.20585
+leather,test/color/010.png,surface change,scratch / cut,0.9215297698974609,scratch / cut,1.40353
+leather,test/color/011.png,surface change,scratch / cut,0.8616591691970825,scratch / cut,1.22364
+leather,test/color/012.png,surface change,shape / assembly,0.5850831270217896,shape / assembly,1.24181
+leather,test/color/013.png,surface change,shape / assembly,0.46060043573379517,shape / assembly,1.21541
+leather,test/color/014.png,surface change,scratch / cut,0.9221515655517578,scratch / cut,1.30714
+leather,test/color/015.png,surface change,scratch / cut,0.8983820080757141,scratch / cut,1.35688
+leather,test/color/016.png,surface change,shape / assembly,0.5814841389656067,shape / assembly,1.23956
+leather,test/color/017.png,surface change,scratch / cut,0.6030060648918152,scratch / cut,1.20921
+leather,test/color/018.png,surface change,scratch / cut,0.4492899477481842,scratch / cut,1.2238
+leather,test/cut/000.png,scratch / cut,scratch / cut,0.8806372880935669,scratch / cut,1.32284
+leather,test/cut/001.png,scratch / cut,scratch / cut,0.7309063076972961,scratch / cut,1.40113
+leather,test/cut/002.png,scratch / cut,shape / assembly,0.6077157258987427,shape / assembly,1.21635
+leather,test/cut/003.png,scratch / cut,scratch / cut,0.8816043138504028,scratch / cut,1.24226
+leather,test/cut/004.png,scratch / cut,scratch / cut,0.870707631111145,scratch / cut,1.22316
+leather,test/cut/005.png,scratch / cut,scratch / cut,0.8664385080337524,scratch / cut,1.35921
+leather,test/cut/006.png,scratch / cut,scratch / cut,0.723088264465332,scratch / cut,1.27229
+leather,test/cut/007.png,scratch / cut,scratch / cut,0.844406008720398,scratch / cut,1.23456
+leather,test/cut/008.png,scratch / cut,scratch / cut,0.8549086451530457,scratch / cut,1.20342
+leather,test/cut/009.png,scratch / cut,shape / assembly,0.46018552780151367,shape / assembly,1.2582
+leather,test/cut/010.png,scratch / cut,scratch / cut,0.7469373345375061,scratch / cut,1.23692
+leather,test/cut/011.png,scratch / cut,scratch / cut,0.518896222114563,scratch / cut,1.22585
+leather,test/cut/012.png,scratch / cut,scratch / cut,0.912199854850769,scratch / cut,1.20832
+leather,test/cut/013.png,scratch / cut,scratch / cut,0.8228358030319214,scratch / cut,1.25
+leather,test/cut/014.png,scratch / cut,scratch / cut,0.6804955005645752,scratch / cut,1.25911
+leather,test/cut/015.png,scratch / cut,scratch / cut,0.47071629762649536,scratch / cut,1.38184
+leather,test/cut/016.png,scratch / cut,scratch / cut,0.9048311114311218,scratch / cut,1.2368
+leather,test/cut/017.png,scratch / cut,scratch / cut,0.9003326296806335,scratch / cut,1.24595
+leather,test/cut/018.png,scratch / cut,scratch / cut,0.8740181922912598,scratch / cut,1.19944
+leather,test/fold/000.png,shape / assembly,scratch / cut,0.8399285078048706,scratch / cut,1.33113
+leather,test/fold/001.png,shape / assembly,scratch / cut,0.9061945080757141,scratch / cut,1.29462
+leather,test/fold/002.png,shape / assembly,scratch / cut,0.9077223539352417,scratch / cut,1.24749
+leather,test/fold/003.png,shape / assembly,scratch / cut,0.9044360518455505,scratch / cut,1.22541
+leather,test/fold/004.png,shape / assembly,scratch / cut,0.8906145691871643,scratch / cut,1.24851
+leather,test/fold/005.png,shape / assembly,scratch / cut,0.79764324426651,scratch / cut,1.3858
+leather,test/fold/006.png,shape / assembly,scratch / cut,0.8032934665679932,scratch / cut,1.25384
+leather,test/fold/007.png,shape / assembly,scratch / cut,0.8356418013572693,scratch / cut,1.20802
+leather,test/fold/008.png,shape / assembly,scratch / cut,0.8319582343101501,scratch / cut,1.24767
+leather,test/fold/009.png,shape / assembly,scratch / cut,0.8312979936599731,scratch / cut,1.19907
+leather,test/fold/010.png,shape / assembly,scratch / cut,0.8067139983177185,scratch / cut,1.50301
+leather,test/fold/011.png,shape / assembly,scratch / cut,0.8686968088150024,scratch / cut,1.25023
+leather,test/fold/012.png,shape / assembly,scratch / cut,0.8812877535820007,scratch / cut,1.23497
+leather,test/fold/013.png,shape / assembly,scratch / cut,0.6413258910179138,scratch / cut,1.19769
+leather,test/fold/014.png,shape / assembly,scratch / cut,0.8705424666404724,scratch / cut,1.30985
+leather,test/fold/015.png,shape / assembly,scratch / cut,0.9021164178848267,scratch / cut,1.3454
+leather,test/fold/016.png,shape / assembly,scratch / cut,0.8601830005645752,scratch / cut,1.24368
+leather,test/glue/000.png,spot / hole,scratch / cut,0.5994592308998108,scratch / cut,1.21649
+leather,test/glue/001.png,spot / hole,scratch / cut,0.9067972302436829,scratch / cut,1.25628
+leather,test/glue/002.png,spot / hole,scratch / cut,0.8253067135810852,scratch / cut,1.21066
+leather,test/glue/003.png,spot / hole,scratch / cut,0.7403583526611328,scratch / cut,1.24162
+leather,test/glue/004.png,spot / hole,shape / assembly,0.7038824558258057,shape / assembly,1.20828
+leather,test/glue/005.png,spot / hole,scratch / cut,0.5992392897605896,scratch / cut,1.25644
+leather,test/glue/006.png,spot / hole,scratch / cut,0.7727857828140259,scratch / cut,1.21085
+leather,test/glue/007.png,spot / hole,scratch / cut,0.8838537931442261,scratch / cut,1.39934
+leather,test/glue/008.png,spot / hole,scratch / cut,0.9022791385650635,scratch / cut,1.21051
+leather,test/glue/009.png,spot / hole,scratch / cut,0.5345520377159119,scratch / cut,1.25529
+leather,test/glue/010.png,spot / hole,shape / assembly,0.6091423034667969,shape / assembly,1.20927
+leather,test/glue/011.png,spot / hole,scratch / cut,0.8665784597396851,scratch / cut,1.22251
+leather,test/glue/012.png,spot / hole,scratch / cut,0.9083331227302551,scratch / cut,1.40861
+leather,test/glue/013.png,spot / hole,spot / hole,0.4915962815284729,spot / hole,1.25395
+leather,test/glue/014.png,spot / hole,scratch / cut,0.5687700510025024,scratch / cut,1.19423
+leather,test/glue/015.png,spot / hole,scratch / cut,0.5163034200668335,scratch / cut,1.21898
+leather,test/glue/016.png,spot / hole,scratch / cut,0.4285232424736023,scratch / cut,1.29386
+leather,test/glue/017.png,spot / hole,scratch / cut,0.5016422271728516,scratch / cut,1.38545
+leather,test/glue/018.png,spot / hole,scratch / cut,0.6607818007469177,scratch / cut,1.26151
+leather,test/good/000.png,good,shape / assembly,0.9984639883041382,good,1.33076
+leather,test/good/001.png,good,shape / assembly,0.9994558691978455,shape / assembly,1.21131
+leather,test/good/002.png,good,shape / assembly,0.7690324783325195,shape / assembly,1.38014
+leather,test/good/003.png,good,shape / assembly,0.9537016153335571,shape / assembly,1.36831
+leather,test/good/004.png,good,shape / assembly,0.999725878238678,good,1.25545
+leather,test/good/005.png,good,shape / assembly,0.9487066268920898,shape / assembly,1.20649
+leather,test/good/006.png,good,shape / assembly,0.9997346997261047,good,1.23
+leather,test/good/007.png,good,shape / assembly,0.9997757077217102,good,1.23395
+leather,test/good/008.png,good,shape / assembly,0.9997283816337585,shape / assembly,1.23303
+leather,test/good/009.png,good,shape / assembly,0.9994140863418579,good,1.20928
+leather,test/good/010.png,good,shape / assembly,0.9987534284591675,good,1.22911
+leather,test/good/011.png,good,shape / assembly,0.999679684638977,good,1.23196
+leather,test/good/012.png,good,shape / assembly,0.9991351962089539,shape / assembly,1.43123
+leather,test/good/013.png,good,shape / assembly,0.6142556667327881,shape / assembly,1.24024
+leather,test/good/014.png,good,shape / assembly,0.9994568228721619,good,1.26029
+leather,test/good/015.png,good,shape / assembly,0.9995217323303223,good,1.21192
+leather,test/good/016.png,good,shape / assembly,0.9993687272071838,good,1.33847
+leather,test/good/017.png,good,shape / assembly,0.9994592070579529,good,1.3136
+leather,test/good/018.png,good,shape / assembly,0.9993545413017273,good,1.24755
+leather,test/good/019.png,good,shape / assembly,0.9994431138038635,good,1.19915
+leather,test/good/020.png,good,shape / assembly,0.9664721488952637,shape / assembly,1.22941
+leather,test/good/021.png,good,shape / assembly,0.9994959831237793,good,1.41403
+leather,test/good/022.png,good,shape / assembly,0.9994412064552307,good,1.33
+leather,test/good/023.png,good,shape / assembly,0.9983983635902405,good,1.30352
+leather,test/good/024.png,good,shape / assembly,0.9994632601737976,good,1.2504
+leather,test/good/025.png,good,shape / assembly,0.999315619468689,good,1.24592
+leather,test/good/026.png,good,shape / assembly,0.9990133047103882,good,1.43368
+leather,test/good/027.png,good,shape / assembly,0.9993997812271118,good,1.26243
+leather,test/good/028.png,good,shape / assembly,0.998863935470581,good,1.2425
+leather,test/good/029.png,good,shape / assembly,0.980160117149353,shape / assembly,1.23904
+leather,test/good/030.png,good,shape / assembly,0.9989163875579834,good,1.22881
+leather,test/good/031.png,good,shape / assembly,0.9992092847824097,good,1.21876
+leather,test/poke/000.png,spot / hole,scratch / cut,0.9220820069313049,scratch / cut,1.24438
+leather,test/poke/001.png,spot / hole,scratch / cut,0.798793613910675,scratch / cut,1.19822
+leather,test/poke/002.png,spot / hole,scratch / cut,0.9064379334449768,scratch / cut,1.2442
+leather,test/poke/003.png,spot / hole,scratch / cut,0.8989057540893555,scratch / cut,1.34597
+leather,test/poke/004.png,spot / hole,scratch / cut,0.8949674963951111,scratch / cut,1.25774
+leather,test/poke/005.png,spot / hole,scratch / cut,0.9043565392494202,scratch / cut,1.19921
+leather,test/poke/006.png,spot / hole,scratch / cut,0.9182950854301453,scratch / cut,1.22771
+leather,test/poke/007.png,spot / hole,scratch / cut,0.7928872108459473,scratch / cut,1.21641
+leather,test/poke/008.png,spot / hole,scratch / cut,0.8374711275100708,scratch / cut,1.23409
+leather,test/poke/009.png,spot / hole,scratch / cut,0.8836187124252319,scratch / cut,1.23385
+leather,test/poke/010.png,spot / hole,scratch / cut,0.9246528744697571,scratch / cut,1.22727
+leather,test/poke/011.png,spot / hole,scratch / cut,0.9108754396438599,scratch / cut,1.20989
+leather,test/poke/012.png,spot / hole,scratch / cut,0.8836863040924072,scratch / cut,1.22096
+leather,test/poke/013.png,spot / hole,scratch / cut,0.9080129861831665,scratch / cut,1.2027
+leather,test/poke/014.png,spot / hole,scratch / cut,0.9104829430580139,scratch / cut,1.26753
+leather,test/poke/015.png,spot / hole,scratch / cut,0.9086652994155884,scratch / cut,1.23443
+leather,test/poke/016.png,spot / hole,scratch / cut,0.9012349247932434,scratch / cut,1.22298
+leather,test/poke/017.png,spot / hole,scratch / cut,0.9189921617507935,scratch / cut,1.19654
+hazelnut,test/crack/000.png,scratch / cut,scratch / cut,0.4760446846485138,scratch / cut,1.55677
+hazelnut,test/crack/001.png,scratch / cut,shape / assembly,0.7702427506446838,shape / assembly,1.23772
+hazelnut,test/crack/002.png,scratch / cut,shape / assembly,0.7502461075782776,shape / assembly,1.20115
+hazelnut,test/crack/003.png,scratch / cut,shape / assembly,0.8985608220100403,shape / assembly,1.2004
+hazelnut,test/crack/004.png,scratch / cut,shape / assembly,0.6285912990570068,shape / assembly,1.20525
+hazelnut,test/crack/005.png,scratch / cut,shape / assembly,0.7974748015403748,shape / assembly,1.25245
+hazelnut,test/crack/006.png,scratch / cut,shape / assembly,0.7789063453674316,shape / assembly,1.20284
+hazelnut,test/crack/007.png,scratch / cut,shape / assembly,0.8649011850357056,shape / assembly,1.2049
+hazelnut,test/crack/008.png,scratch / cut,shape / assembly,0.6805185079574585,shape / assembly,1.21643
+hazelnut,test/crack/009.png,scratch / cut,shape / assembly,0.9145556688308716,shape / assembly,1.20676
+hazelnut,test/crack/010.png,scratch / cut,shape / assembly,0.9778152108192444,shape / assembly,1.24103
+hazelnut,test/crack/011.png,scratch / cut,shape / assembly,0.7681398391723633,shape / assembly,1.25849
+hazelnut,test/crack/012.png,scratch / cut,shape / assembly,0.4471224248409271,shape / assembly,1.20818
+hazelnut,test/crack/013.png,scratch / cut,shape / assembly,0.54867023229599,shape / assembly,1.21366
+hazelnut,test/crack/014.png,scratch / cut,shape / assembly,0.7111318707466125,shape / assembly,1.26577
+hazelnut,test/crack/015.png,scratch / cut,shape / assembly,0.8792750835418701,shape / assembly,1.22624
+hazelnut,test/crack/016.png,scratch / cut,shape / assembly,0.8193356990814209,shape / assembly,1.21114
+hazelnut,test/crack/017.png,scratch / cut,shape / assembly,0.9732010960578918,shape / assembly,1.20356
+hazelnut,test/cut/000.png,scratch / cut,shape / assembly,0.5456579923629761,shape / assembly,1.21747
+hazelnut,test/cut/001.png,scratch / cut,shape / assembly,0.9809178113937378,shape / assembly,1.2151
+hazelnut,test/cut/002.png,scratch / cut,shape / assembly,0.6030994653701782,shape / assembly,1.20364
+hazelnut,test/cut/003.png,scratch / cut,shape / assembly,0.5835323929786682,shape / assembly,1.19923
+hazelnut,test/cut/004.png,scratch / cut,shape / assembly,0.6449417471885681,shape / assembly,1.1994
+hazelnut,test/cut/005.png,scratch / cut,scratch / cut,0.5109038352966309,scratch / cut,1.19702
+hazelnut,test/cut/006.png,scratch / cut,shape / assembly,0.9048445224761963,shape / assembly,1.20918
+hazelnut,test/cut/007.png,scratch / cut,scratch / cut,0.4776153266429901,scratch / cut,1.20882
+hazelnut,test/cut/008.png,scratch / cut,scratch / cut,0.500426173210144,scratch / cut,1.20341
+hazelnut,test/cut/009.png,scratch / cut,shape / assembly,0.8357900381088257,shape / assembly,1.19351
+hazelnut,test/cut/010.png,scratch / cut,scratch / cut,0.41423550248146057,scratch / cut,1.20455
+hazelnut,test/cut/011.png,scratch / cut,spot / hole,0.37845316529273987,spot / hole,1.20917
+hazelnut,test/cut/012.png,scratch / cut,scratch / cut,0.5227327942848206,scratch / cut,1.21453
+hazelnut,test/cut/013.png,scratch / cut,shape / assembly,0.4676201641559601,shape / assembly,1.20216
+hazelnut,test/cut/014.png,scratch / cut,shape / assembly,0.9421015381813049,shape / assembly,1.19653
+hazelnut,test/cut/015.png,scratch / cut,shape / assembly,0.720454752445221,shape / assembly,1.19658
+hazelnut,test/cut/016.png,scratch / cut,shape / assembly,0.7126993536949158,shape / assembly,1.20902
+hazelnut,test/good/000.png,good,shape / assembly,0.9927667379379272,good,1.20098
+hazelnut,test/good/001.png,good,shape / assembly,0.9066997170448303,shape / assembly,1.20477
+hazelnut,test/good/002.png,good,shape / assembly,0.9991023540496826,good,1.19948
+hazelnut,test/good/003.png,good,shape / assembly,0.9975050091743469,good,1.19993
+hazelnut,test/good/004.png,good,shape / assembly,0.9625765085220337,shape / assembly,1.2184
+hazelnut,test/good/005.png,good,shape / assembly,0.9796167612075806,shape / assembly,1.292
+hazelnut,test/good/006.png,good,shape / assembly,0.9997621178627014,good,1.21979
+hazelnut,test/good/007.png,good,shape / assembly,0.9481411576271057,shape / assembly,1.20459
+hazelnut,test/good/008.png,good,shape / assembly,0.9743314385414124,good,1.22787
+hazelnut,test/good/009.png,good,shape / assembly,0.9998002648353577,good,1.25021
+hazelnut,test/good/010.png,good,shape / assembly,0.9889957904815674,good,1.24436
+hazelnut,test/good/011.png,good,shape / assembly,0.7101413011550903,shape / assembly,1.20754
+hazelnut,test/good/012.png,good,shape / assembly,0.8291149735450745,good,1.21053
+hazelnut,test/good/013.png,good,shape / assembly,0.9964945912361145,good,1.20839
+hazelnut,test/good/014.png,good,shape / assembly,0.9959228038787842,good,1.22352
+hazelnut,test/good/015.png,good,shape / assembly,0.9993807077407837,good,1.20158
+hazelnut,test/good/016.png,good,shape / assembly,0.999474823474884,good,1.20423
+hazelnut,test/good/017.png,good,shape / assembly,0.5371993780136108,good,1.20407
+hazelnut,test/good/018.png,good,shape / assembly,0.9985798597335815,good,1.23128
+hazelnut,test/good/019.png,good,shape / assembly,0.9969731569290161,good,1.21793
+hazelnut,test/good/020.png,good,shape / assembly,0.9729252457618713,good,1.20275
+hazelnut,test/good/021.png,good,shape / assembly,0.9980435371398926,good,1.20922
+hazelnut,test/good/022.png,good,shape / assembly,0.9973032474517822,good,1.221
+hazelnut,test/good/023.png,good,shape / assembly,0.99898761510849,good,1.20771
+hazelnut,test/good/024.png,good,shape / assembly,0.9724555611610413,good,1.21115
+hazelnut,test/good/025.png,good,shape / assembly,0.9976711869239807,good,1.21282
+hazelnut,test/good/026.png,good,shape / assembly,0.9988577365875244,good,1.2021
+hazelnut,test/good/027.png,good,shape / assembly,0.9978908896446228,good,1.20457
+hazelnut,test/good/028.png,good,shape / assembly,0.9832907915115356,good,1.23789
+hazelnut,test/good/029.png,good,shape / assembly,0.9972214698791504,good,1.21176
+hazelnut,test/good/030.png,good,shape / assembly,0.9927661418914795,good,1.24755
+hazelnut,test/good/031.png,good,shape / assembly,0.9872658252716064,good,1.23228
+hazelnut,test/good/032.png,good,shape / assembly,0.9987529516220093,good,1.22254
+hazelnut,test/good/033.png,good,surface change,0.8765087127685547,good,1.21165
+hazelnut,test/good/034.png,good,shape / assembly,0.9916419982910156,good,1.23732
+hazelnut,test/good/035.png,good,shape / assembly,0.9988685846328735,good,1.26717
+hazelnut,test/good/036.png,good,shape / assembly,0.9619578123092651,good,1.20763
+hazelnut,test/good/037.png,good,shape / assembly,0.9993157386779785,good,1.20169
+hazelnut,test/good/038.png,good,shape / assembly,0.9982560276985168,good,1.21224
+hazelnut,test/good/039.png,good,shape / assembly,0.99704509973526,good,1.21796
+hazelnut,test/hole/000.png,spot / hole,scratch / cut,0.5040835738182068,scratch / cut,1.20115
+hazelnut,test/hole/001.png,spot / hole,scratch / cut,0.5796102285385132,scratch / cut,1.19909
+hazelnut,test/hole/002.png,spot / hole,scratch / cut,0.5760796666145325,scratch / cut,1.22117
+hazelnut,test/hole/003.png,spot / hole,scratch / cut,0.5756090879440308,scratch / cut,1.20217
+hazelnut,test/hole/004.png,spot / hole,scratch / cut,0.4839319586753845,scratch / cut,1.22532
+hazelnut,test/hole/005.png,spot / hole,scratch / cut,0.4723391830921173,scratch / cut,1.20014
+hazelnut,test/hole/006.png,spot / hole,scratch / cut,0.5718331933021545,scratch / cut,1.2045
+hazelnut,test/hole/007.png,spot / hole,scratch / cut,0.6286158561706543,scratch / cut,1.22278
+hazelnut,test/hole/008.png,spot / hole,scratch / cut,0.502898097038269,scratch / cut,1.20556
+hazelnut,test/hole/009.png,spot / hole,scratch / cut,0.5521798729896545,scratch / cut,1.22184
+hazelnut,test/hole/010.png,spot / hole,scratch / cut,0.49757328629493713,scratch / cut,1.197
+hazelnut,test/hole/011.png,spot / hole,scratch / cut,0.5711519718170166,scratch / cut,1.20505
+hazelnut,test/hole/012.png,spot / hole,scratch / cut,0.41288864612579346,scratch / cut,1.19914
+hazelnut,test/hole/013.png,spot / hole,shape / assembly,0.6749777793884277,shape / assembly,1.21651
+hazelnut,test/hole/014.png,spot / hole,shape / assembly,0.6213534474372864,shape / assembly,1.20187
+hazelnut,test/hole/015.png,spot / hole,scratch / cut,0.5692377686500549,scratch / cut,1.21543
+hazelnut,test/hole/016.png,spot / hole,shape / assembly,0.8114120364189148,shape / assembly,1.19838
+hazelnut,test/hole/017.png,spot / hole,scratch / cut,0.4364623725414276,scratch / cut,1.19696
+hazelnut,test/print/000.png,surface change,scratch / cut,0.4680364429950714,scratch / cut,1.19934
+hazelnut,test/print/001.png,surface change,scratch / cut,0.5401566624641418,scratch / cut,1.21427
+hazelnut,test/print/002.png,surface change,scratch / cut,0.6204920411109924,scratch / cut,1.24622
+hazelnut,test/print/003.png,surface change,scratch / cut,0.5014786124229431,scratch / cut,1.21635
+hazelnut,test/print/004.png,surface change,scratch / cut,0.5489169955253601,scratch / cut,1.21668
+hazelnut,test/print/005.png,surface change,shape / assembly,0.6880660057067871,shape / assembly,1.22724
+hazelnut,test/print/006.png,surface change,scratch / cut,0.5591214895248413,scratch / cut,1.26697
+hazelnut,test/print/007.png,surface change,scratch / cut,0.4624671936035156,scratch / cut,1.22782
+hazelnut,test/print/008.png,surface change,scratch / cut,0.6172943711280823,scratch / cut,1.2173
+hazelnut,test/print/009.png,surface change,shape / assembly,0.5299740433692932,shape / assembly,1.21071
+hazelnut,test/print/010.png,surface change,scratch / cut,0.4242994487285614,scratch / cut,1.22217
+hazelnut,test/print/011.png,surface change,shape / assembly,0.38264909386634827,shape / assembly,1.21608
+hazelnut,test/print/012.png,surface change,scratch / cut,0.451901912689209,scratch / cut,1.21314
+hazelnut,test/print/013.png,surface change,scratch / cut,0.5964742302894592,scratch / cut,1.20125
+hazelnut,test/print/014.png,surface change,scratch / cut,0.6091741323471069,scratch / cut,1.22139
+hazelnut,test/print/015.png,surface change,shape / assembly,0.9020594358444214,shape / assembly,1.20517
+hazelnut,test/print/016.png,surface change,scratch / cut,0.5418483018875122,scratch / cut,1.2045
+carpet,test/color/000.png,surface change,scratch / cut,0.46274086833000183,scratch / cut,1.70175
+carpet,test/color/001.png,surface change,scratch / cut,0.6727098226547241,scratch / cut,1.30188
+carpet,test/color/002.png,surface change,shape / assembly,0.5148208141326904,shape / assembly,1.27459
+carpet,test/color/003.png,surface change,shape / assembly,0.5046657919883728,shape / assembly,1.23574
+carpet,test/color/004.png,surface change,scratch / cut,0.8348424434661865,scratch / cut,1.24108
+carpet,test/color/005.png,surface change,scratch / cut,0.609133243560791,scratch / cut,1.23938
+carpet,test/color/006.png,surface change,shape / assembly,0.8031071424484253,shape / assembly,1.21885
+carpet,test/color/007.png,surface change,scratch / cut,0.5602310299873352,scratch / cut,1.2179
+carpet,test/color/008.png,surface change,surface change,0.39047983288764954,surface change,1.21569
+carpet,test/color/009.png,surface change,scratch / cut,0.6928292512893677,scratch / cut,1.20793
+carpet,test/color/010.png,surface change,scratch / cut,0.7383652925491333,scratch / cut,1.21544
+carpet,test/color/011.png,surface change,shape / assembly,0.5538069605827332,shape / assembly,1.21238
+carpet,test/color/012.png,surface change,scratch / cut,0.8031008839607239,scratch / cut,1.22631
+carpet,test/color/013.png,surface change,scratch / cut,0.8732962012290955,scratch / cut,1.20472
+carpet,test/color/014.png,surface change,shape / assembly,0.7019960880279541,shape / assembly,1.21329
+carpet,test/color/015.png,surface change,scratch / cut,0.4961240887641907,scratch / cut,1.19866
+carpet,test/color/016.png,surface change,shape / assembly,0.7140975594520569,shape / assembly,1.19741
+carpet,test/color/017.png,surface change,shape / assembly,0.6921294927597046,shape / assembly,1.20294
+carpet,test/color/018.png,surface change,shape / assembly,0.6185916662216187,shape / assembly,1.19641
+carpet,test/cut/000.png,scratch / cut,scratch / cut,0.7953776121139526,scratch / cut,1.206
+carpet,test/cut/001.png,scratch / cut,scratch / cut,0.818936824798584,scratch / cut,1.19931
+carpet,test/cut/002.png,scratch / cut,scratch / cut,0.8515567183494568,scratch / cut,1.20389
+carpet,test/cut/003.png,scratch / cut,scratch / cut,0.737804651260376,scratch / cut,1.21765
+carpet,test/cut/004.png,scratch / cut,scratch / cut,0.5726169347763062,scratch / cut,1.23587
+carpet,test/cut/005.png,scratch / cut,scratch / cut,0.8790623545646667,scratch / cut,1.2039
+carpet,test/cut/006.png,scratch / cut,scratch / cut,0.851806104183197,scratch / cut,1.21377
+carpet,test/cut/007.png,scratch / cut,scratch / cut,0.7077921628952026,scratch / cut,1.20684
+carpet,test/cut/008.png,scratch / cut,shape / assembly,0.6200007200241089,shape / assembly,1.2377
+carpet,test/cut/009.png,scratch / cut,scratch / cut,0.8563951253890991,scratch / cut,1.20739
+carpet,test/cut/010.png,scratch / cut,shape / assembly,0.4628007113933563,shape / assembly,1.20914
+carpet,test/cut/011.png,scratch / cut,scratch / cut,0.8129642605781555,scratch / cut,1.20919
+carpet,test/cut/012.png,scratch / cut,scratch / cut,0.5034257769584656,scratch / cut,1.2077
+carpet,test/cut/013.png,scratch / cut,scratch / cut,0.8569051027297974,scratch / cut,1.20662
+carpet,test/cut/014.png,scratch / cut,scratch / cut,0.7879984974861145,scratch / cut,1.2011
+carpet,test/cut/015.png,scratch / cut,scratch / cut,0.7300995588302612,scratch / cut,1.21879
+carpet,test/cut/016.png,scratch / cut,scratch / cut,0.6531840562820435,scratch / cut,1.20447
+carpet,test/good/000.png,good,shape / assembly,0.9960197806358337,good,1.19524
+carpet,test/good/001.png,good,shape / assembly,0.9953073859214783,good,1.20182
+carpet,test/good/002.png,good,shape / assembly,0.9960452914237976,shape / assembly,1.19901
+carpet,test/good/003.png,good,shape / assembly,0.9480270743370056,shape / assembly,1.21926
+carpet,test/good/004.png,good,shape / assembly,0.9953849911689758,shape / assembly,1.20907
+carpet,test/good/005.png,good,shape / assembly,0.9756339192390442,shape / assembly,1.19912
+carpet,test/good/006.png,good,shape / assembly,0.8027186989784241,shape / assembly,1.20421
+carpet,test/good/007.png,good,shape / assembly,0.9872635006904602,shape / assembly,1.20379
+carpet,test/good/008.png,good,shape / assembly,0.7854717373847961,shape / assembly,1.19841
+carpet,test/good/009.png,good,shape / assembly,0.9783592820167542,shape / assembly,1.19694
+carpet,test/good/010.png,good,shape / assembly,0.9985631108283997,good,1.20245
+carpet,test/good/011.png,good,shape / assembly,0.9562572240829468,good,1.2155
+carpet,test/good/012.png,good,shape / assembly,0.9247815012931824,shape / assembly,1.22898
+carpet,test/good/013.png,good,shape / assembly,0.8703352808952332,shape / assembly,1.21621
+carpet,test/good/014.png,good,shape / assembly,0.8758558034896851,shape / assembly,1.26801
+carpet,test/good/015.png,good,shape / assembly,0.9833764433860779,shape / assembly,1.19906
+carpet,test/good/016.png,good,shape / assembly,0.7178223729133606,shape / assembly,1.24483
+carpet,test/good/017.png,good,shape / assembly,0.9903620481491089,good,1.20992
+carpet,test/good/018.png,good,shape / assembly,0.967333972454071,good,1.20866
+carpet,test/good/019.png,good,shape / assembly,0.6707251071929932,shape / assembly,1.21563
+carpet,test/good/020.png,good,shape / assembly,0.9523912668228149,good,1.26368
+carpet,test/good/021.png,good,shape / assembly,0.9918827414512634,good,1.22248
+carpet,test/good/022.png,good,shape / assembly,0.4977012872695923,shape / assembly,1.20745
+carpet,test/good/023.png,good,shape / assembly,0.6653174161911011,shape / assembly,1.22959
+carpet,test/good/024.png,good,shape / assembly,0.9018266201019287,shape / assembly,1.20841
+carpet,test/good/025.png,good,shape / assembly,0.8330439329147339,shape / assembly,1.21332
+carpet,test/good/026.png,good,shape / assembly,0.822609007358551,shape / assembly,1.20795
+carpet,test/good/027.png,good,shape / assembly,0.9957727789878845,good,1.19923
+carpet,test/hole/000.png,spot / hole,shape / assembly,0.6297621726989746,shape / assembly,1.21458
+carpet,test/hole/001.png,spot / hole,shape / assembly,0.7486283183097839,shape / assembly,1.2034
+carpet,test/hole/002.png,spot / hole,scratch / cut,0.787120521068573,scratch / cut,1.2049
+carpet,test/hole/003.png,spot / hole,shape / assembly,0.5244516134262085,shape / assembly,1.20023
+carpet,test/hole/004.png,spot / hole,scratch / cut,0.594357967376709,scratch / cut,1.19729
+carpet,test/hole/005.png,spot / hole,scratch / cut,0.8580322265625,scratch / cut,1.2076
+carpet,test/hole/006.png,spot / hole,scratch / cut,0.854066014289856,scratch / cut,1.20353
+carpet,test/hole/007.png,spot / hole,scratch / cut,0.6508252024650574,scratch / cut,1.22855
+carpet,test/hole/008.png,spot / hole,scratch / cut,0.6016079187393188,scratch / cut,1.2231
+carpet,test/hole/009.png,spot / hole,scratch / cut,0.8369626402854919,scratch / cut,1.22517
+carpet,test/hole/010.png,spot / hole,scratch / cut,0.8685212135314941,scratch / cut,1.22961
+carpet,test/hole/011.png,spot / hole,scratch / cut,0.8717527389526367,scratch / cut,1.24023
+carpet,test/hole/012.png,spot / hole,shape / assembly,0.4762974679470062,shape / assembly,1.2993
+carpet,test/hole/013.png,spot / hole,scratch / cut,0.864380419254303,scratch / cut,1.26655
+carpet,test/hole/014.png,spot / hole,scratch / cut,0.7151877284049988,scratch / cut,1.22887
+carpet,test/hole/015.png,spot / hole,scratch / cut,0.8793386816978455,scratch / cut,1.22583
+carpet,test/hole/016.png,spot / hole,scratch / cut,0.6542654633522034,scratch / cut,1.24815
+carpet,test/metal_contamination/000.png,spot / hole,shape / assembly,0.9889820218086243,good,1.22386
+carpet,test/metal_contamination/001.png,spot / hole,shape / assembly,0.8026350140571594,shape / assembly,1.21881
+carpet,test/metal_contamination/002.png,spot / hole,scratch / cut,0.6088786125183105,scratch / cut,1.20547
+carpet,test/metal_contamination/003.png,spot / hole,scratch / cut,0.754826009273529,scratch / cut,1.22741
+carpet,test/metal_contamination/004.png,spot / hole,scratch / cut,0.8259156346321106,scratch / cut,1.20303
+carpet,test/metal_contamination/005.png,spot / hole,scratch / cut,0.7033137083053589,scratch / cut,1.21072
+carpet,test/metal_contamination/006.png,spot / hole,scratch / cut,0.8962008953094482,scratch / cut,1.20249
+carpet,test/metal_contamination/007.png,spot / hole,scratch / cut,0.7752490043640137,scratch / cut,1.19683
+carpet,test/metal_contamination/008.png,spot / hole,scratch / cut,0.8391319513320923,scratch / cut,1.20314
+carpet,test/metal_contamination/009.png,spot / hole,scratch / cut,0.7330911159515381,scratch / cut,1.20416
+carpet,test/metal_contamination/010.png,spot / hole,scratch / cut,0.7405323386192322,scratch / cut,1.22772
+carpet,test/metal_contamination/011.png,spot / hole,shape / assembly,0.5382658839225769,shape / assembly,1.20231
+carpet,test/metal_contamination/012.png,spot / hole,scratch / cut,0.8561437129974365,scratch / cut,1.20514
+carpet,test/metal_contamination/013.png,spot / hole,scratch / cut,0.8735213279724121,scratch / cut,1.19736
+carpet,test/metal_contamination/014.png,spot / hole,shape / assembly,0.5992821455001831,shape / assembly,1.20697
+carpet,test/metal_contamination/015.png,spot / hole,scratch / cut,0.46820342540740967,scratch / cut,1.1947
+carpet,test/metal_contamination/016.png,spot / hole,shape / assembly,0.5249485373497009,shape / assembly,1.19958
+carpet,test/thread/000.png,shape / assembly,scratch / cut,0.8612857460975647,scratch / cut,1.1967
+carpet,test/thread/001.png,shape / assembly,shape / assembly,0.7614997625350952,shape / assembly,1.20086
+carpet,test/thread/002.png,shape / assembly,shape / assembly,0.5860029458999634,shape / assembly,1.20413
+carpet,test/thread/003.png,shape / assembly,scratch / cut,0.7146586775779724,scratch / cut,1.19443
+carpet,test/thread/004.png,shape / assembly,scratch / cut,0.46125710010528564,scratch / cut,1.20661
+carpet,test/thread/005.png,shape / assembly,scratch / cut,0.7860994338989258,scratch / cut,1.23794
+carpet,test/thread/006.png,shape / assembly,scratch / cut,0.7545192837715149,scratch / cut,1.22516
+carpet,test/thread/007.png,shape / assembly,scratch / cut,0.5730264186859131,scratch / cut,1.20092
+carpet,test/thread/008.png,shape / assembly,scratch / cut,0.7707604169845581,scratch / cut,1.20308
+carpet,test/thread/009.png,shape / assembly,shape / assembly,0.9669559597969055,shape / assembly,1.21577
+carpet,test/thread/010.png,shape / assembly,scratch / cut,0.8175403475761414,scratch / cut,1.20798
+carpet,test/thread/011.png,shape / assembly,shape / assembly,0.5512403249740601,shape / assembly,1.20547
+carpet,test/thread/012.png,shape / assembly,scratch / cut,0.7524181604385376,scratch / cut,1.19827
+carpet,test/thread/013.png,shape / assembly,scratch / cut,0.7996731996536255,scratch / cut,1.20058
+carpet,test/thread/014.png,shape / assembly,shape / assembly,0.6825677156448364,shape / assembly,1.20313
+carpet,test/thread/015.png,shape / assembly,shape / assembly,0.8454651236534119,shape / assembly,1.21103
+carpet,test/thread/016.png,shape / assembly,scratch / cut,0.7802717089653015,scratch / cut,1.19939
+carpet,test/thread/017.png,shape / assembly,scratch / cut,0.7298632264137268,scratch / cut,1.20059
+carpet,test/thread/018.png,shape / assembly,shape / assembly,0.8442994952201843,shape / assembly,1.20463
+wood,test/color/000.png,surface change,scratch / cut,0.9401550889015198,scratch / cut,1.58353
+wood,test/color/001.png,surface change,scratch / cut,0.6397070288658142,scratch / cut,1.27838
+wood,test/color/002.png,surface change,scratch / cut,0.9392179250717163,scratch / cut,1.22858
+wood,test/color/003.png,surface change,scratch / cut,0.7853289246559143,scratch / cut,1.21237
+wood,test/color/004.png,surface change,scratch / cut,0.9242348670959473,scratch / cut,1.22014
+wood,test/color/005.png,surface change,scratch / cut,0.9334086775779724,scratch / cut,1.22775
+wood,test/color/006.png,surface change,shape / assembly,0.5427718758583069,shape / assembly,1.21276
+wood,test/color/007.png,surface change,scratch / cut,0.9388232231140137,scratch / cut,1.19845
+wood,test/combined/000.png,unmapped,shape / assembly,0.5520634651184082,shape / assembly,1.20369
+wood,test/combined/001.png,unmapped,scratch / cut,0.8402263522148132,scratch / cut,1.23869
+wood,test/combined/002.png,unmapped,shape / assembly,0.7363868355751038,shape / assembly,1.22151
+wood,test/combined/003.png,unmapped,scratch / cut,0.6685220003128052,scratch / cut,1.19961
+wood,test/combined/004.png,unmapped,scratch / cut,0.80472731590271,scratch / cut,1.19487
+wood,test/combined/005.png,unmapped,scratch / cut,0.6170008778572083,scratch / cut,1.20375
+wood,test/combined/006.png,unmapped,shape / assembly,0.6684194803237915,shape / assembly,1.22506
+wood,test/combined/007.png,unmapped,scratch / cut,0.9127179384231567,scratch / cut,1.19224
+wood,test/combined/008.png,unmapped,scratch / cut,0.7289323806762695,scratch / cut,1.19332
+wood,test/combined/009.png,unmapped,scratch / cut,0.89178866147995,scratch / cut,1.20577
+wood,test/combined/010.png,unmapped,scratch / cut,0.8494830131530762,scratch / cut,1.19717
+wood,test/good/000.png,good,shape / assembly,0.9882180094718933,good,1.22643
+wood,test/good/001.png,good,shape / assembly,0.9994968175888062,good,1.21093
+wood,test/good/002.png,good,shape / assembly,0.9842727184295654,good,1.19582
+wood,test/good/003.png,good,shape / assembly,0.999407172203064,good,1.20066
+wood,test/good/004.png,good,shape / assembly,0.9994282126426697,good,1.22548
+wood,test/good/005.png,good,shape / assembly,0.9992120265960693,good,1.25231
+wood,test/good/006.png,good,shape / assembly,0.9996059536933899,good,1.20795
+wood,test/good/007.png,good,shape / assembly,0.9902365803718567,shape / assembly,1.20002
+wood,test/good/008.png,good,shape / assembly,0.9587963223457336,shape / assembly,1.21372
+wood,test/good/009.png,good,scratch / cut,0.5231977701187134,scratch / cut,1.23248
+wood,test/good/010.png,good,shape / assembly,0.9981479644775391,good,1.20124
+wood,test/good/011.png,good,shape / assembly,0.9985730648040771,good,1.19807
+wood,test/good/012.png,good,shape / assembly,0.9971156120300293,good,1.20687
+wood,test/good/013.png,good,shape / assembly,0.9991326928138733,good,1.22229
+wood,test/good/014.png,good,shape / assembly,0.9981963038444519,shape / assembly,1.21071
+wood,test/good/015.png,good,shape / assembly,0.9989894032478333,shape / assembly,1.21728
+wood,test/good/016.png,good,shape / assembly,0.9985047578811646,shape / assembly,1.19565
+wood,test/good/017.png,good,shape / assembly,0.9978869557380676,shape / assembly,1.21584
+wood,test/good/018.png,good,shape / assembly,0.998877227306366,shape / assembly,1.19819
+wood,test/hole/000.png,spot / hole,scratch / cut,0.9430847764015198,scratch / cut,1.20699
+wood,test/hole/001.png,spot / hole,scratch / cut,0.9071292877197266,scratch / cut,1.20866
+wood,test/hole/002.png,spot / hole,shape / assembly,0.9008907079696655,shape / assembly,1.21286
+wood,test/hole/003.png,spot / hole,scratch / cut,0.9123045206069946,scratch / cut,1.19887
+wood,test/hole/004.png,spot / hole,shape / assembly,0.7781931757926941,shape / assembly,1.19218
+wood,test/hole/005.png,spot / hole,shape / assembly,0.9816639423370361,shape / assembly,1.21766
+wood,test/hole/006.png,spot / hole,shape / assembly,0.9262188076972961,shape / assembly,1.22366
+wood,test/hole/007.png,spot / hole,scratch / cut,0.6528028249740601,scratch / cut,1.20292
+wood,test/hole/008.png,spot / hole,scratch / cut,0.933394193649292,scratch / cut,1.19971
+wood,test/hole/009.png,spot / hole,scratch / cut,0.8741894364356995,scratch / cut,1.21756
+wood,test/liquid/000.png,spot / hole,scratch / cut,0.6647291779518127,scratch / cut,1.27811
+wood,test/liquid/001.png,spot / hole,scratch / cut,0.6706714034080505,scratch / cut,1.22248
+wood,test/liquid/002.png,spot / hole,scratch / cut,0.6015194058418274,scratch / cut,1.19788
+wood,test/liquid/003.png,spot / hole,scratch / cut,0.8679027557373047,scratch / cut,1.21128
+wood,test/liquid/004.png,spot / hole,scratch / cut,0.7980501055717468,scratch / cut,1.23648
+wood,test/liquid/005.png,spot / hole,scratch / cut,0.9143008589744568,scratch / cut,1.21193
+wood,test/liquid/006.png,spot / hole,scratch / cut,0.49283409118652344,scratch / cut,1.2253
+wood,test/liquid/007.png,spot / hole,shape / assembly,0.61784428358078,shape / assembly,1.20454
+wood,test/liquid/008.png,spot / hole,scratch / cut,0.8462081551551819,scratch / cut,1.21014
+wood,test/liquid/009.png,spot / hole,scratch / cut,0.9401639103889465,scratch / cut,1.2078
+wood,test/scratch/000.png,scratch / cut,shape / assembly,0.5621638298034668,shape / assembly,1.21416
+wood,test/scratch/001.png,scratch / cut,shape / assembly,0.9940299987792969,shape / assembly,1.22236
+wood,test/scratch/002.png,scratch / cut,shape / assembly,0.5451588034629822,shape / assembly,1.19451
+wood,test/scratch/003.png,scratch / cut,scratch / cut,0.8297635912895203,scratch / cut,1.19235
+wood,test/scratch/004.png,scratch / cut,shape / assembly,0.8210716843605042,shape / assembly,1.21738
+wood,test/scratch/005.png,scratch / cut,scratch / cut,0.7540251016616821,scratch / cut,1.21902
+wood,test/scratch/006.png,scratch / cut,shape / assembly,0.9840356707572937,shape / assembly,1.22469
+wood,test/scratch/007.png,scratch / cut,shape / assembly,0.7695052027702332,shape / assembly,1.21018
+wood,test/scratch/008.png,scratch / cut,scratch / cut,0.7083926796913147,scratch / cut,1.21085
+wood,test/scratch/009.png,scratch / cut,scratch / cut,0.7409750819206238,scratch / cut,1.20534
+wood,test/scratch/010.png,scratch / cut,scratch / cut,0.5138371586799622,scratch / cut,1.21457
+wood,test/scratch/011.png,scratch / cut,scratch / cut,0.8511242270469666,scratch / cut,1.20089
+wood,test/scratch/012.png,scratch / cut,shape / assembly,0.9414520263671875,shape / assembly,1.21132
+wood,test/scratch/013.png,scratch / cut,shape / assembly,0.7938893437385559,shape / assembly,1.20405
+wood,test/scratch/014.png,scratch / cut,shape / assembly,0.7489432096481323,shape / assembly,1.22917
+wood,test/scratch/015.png,scratch / cut,shape / assembly,0.9089255928993225,shape / assembly,1.21303
+wood,test/scratch/016.png,scratch / cut,shape / assembly,0.9239386320114136,shape / assembly,1.21165
+wood,test/scratch/017.png,scratch / cut,scratch / cut,0.5680866241455078,scratch / cut,1.19202
+wood,test/scratch/018.png,scratch / cut,scratch / cut,0.8186942934989929,scratch / cut,1.22367
+wood,test/scratch/019.png,scratch / cut,shape / assembly,0.6349995136260986,shape / assembly,1.20024
+wood,test/scratch/020.png,scratch / cut,shape / assembly,0.6476978659629822,shape / assembly,1.26888
+zipper,test/broken_teeth/000.png,shape / assembly,shape / assembly,0.9997990727424622,shape / assembly,1.54709
+zipper,test/broken_teeth/001.png,shape / assembly,shape / assembly,0.7964947819709778,shape / assembly,1.28819
+zipper,test/broken_teeth/002.png,shape / assembly,shape / assembly,0.9998530149459839,good,1.25048
+zipper,test/broken_teeth/003.png,shape / assembly,shape / assembly,0.6490916609764099,shape / assembly,1.22294
+zipper,test/broken_teeth/004.png,shape / assembly,shape / assembly,0.8105282187461853,shape / assembly,1.21175
+zipper,test/broken_teeth/005.png,shape / assembly,shape / assembly,0.9367318749427795,shape / assembly,1.22422
+zipper,test/broken_teeth/006.png,shape / assembly,shape / assembly,0.7658459544181824,shape / assembly,1.24739
+zipper,test/broken_teeth/007.png,shape / assembly,shape / assembly,0.6336272954940796,shape / assembly,1.22086
+zipper,test/broken_teeth/008.png,shape / assembly,shape / assembly,0.9307172894477844,shape / assembly,1.22454
+zipper,test/broken_teeth/009.png,shape / assembly,shape / assembly,0.9998631477355957,shape / assembly,1.23587
+zipper,test/broken_teeth/010.png,shape / assembly,shape / assembly,0.8699889779090881,shape / assembly,1.23213
+zipper,test/broken_teeth/011.png,shape / assembly,shape / assembly,0.7328090667724609,shape / assembly,1.27976
+zipper,test/broken_teeth/012.png,shape / assembly,shape / assembly,0.9427836537361145,shape / assembly,1.26794
+zipper,test/broken_teeth/013.png,shape / assembly,shape / assembly,0.8428578972816467,shape / assembly,1.20976
+zipper,test/broken_teeth/014.png,shape / assembly,shape / assembly,0.9713441729545593,shape / assembly,1.20448
+zipper,test/broken_teeth/015.png,shape / assembly,shape / assembly,0.9969504475593567,shape / assembly,1.22235
+zipper,test/broken_teeth/016.png,shape / assembly,shape / assembly,0.9998340606689453,good,1.20351
+zipper,test/broken_teeth/017.png,shape / assembly,shape / assembly,0.5094073414802551,shape / assembly,1.20005
+zipper,test/broken_teeth/018.png,shape / assembly,shape / assembly,0.6466879844665527,shape / assembly,1.20838
+zipper,test/combined/000.png,unmapped,shape / assembly,0.8300079107284546,shape / assembly,1.20031
+zipper,test/combined/001.png,unmapped,shape / assembly,0.9768675565719604,shape / assembly,1.20735
+zipper,test/combined/002.png,unmapped,shape / assembly,0.9957460761070251,shape / assembly,1.19777
+zipper,test/combined/003.png,unmapped,shape / assembly,0.6037051677703857,shape / assembly,1.19207
+zipper,test/combined/004.png,unmapped,shape / assembly,0.8583453893661499,shape / assembly,1.19764
+zipper,test/combined/005.png,unmapped,shape / assembly,0.6887910962104797,shape / assembly,1.19749
+zipper,test/combined/006.png,unmapped,scratch / cut,0.448930561542511,scratch / cut,1.19716
+zipper,test/combined/007.png,unmapped,shape / assembly,0.9822098016738892,shape / assembly,1.22224
+zipper,test/combined/008.png,unmapped,shape / assembly,0.948160707950592,shape / assembly,1.20215
+zipper,test/combined/009.png,unmapped,shape / assembly,0.7999630570411682,shape / assembly,1.19059
+zipper,test/combined/010.png,unmapped,shape / assembly,0.489841490983963,shape / assembly,1.19967
+zipper,test/combined/011.png,unmapped,shape / assembly,0.5215494632720947,shape / assembly,1.20365
+zipper,test/combined/012.png,unmapped,shape / assembly,0.69171142578125,shape / assembly,1.21213
+zipper,test/combined/013.png,unmapped,shape / assembly,0.6578801274299622,shape / assembly,1.21347
+zipper,test/combined/014.png,unmapped,shape / assembly,0.9874172210693359,shape / assembly,1.1924
+zipper,test/combined/015.png,unmapped,shape / assembly,0.5495078563690186,shape / assembly,1.20626
+zipper,test/fabric_border/000.png,shape / assembly,scratch / cut,0.4817994236946106,scratch / cut,1.20625
+zipper,test/fabric_border/001.png,shape / assembly,scratch / cut,0.4089503884315491,scratch / cut,1.21884
+zipper,test/fabric_border/002.png,shape / assembly,shape / assembly,0.8466648459434509,shape / assembly,1.20042
+zipper,test/fabric_border/003.png,shape / assembly,scratch / cut,0.5775551199913025,scratch / cut,1.19547
+zipper,test/fabric_border/004.png,shape / assembly,shape / assembly,0.5704218745231628,shape / assembly,1.19596
+zipper,test/fabric_border/005.png,shape / assembly,spot / hole,0.4743908643722534,spot / hole,1.2045
+zipper,test/fabric_border/006.png,shape / assembly,shape / assembly,0.542122483253479,shape / assembly,1.37078
+zipper,test/fabric_border/007.png,shape / assembly,shape / assembly,0.5762181282043457,shape / assembly,1.23993
+zipper,test/fabric_border/008.png,shape / assembly,shape / assembly,0.6237680315971375,shape / assembly,1.20605
+zipper,test/fabric_border/009.png,shape / assembly,shape / assembly,0.47604912519454956,shape / assembly,1.22789
+zipper,test/fabric_border/010.png,shape / assembly,scratch / cut,0.5007070302963257,scratch / cut,1.26301
+zipper,test/fabric_border/011.png,shape / assembly,shape / assembly,0.6762256622314453,shape / assembly,1.23222
+zipper,test/fabric_border/012.png,shape / assembly,shape / assembly,0.6723334789276123,shape / assembly,1.22168
+zipper,test/fabric_border/013.png,shape / assembly,shape / assembly,0.4772989749908447,shape / assembly,1.20291
+zipper,test/fabric_border/014.png,shape / assembly,shape / assembly,0.5894783735275269,shape / assembly,1.20385
+zipper,test/fabric_border/015.png,shape / assembly,shape / assembly,0.575883150100708,shape / assembly,1.24713
+zipper,test/fabric_border/016.png,shape / assembly,shape / assembly,0.46383580565452576,shape / assembly,1.20721
+zipper,test/fabric_interior/000.png,surface change,shape / assembly,0.9175581336021423,shape / assembly,1.20291
+zipper,test/fabric_interior/001.png,surface change,shape / assembly,0.7566758990287781,shape / assembly,1.20307
+zipper,test/fabric_interior/002.png,surface change,shape / assembly,0.95418381690979,shape / assembly,1.19463
+zipper,test/fabric_interior/003.png,surface change,shape / assembly,0.7681501507759094,shape / assembly,1.23057
+zipper,test/fabric_interior/004.png,surface change,shape / assembly,0.6553955078125,shape / assembly,1.22575
+zipper,test/fabric_interior/005.png,surface change,shape / assembly,0.9720776081085205,shape / assembly,1.20112
+zipper,test/fabric_interior/006.png,surface change,shape / assembly,0.6993464231491089,shape / assembly,1.22983
+zipper,test/fabric_interior/007.png,surface change,shape / assembly,0.9998915195465088,good,1.22301
+zipper,test/fabric_interior/008.png,surface change,shape / assembly,0.704833984375,shape / assembly,1.20543
+zipper,test/fabric_interior/009.png,surface change,shape / assembly,0.9165102243423462,shape / assembly,1.21996
+zipper,test/fabric_interior/010.png,surface change,shape / assembly,0.7693593502044678,shape / assembly,1.20804
+zipper,test/fabric_interior/011.png,surface change,shape / assembly,0.7582505941390991,shape / assembly,1.19598
+zipper,test/fabric_interior/012.png,surface change,shape / assembly,0.9628141522407532,shape / assembly,1.20722
+zipper,test/fabric_interior/013.png,surface change,shape / assembly,0.882636308670044,shape / assembly,1.24864
+zipper,test/fabric_interior/014.png,surface change,shape / assembly,0.6700170636177063,shape / assembly,1.29631
+zipper,test/fabric_interior/015.png,surface change,shape / assembly,0.9503505825996399,shape / assembly,1.22997
+zipper,test/good/000.png,good,shape / assembly,0.9998012185096741,good,1.23401
+zipper,test/good/001.png,good,shape / assembly,0.9997716546058655,good,1.26371
+zipper,test/good/002.png,good,shape / assembly,0.999811589717865,good,1.236
+zipper,test/good/003.png,good,shape / assembly,0.9968523383140564,shape / assembly,1.20106
+zipper,test/good/004.png,good,shape / assembly,0.9999072551727295,good,1.20079
+zipper,test/good/005.png,good,shape / assembly,0.9988147020339966,good,1.21606
+zipper,test/good/006.png,good,shape / assembly,0.9994184970855713,good,1.21463
+zipper,test/good/007.png,good,shape / assembly,0.9969214797019958,good,1.23001
+zipper,test/good/008.png,good,shape / assembly,0.9998756647109985,good,1.2254
+zipper,test/good/009.png,good,shape / assembly,0.9979579448699951,good,1.20115
+zipper,test/good/010.png,good,shape / assembly,0.9998878240585327,good,1.19888
+zipper,test/good/011.png,good,shape / assembly,0.999935507774353,good,1.20564
+zipper,test/good/012.png,good,shape / assembly,0.9988191723823547,good,1.2395
+zipper,test/good/013.png,good,shape / assembly,0.9992967844009399,good,1.21517
+zipper,test/good/014.png,good,shape / assembly,0.9998540878295898,good,1.19518
+zipper,test/good/015.png,good,shape / assembly,0.9997442364692688,good,1.19479
+zipper,test/good/016.png,good,shape / assembly,0.9998579025268555,good,1.19462
+zipper,test/good/017.png,good,shape / assembly,0.9963372945785522,good,1.24952
+zipper,test/good/018.png,good,shape / assembly,0.9995848536491394,good,1.23259
+zipper,test/good/019.png,good,shape / assembly,0.9930505752563477,good,1.20913
+zipper,test/good/020.png,good,shape / assembly,0.9998942613601685,good,1.19742
+zipper,test/good/021.png,good,shape / assembly,0.7326892614364624,shape / assembly,1.19804
+zipper,test/good/022.png,good,shape / assembly,0.8125000596046448,shape / assembly,1.2585
+zipper,test/good/023.png,good,shape / assembly,0.9997817873954773,good,1.31309
+zipper,test/good/024.png,good,shape / assembly,0.9994426369667053,good,1.22766
+zipper,test/good/025.png,good,shape / assembly,0.9988013505935669,good,1.22673
+zipper,test/good/026.png,good,shape / assembly,0.999483585357666,good,1.23669
+zipper,test/good/027.png,good,shape / assembly,0.9961483478546143,shape / assembly,1.28027
+zipper,test/good/028.png,good,shape / assembly,0.9999215602874756,good,1.20413
+zipper,test/good/029.png,good,shape / assembly,0.9994049072265625,good,1.20997
+zipper,test/good/030.png,good,shape / assembly,0.9993046522140503,good,1.19382
+zipper,test/good/031.png,good,shape / assembly,0.9998466968536377,good,1.27222
+zipper,test/rough/000.png,surface change,shape / assembly,0.8794912099838257,shape / assembly,1.20479
+zipper,test/rough/001.png,surface change,shape / assembly,0.6714106202125549,shape / assembly,1.24973
+zipper,test/rough/002.png,surface change,shape / assembly,0.9817148447036743,shape / assembly,1.22152
+zipper,test/rough/003.png,surface change,shape / assembly,0.7772855162620544,shape / assembly,1.22267
+zipper,test/rough/004.png,surface change,shape / assembly,0.892241358757019,shape / assembly,1.19601
+zipper,test/rough/005.png,surface change,shape / assembly,0.903794527053833,shape / assembly,1.2406
+zipper,test/rough/006.png,surface change,shape / assembly,0.9654414653778076,shape / assembly,1.20038
+zipper,test/rough/007.png,surface change,shape / assembly,0.9917952418327332,shape / assembly,1.19641
+zipper,test/rough/008.png,surface change,shape / assembly,0.9872106313705444,shape / assembly,1.2046
+zipper,test/rough/009.png,surface change,shape / assembly,0.8505362868309021,shape / assembly,1.22581
+zipper,test/rough/010.png,surface change,shape / assembly,0.8059186339378357,shape / assembly,1.22732
+zipper,test/rough/011.png,surface change,shape / assembly,0.8887349963188171,shape / assembly,1.21227
+zipper,test/rough/012.png,surface change,shape / assembly,0.9891018271446228,shape / assembly,1.19562
+zipper,test/rough/013.png,surface change,shape / assembly,0.8091498017311096,shape / assembly,1.20129
+zipper,test/rough/014.png,surface change,shape / assembly,0.8580955266952515,shape / assembly,1.21437
+zipper,test/rough/015.png,surface change,scratch / cut,0.4410472810268402,scratch / cut,1.22015
+zipper,test/rough/016.png,surface change,shape / assembly,0.9041078090667725,shape / assembly,1.19296
+zipper,test/split_teeth/000.png,shape / assembly,shape / assembly,0.9954659938812256,shape / assembly,1.19543
+zipper,test/split_teeth/001.png,shape / assembly,shape / assembly,0.9834543466567993,shape / assembly,1.20263
+zipper,test/split_teeth/002.png,shape / assembly,shape / assembly,0.9555485844612122,shape / assembly,1.21314
+zipper,test/split_teeth/003.png,shape / assembly,shape / assembly,0.9751723408699036,shape / assembly,1.30711
+zipper,test/split_teeth/004.png,shape / assembly,shape / assembly,0.8246100544929504,shape / assembly,1.24826
+zipper,test/split_teeth/005.png,shape / assembly,shape / assembly,0.9674891829490662,shape / assembly,1.20734
+zipper,test/split_teeth/006.png,shape / assembly,shape / assembly,0.9994569420814514,shape / assembly,1.21398
+zipper,test/split_teeth/007.png,shape / assembly,shape / assembly,0.9926032423973083,shape / assembly,1.25825
+zipper,test/split_teeth/008.png,shape / assembly,shape / assembly,0.9962312579154968,shape / assembly,1.29946
+zipper,test/split_teeth/009.png,shape / assembly,shape / assembly,0.9851062297821045,shape / assembly,1.20472
+zipper,test/split_teeth/010.png,shape / assembly,shape / assembly,0.9913297891616821,shape / assembly,1.2097
+zipper,test/split_teeth/011.png,shape / assembly,shape / assembly,0.9494644999504089,shape / assembly,1.23768
+zipper,test/split_teeth/012.png,shape / assembly,shape / assembly,0.9418495893478394,shape / assembly,1.25718
+zipper,test/split_teeth/013.png,shape / assembly,shape / assembly,0.9963136315345764,shape / assembly,1.19995
+zipper,test/split_teeth/014.png,shape / assembly,shape / assembly,0.9531716108322144,shape / assembly,1.20692
+zipper,test/split_teeth/015.png,shape / assembly,shape / assembly,0.9029637575149536,shape / assembly,1.19697
+zipper,test/split_teeth/016.png,shape / assembly,shape / assembly,0.8519144058227539,shape / assembly,1.19739
+zipper,test/split_teeth/017.png,shape / assembly,shape / assembly,0.8766995668411255,shape / assembly,1.25624
+zipper,test/squeezed_teeth/000.png,shape / assembly,shape / assembly,0.9997404217720032,shape / assembly,1.24721
+zipper,test/squeezed_teeth/001.png,shape / assembly,shape / assembly,0.9816458225250244,shape / assembly,1.19856
+zipper,test/squeezed_teeth/002.png,shape / assembly,shape / assembly,0.8812126517295837,shape / assembly,1.27179
+zipper,test/squeezed_teeth/003.png,shape / assembly,shape / assembly,0.9461694955825806,shape / assembly,1.19641
+zipper,test/squeezed_teeth/004.png,shape / assembly,shape / assembly,0.9708824753761292,shape / assembly,1.26405
+zipper,test/squeezed_teeth/005.png,shape / assembly,shape / assembly,0.999634861946106,shape / assembly,1.21933
+zipper,test/squeezed_teeth/006.png,shape / assembly,shape / assembly,0.9957615733146667,shape / assembly,1.21111
+zipper,test/squeezed_teeth/007.png,shape / assembly,shape / assembly,0.9997749924659729,shape / assembly,1.19707
+zipper,test/squeezed_teeth/008.png,shape / assembly,shape / assembly,0.9999138116836548,good,1.20266
+zipper,test/squeezed_teeth/009.png,shape / assembly,shape / assembly,0.9679683446884155,shape / assembly,1.23858
+zipper,test/squeezed_teeth/010.png,shape / assembly,shape / assembly,0.8749416470527649,shape / assembly,1.25683
+zipper,test/squeezed_teeth/011.png,shape / assembly,shape / assembly,0.9963268637657166,shape / assembly,1.23026
+zipper,test/squeezed_teeth/012.png,shape / assembly,shape / assembly,0.9801612496376038,shape / assembly,1.22712
+zipper,test/squeezed_teeth/013.png,shape / assembly,shape / assembly,0.9416493773460388,shape / assembly,1.19912
+zipper,test/squeezed_teeth/014.png,shape / assembly,shape / assembly,0.7646157145500183,shape / assembly,1.26695
+zipper,test/squeezed_teeth/015.png,shape / assembly,shape / assembly,0.8471868634223938,shape / assembly,1.28454

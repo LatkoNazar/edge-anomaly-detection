@@ -2,17 +2,13 @@
 
 [**Open the inspection station**](https://latkonazar.github.io/edge-anomaly-detection/) · [Paper (PDF)](paper/quality.pdf) · [Conveyor video](docs/inspection-line.mp4) · [Українською](README.uk.md)
 
-[Gemini Decision 2 pilot](paper/decisions.md) · The reviewer flagged all 44 known defects routed to novelty review and falsely flagged 6 of 30 good comparisons. No bank was activated.
+**PatchCore Edge 256** inspects a known product. Across 1,725 images from 15 categories, INT8 reached **88.00% accuracy**, **7.61 ms** median CPU inference on Ryzen 5 6600H and **3.14 MB** per product graph. With four threads it was 1.30× faster and 4.05× smaller than FP32.
 
-[Product change and return loop](paper/return-line.md) · A replay of 1,800 scenarios tests the buffer when a new product arrives damaged.
+[Requirements, 60-second demo and Docker](docs/acceptance.md) · [CPU benchmark](benchmarks/edge/runs.csv) · [Per-frame decisions](benchmarks/edge/decisions.csv)
 
-[Severe damage audit](paper/online.md#severe-damage-versus-novelty) · An experimental second check recovered 22 of 44 known defects labeled unfamiliar, at the cost of 10 missed novelty alerts.
+**Limits.** Severe damage can make known products look unfamiliar. Select the product by operator or line recipe and hold uncertain parts for review. A separate fault suggestion scored just 31.21% on 1,163 defects across four families. It needs labeled real examples and has no effect on sorting.
 
-[Incremental DINOv2 error audit](paper/online.md) · Learning groups one reference at a time yielded 15 banks. The full system corrected 184 prior errors and introduced 74 on the same 1,725 frames.
-
-[Automatic bank discovery](paper/stream.md) recovered 15 product groups from 2,900 shuffled normal images. Three-way inspection correctly handled 1,474 of 1,725 all-known test frames.
-
-[Open-set study on 15 held-out products](paper/consensus.md) · Median patch distance gave 0.9974 AUROC for unfamiliar products versus known defects. The proxy threshold flagged 5.10% of known defects as unfamiliar.
+### Model comparison
 
 **New study.** The 560 px DINOv2 retrieval reference correctly classified 1,641 of 1,725 test images. In the browser, choose a product and click **Run all three** to compare the compact models and their heatmaps on one frame.
 
@@ -52,7 +48,7 @@ Metrics average categories equally. Latency pools 1,725 images per model on a Ry
 
 ### Reproduce
 
-Run the [full protocol](PROJECT.md) to train, quantize, evaluate and rebuild the web app. For a quick local copy of the published demo, use Git and Python 3 without training.
+Follow the [Edge protocol](quality/README.md) for 256 px models or the [pilot protocol](PROJECT.md) for 96 px. For a quick local copy of the published demo, use Git and Python 3 without training.
 
 ```bash
 git clone --depth 1 --branch gh-pages https://github.com/LatkoNazar/edge-anomaly-detection.git inspection-site
@@ -64,3 +60,20 @@ Open [localhost:5050](http://127.0.0.1:5050). [Glossary](GLOSSARY.md) · [Migrat
 ### Credits
 
 Original project code uses the [MIT license](LICENSE). Resized samples, overlays and the conveyor replay use [MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) from MVTec Software GmbH via the [Voxel51 mirror](https://huggingface.co/datasets/Voxel51/mvtec-ad) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Respect the noncommercial dataset terms. Third-party weights, runtime libraries and earlier contributions retain their own terms.
+
+<details>
+<summary>Exploratory mixed-product studies</summary>
+
+[Gemini Decision 2 pilot](paper/decisions.md) · The reviewer flagged all 44 known defects routed to novelty review and falsely flagged 6 of 30 good comparisons. No bank was activated.
+
+[Product change and return loop](paper/return-line.md) · A replay of 1,800 scenarios tests the buffer when a new product arrives damaged.
+
+[Severe damage audit](paper/online.md#severe-damage-versus-novelty) · An experimental second check recovered 22 of 44 known defects labeled unfamiliar, at the cost of 10 missed novelty alerts.
+
+[Incremental DINOv2 error audit](paper/online.md) · Learning groups one reference at a time yielded 15 banks. The full system corrected 184 prior errors and introduced 74 on the same 1,725 frames.
+
+[Automatic bank discovery](paper/stream.md) recovered 15 product groups from 2,900 shuffled normal images. Three-way inspection correctly handled 1,474 of 1,725 all-known test frames.
+
+[Open-set study on 15 held-out products](paper/consensus.md) · Median patch distance gave 0.9974 AUROC for unfamiliar products versus known defects. The proxy threshold flagged 5.10% of known defects as unfamiliar.
+
+</details>

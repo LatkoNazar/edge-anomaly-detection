@@ -61,7 +61,7 @@ def page(n, tag, head):
     txt(45, 94, head, 25, "B")
     rect(45, 793, 505, 1, "#C9D7D6")
     txt(45, 811, "NAZAR LATKO     /     EDGE ANOMALY DETECTION", 8, "M", gray)
-    txt(550, 811, f"{n:02d}   /   05", 8, "M", gray, True)
+    txt(550, 811, f"{n:02d}   /   07", 8, "M", gray, True)
 
 
 def table(y, heads, rows, cols, h=24):
@@ -305,7 +305,7 @@ para(
 title(477, "02   Interpretation")
 para(
     502,
-    "The 560 px run exceeded 95% pooled accuracy by only two additional correct decisions above the minimum of 1,639. These are exploratory comparisons on a previously examined test set. No independent deployment sample confirms the result. Defect subtype identification remains outside the binary experiment.",
+    "The 560 px run exceeded 95% pooled accuracy by only two additional correct decisions above the minimum of 1,639. These are exploratory comparisons on a previously examined test set. No independent deployment sample confirms the result. Page 7 evaluates a separate defect classifier.",
     9.5,
 )
 title(608, "References and reproduction")
@@ -341,4 +341,97 @@ for i, (name, url) in enumerate(
     y = 630 + i * 21
     txt(45, y, name, 9, "R", teal)
     c.linkURL(url, (45, 840 - y, 540, 854 - y))
+page(6, "Deployment experiment", "How much speed does INT8 buy?")
+para(
+    136,
+    "We repeated the CPU comparison with a fixed four-thread budget. Edge retains the first 704 of 1,024 farthest-first reference vectors. The ONNX graph stores this bank in INT8 and dequantizes it for matching. Convolutions use static quantization. We pruned reference vectors only, leaving network channels intact.",
+)
+runs = read("edge/runs")
+small = read("edge/small")
+times = [float(x["ms"]) for x in small]
+acc = np.mean([x["reject"] == x["defect"] for x in small])
+rows = []
+for name, row in zip(["FP32 256 / 1", "FP32 256 / 4", "Edge 256 / 4"], runs):
+    rows.append(
+        [
+            name,
+            f"{int(row['bytes']) / 1e6:.2f}",
+            f"{float(row['accuracy']):.2%}",
+            *[f"{float(row[k]):.2f}" for k in ("p50", "p95", "maximum")],
+        ]
+    )
+rows.append(
+    [
+        "Edge 192 / 4",
+        f"{max(int(r['bytes']) for r in small) / 1e6:.2f}",
+        f"{acc:.2%}",
+        *[f"{t:.2f}" for t in np.percentile(times, [50, 95, 100])],
+    ]
+)
+table(
+    213,
+    ["Graph / threads", "MB", "Accuracy", "p50 ms", "p95 ms", "Max ms"],
+    rows,
+    [55, 197, 255, 340, 415, 485],
+)
+para(
+    356,
+    "Ryzen 5 6600H, ONNX Runtime CPU, batch one, five warm-ups, 1,725 test images. MB is the largest single-product graph in decimal units, excluding postprocessing, the optional classifier and runtime. The 192 px trial bilinearly downsamples the 256 px inputs and rebuilds a 24 × 24 feature grid. Both sizes use seed 42 and separate normal calibration.",
+    9,
+)
+title(448, "A smaller graph does not imply a proportional speedup")
+para(
+    475,
+    "At 256 px the graph shrank 4.05×. The median fell by a factor of 1.30 at equal thread count. Comparing with a single FP32 thread would exaggerate this effect. At 192 px, combined changes produced a 2.34× speedup over four-thread FP32 at 256 px, but lost 3.83 percentage points. Neither configuration met all targets.",
+)
+title(579, "Lighting changes the error balance")
+table(
+    601,
+    ["RGB multiplier", "Accuracy", "Misses", "False rejects"],
+    [
+        [k, f"{float(r['accuracy']):.2%}", r["misses"], r["false_alarms"]]
+        for k, r in zip(["1.0", "0.8", "1.2"], runs[2:])
+    ],
+    [56, 255, 367, 532],
+    21,
+)
+para(
+    710,
+    "RGB intensities were scaled and clipped before normalization with the original threshold fixed. Brightening increased pooled accuracy while almost doubling false rejects. At nominal exposure, precision was 93.97%, recall 89.27% and F1 91.56%. A controlled physical camera test is still required.",
+    9,
+)
+page(7, "Limits and operating procedure", "What can the line decide?")
+title(145, "01   Is the selected product defective?")
+para(
+    172,
+    "The operator selects a product before inspection. The station compares the average of the four largest weighted patch distances with the 95th percentile on held-out normal images. A heatmap and box locate suspicious regions. The displayed percentile ranks a score against normal examples. It cannot establish the probability of a defect.",
+)
+title(275, "02   Which defect is visible?")
+para(
+    301,
+    "A separate CNN took 128 px RGB and an anomaly map. We trained it for 20 epochs on 3,840 synthetic examples derived from fit normals (seed 42). We grouped real labels by hand for evaluation. These broad families do not identify individual production fault codes.",
+)
+table(
+    367,
+    ["True family", "Defects", "Correct within family"],
+    [
+        [r["group"].capitalize(), r["n"], f"{float(r['accuracy']):.2%}"]
+        for r in read("edge/family_metrics")[1:5]
+    ],
+    [56, 292, 532],
+    21,
+)
+para(
+    497,
+    "Across 1,163 mapped defects the classifier achieved 31.21% accuracy and 0.190 macro F1. Including 467 good frames and the detector gate gave 43.31% joint accuracy. We excluded 95 unmapped faults. Predictions are advisory only. A deployment needs independent, labeled real defects, especially spots and changes in surface finish.",
+)
+title(603, "03   What if products are mixed?")
+para(
+    632,
+    "A separate replay grouped 2,900 shuffled normal images into 15 product groups. It assumed clean examples. In an incremental DINOv2 experiment, severe damage made 44 known defective items look unfamiliar. A new product and a damaged known product can both disagree with most reference patches.",
+)
+para(
+    715,
+    "Use a line recipe or barcode to choose the bank. Hold uncertain items for review. Validate new normal references and thresholds separately before switching versions. No automatic enrollment or remote model is required for inspection.",
+)
 c.save()
