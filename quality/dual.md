@@ -1,4 +1,4 @@
-# Two-scale PatchCore • local CUDA profile
+# Two-scale PatchCore • Dual for CPU, CUDA and browser
 
 Use this detector for **binary inspection with a known product**. The GPU reference, the browser Edge 256 graph and the optional synthetic defect classifier are independent experiments. An image of an unknown product is outside this model's scope.
 
@@ -24,11 +24,52 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 .gpu/bin/python -m quality.context
 .gpu/bin/python -m quality.dual
 .gpu/bin/python -m quality.inspect --replay benchmarks/edge/replay.csv
+.gpu/bin/python -m quality.index_eval
 .gpu/bin/python -m quality.production
 .venv/bin/python -m pytest -q
 ```
 
-The published training and replay used an RTX 3050 Laptop 4 GB, PyTorch 2.6.0 CUDA 12.4 and seed 42. Calibration ran on CPU. The GPU uses FP16 arithmetic with INT8 storage of convolution weights and both banks. The largest single-product bundle is 14.284 MB on disk. Runtime memory includes expanded weights, buffers and activations. The [paired execution test](../docs/acceptance.md#paired-execution-test) uses the same bundle on CPU FP32 and GPU FP32/FP16. The Ryzen CPU exceeds the fallback budget. No integer-only execution is implied.
+The published training and replay used an RTX 3050 Laptop 4 GB, PyTorch 2.6.0 CUDA 12.4 and seed 42. Calibration ran on CPU. The GPU uses FP16 arithmetic with INT8 storage of convolution weights and both banks. The largest single-product bundle is 14.284 MB on disk. Runtime memory includes expanded weights, buffers and activations. The [paired execution test](../docs/acceptance.md#paired-execution-test) uses the same bundle on CPU FP32 and GPU FP32/FP16. The original exhaustive CPU search is retained as a control. No integer-only execution is implied.
+
+## Indexed CPU fallback
+
+The CPU reuses both banks, preprocessing, calibration weights and thresholds. At load time it folds batch normalization into convolutions, uses channels-last tensors and builds 512 balanced groups by recursive median splits along two-means directions. For each detail patch, search six groups (at most 336 candidates). Then search the full bank for the 3 × 3 neighborhoods of the eight highest weighted positions. The 256 px context search stays exhaustive. The generated index occupies RAM and adds no files to the native model.
+
+[All CPU decisions](../benchmarks/edge/indexed.csv) used six threads on Ryzen 5 6600H, batch one and five warm-ups per product. Model p50/p95/max was 99.27/143.53/178.65 ms. PNG-to-decision time was 139.18/178.36/1034.80 ms, with 41 files at or above 200 ms. This is a warm inference target. Loading the model, queuing a frame and reading a file can add latency.
+
+| Backend | Correct | Precision | Recall | F1 | Misses | False rejects |
+|---|---:|---:|---:|---:|---:|---:|
+| Exhaustive CUDA | 1645/1725 | 96.67% | 96.98% | 96.83% | 38 | 42 |
+| Indexed CPU | 1645/1725 | 96.82% | 96.82% | 96.82% | 40 | 40 |
+
+All four changes were rejections that became passes. Two good carpet samples (008 and 010) recovered. Grid glue 008 and tile gray_stroke 012 became missed defects. Accuracy is pooled. Some individual products remain below 95%. Keep each product under review until independently tested.
+
+## Web station
+
+For the [public demo](https://latkonazar.github.io/edge-anomaly-detection/) select **PatchCore Dual · Browser**. A Web Worker uses ONNX Runtime and a SIMD WebAssembly search. The INT8 graph expands its convolution weights to FP32. The FP32 comparison uses the original encoder and the same stored banks. Camera and upload pixels stay on the device. Samples include both input crops. The browser computes fresh decisions. Canvas resampling and screw alignment can differ from Pillow on live frames.
+
+For native inference use the [local site files](../docs/acceptance.md#local-laptop-and-linux-container) and extract the native bundle as above. Use the same Python environment as the CLI. Omit STATION_CUDA on a CPU-only host.
+
+```bash
+STATION_DUAL=1 STATION_CUDA=1 .gpu/bin/python -m demo.app
+```
+
+Open [localhost](http://127.0.0.1:5050/), choose the recipe and **PatchCore Dual · GPU** or **PatchCore Dual · CPU**, then **INT8**. Allow a warm-up before starting the camera. The browser sends two RGB views to loopback. The server returns distances and weights. The interface combines scores and projects the highest responses onto the original frame. GPU video keeps up to three frames in flight, ignores stale replies and skips frames when full. CPU and browser modes process one frame at a time. FPS counts completed updates. The percentile describes the rank among normal calibration scores. It cannot estimate a defect probability.
+
+To regenerate the web assets after quality.deploy and the training steps above, run `.gpu/bin/python -m quality.dual_site artifacts/site`. The build command for the included WASM binary is at the top of web/dual.c (Zig 0.13). With Playwright Core installed, set CHROME to Chromium and CAMERA to an absolute path to a 30 FPS Y4M file. Run `node web/dual.cjs http://127.0.0.1:5050/ artifacts/check-` for the webcam, comparison, upload and 180-sample replay per enabled backend.
+
+### Web verification
+
+[Chromium replay](../benchmarks/edge/dual_web.csv) used 12 published crops per product from the same seed-42 study. All 540 decisions matched their native references. Compare dual_gpu to exhaustive CUDA, dual_cpu and dual to indexed CPU. Elapsed times include category switches and first loads. These checks establish implementation agreement on samples only.
+
+[Video timings](../benchmarks/edge/dual_video.csv) used the same laptop, virtual 640 × 480 input at 30 FPS, bottle recipe, Dual GPU, INT8 storage, warmed batch one. Set VIDEO_MS=30000, MODE=dual_gpu and SHORT=1 for this test. We counted displayed decisions via DOM updates. Elapsed time measures input preparation through scoring including loopback and queueing, excluding camera acquisition and screen refresh.
+
+| 30 s trial | Updates | Updates/s | Model p95 | Elapsed p50 | Elapsed p95 | Elapsed max |
+|---|---:|---:|---:|---:|---:|---:|
+| Station alone | 899 | 29.97 | 25.49 ms | 47.6 ms | 58.9 ms | 99.3 ms |
+| During a separate WASM replay | 742 | 24.73 | 25.76 ms | 97.5 ms | 119.7 ms | 473.0 ms |
+
+The camera source is synthetic. This measures throughput only. A separate short test on GitHub Pages verified the camera, upload, precision comparison and eight published samples. The shared INT8 encoder, largest product bank file and metadata total 14,366,021 bytes on the website. Other products, runtime files, comparison models and sample images are extra.
 
 ## Method
 

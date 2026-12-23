@@ -64,3 +64,82 @@ def test_production_timing_pairs():
         assert int(row["reject"]) == (float(row["score"]) > float(row["threshold"]))
         if row["run"] == "cuda16":
             assert row["reject"] == ref["reject"]
+
+
+def test_indexed_cpu_release():
+    indexed = read("indexed")
+    assert len(indexed) == 1725
+    for r, ref in zip(indexed, read("relative"), strict=True):
+        for key in ("product", "path", "threshold", "defect"):
+            assert r[key] == ref[key]
+        assert int(r["reject"]) == (float(r["score"]) > float(r["threshold"]))
+        assert 0 < float(r["model_ms"]) < 200
+        assert float(r["file_ms"]) >= float(r["model_ms"])
+    assert sum(r["reject"] == r["defect"] for r in indexed) == 1645
+    assert sum(r["reject"] == "0" and r["defect"] == "1" for r in indexed) == 40
+    paired = {
+        (r["product"], r["path"]): float(r["model_ms"])
+        for r in read("production")
+        if r["run"] == "cpu32"
+    }
+    fast = [
+        float(r["model_ms"]) for r in indexed if (r["product"], r["path"]) in paired
+    ]
+    assert len(fast) == 75
+    assert np.median(list(paired.values())) / np.median(fast) > 2
+
+
+def test_dual_permissions_and_shape(monkeypatch):
+    from demo.app import app
+
+    post = app.test_client().post
+    url = "/station/dual/bottle/"
+    monkeypatch.delenv("STATION_DUAL", raising=False)
+    assert post(url + "cpu").status_code == 404
+    monkeypatch.setenv("STATION_DUAL", "1")
+    monkeypatch.delenv("STATION_CUDA", raising=False)
+    for k in ["cuda", "cuda32", "invalid"]:
+        assert post(url + k).status_code == 404
+    for k in ["cpu", "cpu32"]:
+        assert (
+            post(
+                url + k, data=b"short", content_type="application/octet-stream"
+            ).status_code
+            == 400
+        )
+
+
+def test_search_covers_nondivisible_bank():
+    import pytest
+
+    torch = pytest.importorskip("torch")
+    from quality.fast import Search, partition
+
+    rng = torch.Generator().manual_seed(42)
+    bank = torch.randn(16, 93, generator=rng)
+    queries = torch.randn(65, 16, generator=rng)
+    ids = partition(bank.T, groups=8)
+    assert ids.shape == (8, 12)
+    assert len(ids.unique()) == 93
+    torch.testing.assert_close(
+        Search(bank, ids, probes=8)(queries), (queries @ bank).amax(1)
+    )
+
+
+def test_dual_web_sample_agreement():
+    checks = read("dual_web")
+    assert len(checks) == 540
+    for mode, reference in [
+        ("dual_cpu", "indexed"),
+        ("dual_gpu", "replay"),
+        ("dual", "indexed"),
+    ]:
+        cases = {(r["product"], r["path"]): r for r in read(reference)}
+        samples = {(r["product"], r["path"]): r for r in checks if r["mode"] == mode}
+        assert len(samples) == 180
+        for product in {c for c, _ in cases}:
+            assert sum(c == product for c, _ in samples) == 12
+        for key, row in samples.items():
+            assert row["reject"] == cases[key]["reject"]
+            assert abs(float(row["score"]) - float(cases[key]["score"])) < 0.001
+            assert float(row["elapsed_ms"]) > 0

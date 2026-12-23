@@ -32,7 +32,14 @@ def deploy(site):
         data[cat]["calibration"] = ranks
     (site / "manifest.json").write_text(json.dumps(data))
     shutil.copy("artifacts/family.onnx", site / "family.onnx")
-    for name in ["index.html", "app.js", "style.css"]:
+    for name in [
+        "index.html",
+        "app.js",
+        "style.css",
+        "dual.js",
+        "dual-worker.js",
+        "dual.wasm",
+    ]:
         shutil.copy(Path("web") / name, site / name)
 
 

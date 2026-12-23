@@ -2,11 +2,11 @@
 
 [**Open the inspection station**](https://latkonazar.github.io/edge-anomaly-detection/) · [Paper (PDF)](paper/quality.pdf) · [Conveyor video](docs/inspection-line.mp4) · [Українською](README.uk.md)
 
-**[Production recommendation](docs/acceptance.md#production-selection)** — pilot two-scale PatchCore on a laptop GPU under the 15 MB limit. On 75 paired frames, GPU FP16 was 2.04× faster than FP32 with the same stored weights. The CPU path took 578 ms at the median, above the 200 ms limit. No single tested configuration meets every requirement. See page 11 of the paper.
+**[Production pilot](docs/acceptance.md#production-selection)** — PatchCore Dual uses one frozen bundle per known product. The same 1,725 images yielded **95.36% accuracy** on both devices. Median model latency was **99.27 ms on CPU** (max 178.65 ms) and **22.63 ms on GPU** (max 28.74 ms). On 75 matched frames, indexed CPU search was 5.80× faster than exhaustive FP32 and CUDA FP16 was 2.04× faster than CUDA FP32. [CPU replay](benchmarks/edge/indexed.csv) · [Local webcam setup](quality/dual.md#web-station). Browser-only inference is slower. Physical line validation remains open.
 
 **[DINOv2 + PatchCore](quality/vit.md)** reached **96.99%** pooled accuracy across 15 known products (1,673/1,725). The hybrid missed 17 defects and rejected 35 normal parts. DINOv2 alone reached 95.83%. The hybrid needs up to 75.15 MB per product. These exploratory CUDA results are separate from the browser demo. [All 17 profiles](benchmarks/vit/results.csv) · [Paired errors](benchmarks/vit/paired.csv)
 
-**[Two-scale PatchCore](quality/dual.md)** achieved **95.36%** binary accuracy (1,645/1,725) across 15 known categories. It missed 38 defects and rejected 42 normal items. The largest bundle is **14.284 MB** per product. Convolution weights and banks use INT8 storage with local CUDA FP16 execution. This exploratory result reflects repeated test-set analysis and needs independent validation. [PNG replay](benchmarks/edge/replay.csv).
+**[Two-scale PatchCore](quality/dual.md)** achieved **95.36%** binary accuracy (1,645/1,725) across 15 known categories. On GPU it missed 38 defects and rejected 42 normal items. The largest bundle is **14.284 MB** per product. Convolution weights and banks use INT8 storage with local CUDA FP16 execution. This exploratory result reflects repeated test-set analysis and needs independent validation. [PNG replay](benchmarks/edge/replay.csv).
 
 **PatchCore Edge 256** inspects a known product. Across 1,725 images from 15 categories, INT8 reached **88.00% accuracy**, **7.61 ms** median CPU inference on Ryzen 5 6600H and **3.14 MB** per product graph. With four threads it was 1.30× faster and 4.05× smaller than FP32.
 

@@ -40,7 +40,7 @@ def main():
                 )
         del engines
         torch.set_num_threads(6)
-        cpu = Inspector(cat, device="cpu")
+        cpu = Inspector(cat, device="cpu", indexed=False)
         for _ in range(2):
             cpu.predict(ROOT / cat / sample[0]["path"])
         for r in sample:

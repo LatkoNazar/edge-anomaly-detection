@@ -4,6 +4,7 @@ import os
 import shutil
 import subprocess
 import time
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 from threading import Lock
@@ -47,7 +48,12 @@ def gpu():
 
 @api.get("/station/usage")
 def usage():
-    return {"cpu": cpu(), "gpu": gpu(), "cuda": os.getenv("STATION_CUDA") == "1"}
+    return {
+        "cpu": cpu(),
+        "gpu": gpu(),
+        "cuda": os.getenv("STATION_CUDA") == "1",
+        "dual": dual_enabled(),
+    }
 
 
 @lru_cache(maxsize=2)
@@ -97,6 +103,72 @@ def run(cat, mode):
         ms = (time.perf_counter() - start) * 1000
     return (
         result.astype("<f4").tobytes(),
+        200,
+        {"Content-Type": "application/octet-stream", "X-Inference-Ms": str(ms)},
+    )
+
+
+# Reuse a single inference thread across Flask requests. Model.grid is mutable.
+dual_worker = ThreadPoolExecutor(max_workers=1)
+
+
+def dual_enabled():
+    return os.getenv("STATION_DUAL") == "1"
+
+
+@lru_cache(maxsize=3)
+def load_dual(cat, mode):
+    from quality.inspect import Inspector
+
+    return Inspector(
+        cat,
+        root=Path(os.getenv("STATION_MODELS", "artifacts/quality")),
+        device="cpu" if mode.startswith("cpu") else "cuda",
+        fp32=mode.endswith("32"),
+        indexed=mode == "cpu",
+    )
+
+
+def dual_predict(cat, mode, raw, h, w):
+    import torch
+
+    from quality.models import inputs
+
+    n = 6 if mode.startswith("cpu") else 2
+    if torch.get_num_threads() != n:
+        torch.set_num_threads(n)
+    engine = load_dual(cat, mode)
+    pixels = np.frombuffer(raw, np.uint8)
+    x = inputs(pixels[: h * w * 3].reshape(1, h, w, 3))
+    y = inputs(pixels[h * w * 3 :].reshape(1, 256, 256, 3))
+    t = time.perf_counter()
+    a, b = engine.maps(x, y)
+    elapsed = (time.perf_counter() - t) * 1000
+    return b"".join(
+        x.astype("<f4", copy=False).tobytes() for x in (a, b, *engine.params[:2])
+    ), elapsed
+
+
+@api.post("/station/dual/<cat>/<mode>")
+def dual_route(cat, mode):
+    if (
+        not dual_enabled()
+        or cat not in CATS
+        or mode not in ("cpu", "cpu32", "cuda", "cuda32")
+    ):
+        abort(404)
+    if mode.startswith("cuda") and os.getenv("STATION_CUDA") != "1":
+        abort(404)
+    h, w = {"screw": (320, 960), "capsule": (480, 800)}.get(cat, (640, 640))
+    if request.mimetype != "application/octet-stream" or request.content_length != 3 * (
+        h * w + 256**2
+    ):
+        abort(400)
+    raw = request.get_data()
+    with lock:
+        result, ms = dual_worker.submit(dual_predict, cat, mode, raw, h, w).result()
+    return (
+        result,
         200,
         {"Content-Type": "application/octet-stream", "X-Inference-Ms": str(ms)},
     )

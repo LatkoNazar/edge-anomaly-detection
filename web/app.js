@@ -148,7 +148,15 @@ async function classify(x, map) {
     "%"
   );
 }
+const isDual = () => chosen?.startsWith("dual");
+const dualDevice = (mode) =>
+  ({ dual: "wasm", dual_cpu: "cpu", dual_gpu: "cuda" })[chosen] +
+  (mode === "fp32" ? "32" : "");
+const defaultHelp = $("help").textContent;
 const labels = {
+  dual: "Dual · WASM",
+  dual_cpu: "Dual · CPU",
+  dual_gpu: "Dual · GPU",
   edge: "PatchCore Edge",
   native: "Native",
   patchcore: "PatchCore",
@@ -237,10 +245,26 @@ async function runQuality(model, kind, mode, input, w) {
     limit,
   };
 }
-async function infer(picture, input, source, reference, id) {
+async function infer(
+  picture,
+  input,
+  source,
+  reference,
+  id,
+  accept = () => true,
+) {
   if (id !== token) return;
   let prediction;
-  if (chosen === "fast") {
+  if (isDual()) {
+    prediction = await dual.run(
+      cat,
+      input,
+      dualDevice($("mode").value),
+      source.startsWith("MVTec") ? index : null,
+    );
+    if (id !== token || !accept()) return;
+    threshold = prediction.limit;
+  } else if (chosen === "fast") {
     const x = tensor(input, 96),
       start = performance.now();
     const out = await session.run({ image: x, bank, square });
@@ -260,7 +284,8 @@ async function infer(picture, input, source, reference, id) {
   const { score, box, bad, elapsed } = prediction;
   current = { picture, box, bad, input, source, reference };
   draw();
-  const calibration = manifest[cat].calibration?.[prediction.tag];
+  const calibration =
+    prediction.calibration ?? manifest[cat].calibration?.[prediction.tag];
   text(
     "rank",
     calibration
@@ -275,8 +300,8 @@ async function infer(picture, input, source, reference, id) {
   text(
     "kernel",
     prediction.kernel != null
-      ? ($("mode").value === "int8" ? "CPU" : "CUDA") +
-          " kernel · " +
+      ? (prediction.device ?? ($("mode").value === "int8" ? "CPU" : "CUDA")) +
+          " model · " +
           prediction.kernel.toFixed(2) +
           " ms"
       : "",
@@ -377,6 +402,24 @@ async function load() {
   $("fill").style.width = "0%";
   text("verdict", "Preparing…");
   chosen = $("detector").value;
+  text("precision", isDual() ? "Dual · FP32 vs INT8" : "256 px · FP32 vs INT8");
+  text("compare", isDual() ? "Compare 256 px" : "Run all three");
+  text(
+    "help",
+    !isDual()
+      ? defaultHelp
+      : {
+          dual: "Two views · Browser CPU. INT8 weights expand to FP32. The FP32 control uses the original encoder with the same reference banks. Use 96 fast for higher live FPS.",
+          dual_cpu:
+            "Two views · Local CPU. INT8 storage with indexed FP32 search. FP32 control scans the complete bank. Frames stay on this machine.",
+          dual_gpu:
+            "Two views · Local GPU. INT8 weights expand to FP16. FP32 control uses the same weights. Frames stay on this machine.",
+        }[chosen] +
+          " Normal percentile ranks the score against calibration images.",
+  );
+  text("rank", "—");
+  text("kernel", "");
+  $("familyRow").hidden = true;
   const controls = [
     "camera",
     "upload",
@@ -395,7 +438,9 @@ async function load() {
       await session.release();
       session = null;
     }
-    if (chosen === "fast") {
+    if (isDual()) {
+      threshold = 0;
+    } else if (chosen === "fast") {
       const path = mode === "int8" ? cat + "/int8.onnx" : "fp32.onnx";
       session = await graph(path);
       const w = await weights(mode),
@@ -486,28 +531,53 @@ $("camera").onclick = async () => {
     await video.play();
     text("camera", "Stop camera");
     text("count", "LIVE");
-    const snap = document.createElement("canvas");
-    snap.width = snap.height = 480;
-    let busy = false;
+    // Bound the GPU queue and discard stale replies.
+    const slots = Array.from(
+      { length: chosen === "dual_gpu" && $("mode").value === "int8" ? 3 : 1 },
+      () => {
+        const snap = document.createElement("canvas");
+        snap.width = snap.height = isDual()
+          ? Math.min(1024, video.videoHeight, video.videoWidth)
+          : 480;
+        return snap;
+      },
+    );
+    let submitted = 0,
+      displayed = 0;
     const loop = async () => {
       if (id !== token) return;
       if (video.requestVideoFrameCallback)
         video.requestVideoFrameCallback(loop);
       else requestAnimationFrame(loop);
-      if (busy) return;
-      busy = true;
+      const snap = slots.pop();
+      if (!snap) return;
+      const seq = ++submitted;
       const w = video.videoWidth,
         h = video.videoHeight,
         l = Math.min(w, h);
       snap
         .getContext("2d")
-        .drawImage(video, (w - l) / 2, (h - l) / 2, l, l, 0, 0, 480, 480);
+        .drawImage(
+          video,
+          (w - l) / 2,
+          (h - l) / 2,
+          l,
+          l,
+          0,
+          0,
+          snap.width,
+          snap.height,
+        );
       try {
-        await infer(snap, snap, "CAMERA", "Unlabelled", id);
+        await infer(snap, snap, "CAMERA", "Unlabelled", id, () => {
+          if (seq <= displayed) return false;
+          displayed = seq;
+          return true;
+        });
       } catch (e) {
-        failure(e);
+        if (id === token) failure(e);
       } finally {
-        busy = false;
+        slots.push(snap);
       }
     };
     loop();
@@ -560,7 +630,7 @@ async function compare(pair) {
   const camera = !!stream;
   if (camera) {
     const frozen = document.createElement("canvas");
-    frozen.width = frozen.height = 480;
+    frozen.width = frozen.height = current.picture.width;
     frozen.getContext("2d").drawImage(current.picture, 0, 0);
     current.picture = frozen;
   }
@@ -576,24 +646,29 @@ async function compare(pair) {
       input = custom;
     }
     if (!custom) input = await image(cat + "/input" + index + ".png");
-    if (mode === "fp32" && !encoder) encoder = await graph("encoder.onnx");
+    const dualPair = pair && isDual();
+    if (!dualPair && mode === "fp32" && !encoder)
+      encoder = await graph("encoder.onnx");
     const selected =
       chosen === "fast" ? "patchcore" : chosen === "native" ? "edge" : chosen;
     const jobs = pair
       ? ["fp32", "int8"].map((m) => [selected, m])
       : ["patchcore", "student_teacher", "efficientad"].map((k) => [k, mode]);
-    if (pair && !encoder) encoder = await graph("encoder.onnx");
+    if (pair && !dualPair && !encoder) encoder = await graph("encoder.onnx");
     for (const [kind, mode] of jobs) {
       const tag = tagFor(kind, mode),
         card = document.createElement("div");
       panel.append(card);
       card.textContent = labels[kind] + " · Loading…";
-      const m =
-        kind === chosen && mode === $("mode").value
+      const m = dualPair
+        ? null
+        : kind === chosen && mode === $("mode").value
           ? session
           : await graph(cat + "/" + tag + ".onnx");
       try {
-        const r = await runQuality(m, kind, mode, input, await weights(tag));
+        const r = dualPair
+          ? await dual.run(cat, input, dualDevice(mode), custom ? null : index)
+          : await runQuality(m, kind, mode, input, await weights(tag));
         const title = document.createElement("b"),
           score = document.createElement("strong"),
           timing = document.createElement("small");
@@ -622,7 +697,7 @@ async function compare(pair) {
         v.drawImage(heat, 0, 0, 320, 320);
         card.replaceChildren(title, view, score, timing);
       } finally {
-        if (m !== session) await m.release();
+        if (m && m !== session) await m.release();
       }
     }
   } catch (e) {
@@ -657,7 +732,7 @@ $("record").onclick = () => {
   $("record").classList.add("active");
 };
 window.addEventListener("pagehide", stop);
-fetch("manifest.json?v=4")
+fetch("manifest.json?v=5")
   .then((r) => r.json())
   .then(async (data) => {
     manifest = data;
@@ -666,6 +741,15 @@ fetch("manifest.json?v=4")
     if (Object.values(data)[0]?.edge) {
       $("detector").querySelector('[value="edge"]').hidden = false;
       familyNet = await graph("family.onnx");
+      let dualReady = false;
+      try {
+        await dual.init();
+        dualReady = true;
+        $("detector").add(new Option("PatchCore Dual · Browser", "dual"), 0);
+        $("detector").value = "dual";
+      } catch {
+        /* A legacy site can still serve its smaller graphs. */
+      }
       if (["127.0.0.1", "localhost", "[::1]"].includes(location.hostname)) {
         async function usage() {
           try {
@@ -673,6 +757,23 @@ fetch("manifest.json?v=4")
             if (!r.ok) return;
             let u = await r.json();
             cudaEnabled = u.cuda;
+            if (
+              dualReady &&
+              u.dual &&
+              !$("detector").querySelector('[value="dual_cpu"]')
+            ) {
+              $("detector").add(
+                new Option("PatchCore Dual · CPU", "dual_cpu"),
+                0,
+              );
+              if (u.cuda)
+                $("detector").add(
+                  new Option("PatchCore Dual · GPU", "dual_gpu"),
+                  0,
+                );
+              if (!chosen)
+                $("detector").value = u.cuda ? "dual_gpu" : "dual_cpu";
+            }
             if (!$("detector").querySelector('[value="native"]'))
               $("detector").add(
                 new Option(
@@ -692,7 +793,7 @@ fetch("manifest.json?v=4")
             text("usage", "Monitor disconnected");
           }
         }
-        usage();
+        await usage();
       }
     }
     for (const key of Object.keys(data))

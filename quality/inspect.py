@@ -18,7 +18,7 @@ from quality.models import inputs
 
 
 class Inspector:
-    def __init__(self, cat, root=OUT, device="cuda", fp32=False):
+    def __init__(self, cat, root=OUT, device="cuda", fp32=False, indexed=True):
         dtype = torch.float32 if device == "cpu" or fp32 else torch.float16
         d = root / cat
         self.cat = cat
@@ -34,6 +34,21 @@ class Inspector:
             self.params = (f["wa"], f["wb"], f["baseline"])
             self.limit = float(f["threshold"])
 
+        self.fast = None
+        if device == "cpu" and indexed:
+            from quality.fast import Cpu
+
+            self.fast = Cpu(self)
+
+    @torch.inference_mode()
+    def maps(self, x, y):
+        if self.fast is not None:
+            a, b = self.fast.run(x, y)
+        else:
+            a = score(self.model, self.detail, x)[:, 0].cpu().numpy()
+            b = score(self.model, self.context, y)[:, 0].cpu().numpy()
+        return a, b
+
     @torch.inference_mode()
     def predict(self, path):
         start = time.perf_counter()
@@ -42,8 +57,7 @@ class Inspector:
         x = inputs(detail_view(rgb, self.cat)[None])
         y = inputs(np.asarray(rgb.resize((256, 256), Image.Resampling.BILINEAR))[None])
         t = time.perf_counter()
-        a = score(self.model, self.detail, x)[:, 0].cpu().numpy()
-        b = score(self.model, self.context, y)[:, 0].cpu().numpy()
+        a, b = self.maps(x, y)
         ms = (time.perf_counter() - t) * 1000
         s = float(combine(a, b, *self.params)[0])
         return {

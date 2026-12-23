@@ -18,7 +18,9 @@ def read(path, cat):
         return detail_view(src.convert("RGB"), cat)
 
 
-def detail_view(im, cat, output_size=None):
+def detail_view(im, cat, output_size=None, geometry=None):
+    if geometry is not None:
+        geometry.update(center=[0.5, 0.5], angle=0, fraction=1)
     if cat == "screw":
         lum = np.asarray(im.convert("L").resize((160, 160)))
         y, x = np.where(lum < 150)
@@ -31,6 +33,11 @@ def detail_view(im, cat, output_size=None):
             if b[a < lo + 24].std() > b[a > hi - 24].std():
                 axis = -axis
             center = tuple(center * np.array(im.size) / 160)
+            if geometry is not None:
+                geometry.update(
+                    center=list(center / np.array(im.size)),
+                    angle=float(np.arctan2(axis[1], axis[0])),
+                )
             im = im.rotate(
                 float(np.degrees(np.arctan2(axis[1], axis[0]))),
                 Image.Resampling.BILINEAR,
@@ -38,9 +45,13 @@ def detail_view(im, cat, output_size=None):
                 translate=(im.width / 2 - center[0], im.height / 2 - center[1]),
                 fillcolor=(210,) * 3,
             )
+        if geometry is not None:
+            geometry["fraction"] = 1 - 2 * (im.height // 3) / im.height
         im = im.crop((0, im.height // 3, im.width, im.height - im.height // 3))
         size = (960, 320)
     elif cat == "capsule":
+        if geometry is not None:
+            geometry["fraction"] = 1 - 2 * (im.height // 5) / im.height
         im = im.crop((0, im.height // 5, im.width, im.height - im.height // 5))
         size = (800, 480)
     else:

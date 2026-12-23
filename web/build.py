@@ -18,6 +18,9 @@ def build(out, modules):
     for name in (
         "index.html",
         "style.css",
+        "dual.js",
+        "dual-worker.js",
+        "dual.wasm",
         "app.js",
         "ORT-LICENSE.txt",
         "ThirdPartyNotices.txt",
