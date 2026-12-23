@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 450" role="img" aria-labelledby="caption">
+<title id="caption">Вироби рухаються праворуч до інспекції. Невідомі очікують у верхній петлі й повертаються після оновлення банку. Невирішені випадки ізолюються.</title>
+<defs>
+<marker id="a" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#476878"/></marker>
+<marker id="b" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#82560b"/></marker>
+<pattern id="rollers" width="17" height="48" patternUnits="userSpaceOnUse"><rect width="17" height="48" fill="#e1eae9"/><path d="M1 0V48" stroke="#c4d4d3" stroke-width="2"/></pattern>
+<style>text{font:16px system-ui,sans-serif;fill:#153044}.title{font-size:20px;font-weight:700}.tiny{font-size:14px}.strong{font-weight:700}.white{fill:white}.amber{fill:#80530b}</style>
+</defs>
+<rect width="1000" height="450" rx="20" fill="#f5f8f8"/>
+<path d="M501 193V120Q501 76 451 76H140Q80 76 80 130V249" fill="none" stroke="#f3dfac" stroke-width="36"/>
+<path d="M501 183V121Q501 76 451 76H140Q80 76 80 130V235" fill="none" stroke="#82560b" stroke-width="3" marker-end="url(#b)"/>
+<path d="M426 66l-14 10 14 10M161 66l-14 10 14 10" fill="none" stroke="#82560b" stroke-width="3"/>
+<rect x="180" y="33" width="219" height="88" rx="12" fill="#fff5db" stroke="#d4ad54"/>
+<text x="289" y="68" class="title amber" text-anchor="middle">Накопичувач</text><text x="289" y="95" id="buffer" text-anchor="middle">ID виробу + версія</text>
+<text x="108" y="158" class="strong amber">Повторний прохід</text><text x="108" y="180" class="tiny amber">Лише після оновлення</text>
+<text x="477" y="146" text-anchor="end" class="strong amber">Невідомий</text>
+<rect x="17" y="231" width="355" height="57" rx="8" fill="url(#rollers)" stroke="#a2b9ba"/>
+<g fill="#668399"><rect x="128" y="242" width="35" height="35" rx="7"/><circle cx="210" cy="260" r="18"/><path d="M240 260l18-20 18 20-18 20Z"/></g>
+<path d="M292 260H363" stroke="#476878" stroke-width="4" marker-end="url(#a)"/>
+<text x="24" y="318" class="strong">Подача · 5 виробів/с</text><text x="24" y="341" class="tiny">Один ID на фізичний виріб</text>
+<rect x="370" y="189" width="264" height="142" rx="18" fill="#17384b"/>
+<text x="502" y="229" class="title white" text-anchor="middle">Інспекція</text><text x="502" y="258" class="white" text-anchor="middle">DINOv2 + PatchCore</text><text x="502" y="294" class="white" text-anchor="middle" id="passes">До двох проходів</text>
+<rect x="603" y="18" width="376" height="99" rx="13" fill="#e9e7f8" stroke="#b4add9"/>
+<text x="623" y="47" class="strong">Оновлення банку поза лінією</text><text x="623" y="74" class="tiny">VLM пропонує клас і розмітку</text><text x="623" y="96" class="tiny">Перевірка еталонів → активація версії</text>
+<path d="M399 46H596M663 117V148H589V185" fill="none" stroke="#476878" stroke-dasharray="6 6" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="499" y="34" class="tiny" text-anchor="middle">Фото + дані</text>
+<path d="M634 238L780 196" stroke="#16745b" stroke-width="10"/><path d="M634 280L780 324" stroke="#c85535" stroke-width="10"/>
+<rect x="757" y="151" width="222" height="86" rx="14" fill="#d6eee4"/><text x="779" y="186" class="title">✓ Придатні</text><text x="779" y="213" id="pass">Вихід A</text>
+<rect x="757" y="280" width="222" height="86" rx="14" fill="#ffe2d9"/><text x="779" y="315" class="title">× Брак</text><text x="779" y="342" id="reject">Вихід B</text>
+<path d="M501 331V375" stroke="#476878" stroke-width="3" marker-end="url(#a)"/>
+<rect x="171" y="381" width="663" height="53" rx="10" fill="#e2e9ee"/>
+<text x="189" y="414" class="strong" id="hold">Ізоляція</text><text x="813" y="414" text-anchor="end" class="tiny">Тайм-аут · переповнення · знову невідомий</text>
+</svg>

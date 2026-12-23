@@ -1,5 +1,7 @@
 # Incremental enrollment and a paired audit of failure cases
 
+[Conveyor replay with delayed enrollment](return-line.md)
+
 [Decisions](../benchmarks/online/predictions.csv) · [Holdouts](../benchmarks/online/folds.csv) · [Order and radius sensitivity](../benchmarks/online/orders.csv) · [Enrollment events](../benchmarks/online/events.csv) · [Final membership](../benchmarks/online/membership.csv)
 
 ## Results on the same 1,725 test frames

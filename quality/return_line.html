@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="uk">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Зміна продукції · Інспекція з поверненням</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+      color: #153044;
+      background: #eef2f1;
+      max-width: 1120px;
+      margin: auto;
+      padding: 30px 3%;
+    }
+    header {
+      font: bold 13px monospace;
+      color: #246f64;
+      letter-spacing: 0.1em;
+    }
+    h1 {
+      font-size: clamp(29px, 4vw, 45px);
+      line-height: 1.1;
+      letter-spacing: -0.045em;
+      margin: 12px 0;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0 0 8px;
+    }
+    section {
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+    nav,
+    .stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    label {
+      display: grid;
+      gap: 5px;
+      font-size: 14px;
+      flex: auto;
+    }
+    select {
+      font: inherit;
+      color: inherit;
+      background: white;
+      border: 1px solid #c0cfd3;
+      border-radius: 6px;
+      padding: 9px;
+    }
+    figure {
+      margin: 18px 0;
+      overflow: auto;
+    }
+    svg {
+      display: block;
+      min-width: 720px;
+      width: 100%;
+    }
+    .stats div {
+      flex: 1 1 145px;
+      border-top: 2px solid #ccd8d9;
+      padding: 9px 0;
+    }
+    .stats b {
+      display: block;
+      font-size: 26px;
+    }
+    small,
+    footer {
+      color: #4d626f;
+    }
+    #first {
+      background: #fff7e6;
+      border-left: 4px solid #e5b453;
+      padding: 14px;
+      overflow-wrap: anywhere;
+    }
+    #first b {
+      font-family: monospace;
+    }
+    a {
+      color: #186858;
+    }
+    p {
+      margin: 10px 0;
+    }
+    footer {
+      font-size: 14px;
+    }
+  </style>
+  <header>ІНСПЕКЦІЯ ЯКОСТІ　/　MVTEC AD　/　СИМУЛЯЦІЯ</header>
+  <h1>Нова продукція на конвеєрі</h1>
+  <p>
+    Перші 100 виробів належать до відомих категорій. На 20-й секунді надходить
+    перший виріб нового типу. Він завжди дефектний. Перевірте, як затримка
+    оновлення й місткість накопичувача впливають на його маршрут.
+  </p>
+  <section>
+    <nav>
+      <label>Новий виріб<select id="product"></select></label>
+      <label
+        >Подача<select id="mode">
+          <option value="burst">Партія з 32 виробів</option>
+          <option value="mixed">Змішаний потік</option>
+        </select></label
+      >
+      <label
+        >Банк готовий через<select id="delay">
+          <option value="0">0 с</option>
+          <option value="2">2 с</option>
+          <option value="6" selected>6 с</option>
+          <option value="12">12 с</option>
+          <option value="offline">Не готовий</option>
+        </select></label
+      >
+      <label
+        >Місць<select id="capacity">
+          <option>8</option>
+          <option selected>16</option>
+          <option>32</option>
+          <option>64</option>
+        </select></label
+      >
+      <label
+        >Порядок<select id="seed">
+          <option>42</option>
+          <option>43</option>
+          <option>44</option>
+        </select></label
+      >
+    </nav>
+    <figure>LINE_SVG</figure>
+    <div class="stats" id="counts"></div>
+    <div id="first"></div>
+    <small
+      >Усього 1 725 різних фото за прогін. Виходи A, B та ізоляція разом
+      охоплюють усі вироби. Лічильник придатних включає й помилково пропущений
+      брак.</small
+    >
+  </section>
+  <section>
+    <h2>Що сталося з невідомими виробами</h2>
+    <div id="details"></div>
+    <p>
+      Накопичувач працює за чергою. У виробу є 8 секунд від першого рішення й
+      одна спроба повернення. Виріб, що залишився невідомим після активації
+      банку, переходить в ізоляцію. Жоден із цих кадрів автоматично не стає
+      еталоном.
+    </p>
+  </section>
+  <footer>
+    Два набори рішень DINOv2 отримано на тих самих фото з 14 і 15 категоріями в
+    пам’яті. Модель часу передбачає 5 нових і до 5 повторних перевірок за
+    секунду. Затримка активації задана вручну. Візуальна мовна модель (VLM),
+    фізичне переміщення та новий ракурс після повернення не тестувалися.
+    <a
+      href="https://github.com/LatkoNazar/edge-anomaly-detection/blob/master/paper/return-line.md"
+      >Протокол</a
+    >
+  </footer>
+  <script>
+    const data = TRIAL_DATA,
+      $ = (id) => document.getElementById(id);
+    for (let name of new Set(data.map((x) => x.product)))
+      $("product").add(new Option(name, name));
+    const names = {
+      new: "невідомий",
+      good: "придатний",
+      defect: "брак",
+      review: "ізоляція",
+    };
+    const reason = {
+      direct: "прямий вихід",
+      overflow: "немає місця",
+      recheck: "перевірено повторно",
+      timeout: "час очікування вичерпано",
+      no_update: "невідомий після оновлення",
+    };
+    function draw() {
+      const a = data.find((x) =>
+        ["mode", "product", "seed", "capacity", "delay"].every(
+          (k) => String(x[k]) === $(k).value,
+        ),
+      );
+      $("buffer").textContent = "Пік · " + a.peak + " із " + a.capacity;
+      $("passes").textContent = "Повернено · " + a.recheck;
+      $("pass").textContent = a.good + " на виході A";
+      $("reject").textContent = a.defect + " на виході B";
+      $("hold").textContent = "Ізоляція · " + a.review;
+      $("counts").innerHTML = [
+        [a.overflow, "Без місця"],
+        [a.timeout, "Тайм-аут"],
+        [a.bad_pass, "Пропущений брак"],
+        [a.good_reject, "Хибна відбраковка"],
+        [((100 * a.correct) / 1725).toFixed(2) + "%", "Правильні рішення"],
+      ]
+        .map(([value, name]) => "<div><b>" + value + "</b>" + name + "</div>")
+        .join("");
+      $("first").innerHTML =
+        "<b>№ 101 · " +
+        a.item +
+        "</b><br>Перше рішення — " +
+        names[a.initial] +
+        ". Через " +
+        (a.wait / 10).toFixed(1) +
+        " с — " +
+        names[a.final] +
+        " (" +
+        reason[a.reason] +
+        "). " +
+        (a.final === "good"
+          ? "Помилка: дефектний виріб потрапив у придатні."
+          : a.final === "review"
+            ? "Виріб не випущено."
+            : "Дефект виявлено.");
+      $("details").textContent =
+        "З нової категорії ізольовано " +
+        a.new_review +
+        " із " +
+        a.new_count +
+        " виробів. Через петлю повернулося " +
+        a.returned_new +
+        " виробів нової категорії. Серед усіх повторних перевірок залишилося невідомих — " +
+        a.returned_review +
+        ", пропущено дефектів — " +
+        a.returned_pass_bad +
+        ".";
+    }
+    document.querySelectorAll("select").forEach((s) => (s.onchange = draw));
+    draw();
+  </script>
+</html>

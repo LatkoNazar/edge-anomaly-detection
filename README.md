@@ -2,6 +2,8 @@
 
 [**Open the inspection station**](https://latkonazar.github.io/edge-anomaly-detection/) · [Paper (PDF)](paper/quality.pdf) · [Conveyor video](docs/inspection-line.mp4) · [Українською](README.uk.md)
 
+[Product change and return loop](paper/return-line.md) · A replay of 1,800 scenarios tests the buffer when a new product arrives damaged.
+
 [Severe damage audit](paper/online.md#severe-damage-versus-novelty) · An experimental second check recovered 22 of 44 known defects labeled unfamiliar, at the cost of 10 missed novelty alerts.
 
 [Incremental DINOv2 error audit](paper/online.md) · Learning groups one reference at a time yielded 15 banks. The full system corrected 184 prior errors and introduced 74 on the same 1,725 frames.
