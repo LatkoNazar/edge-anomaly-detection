@@ -4,129 +4,271 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="data:," />
-    <title>Line 01 · Visual inspection</title>
-    <link rel="stylesheet" href="style.css?v=5" />
+    <title>Edge Inspect · Visual inspection</title>
+    <link rel="stylesheet" href="style.css?v=10" />
     <script defer src="ort.wasm.min.js"></script>
     <script defer src="dual.js?v=7"></script>
-    <script defer src="app.js?v=7"></script>
+    <script defer src="app.js?v=10"></script>
   </head>
   <body>
     <header>
-      <b><i>///</i> LINE 01</b><span>Visual inspection</span
-      ><a href="https://github.com/LatkoNazar/edge-anomaly-detection"
-        >GitHub ↗</a
-      >
+      <div class="wrap">
+        <div class="brand">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M1 11V2h9m12 0h9v9m0 10v9h-9m-12 0H1v-9" />
+            <path
+              d="M6 19 12 9h5l-6 10zm8 4 8-14h5l-8 14z"
+              fill="currentColor"
+              stroke="none"
+            /></svg
+          >Edge Inspect
+        </div>
+        <span class="local">Local inference</span>
+        <nav>
+          <button id="watch">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M3 4h18v16H3zM7 4v16M17 4v16M3 9h4m10 0h4M3 15h4m10 0h4"
+              /></svg
+            >Watch demo</button
+          ><a
+            href="https://github.com/LatkoNazar/edge-anomaly-detection/blob/master/paper/quality.pdf"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 2h10l4 4v16H5zM9 11h6m-6 5h6M14 2v5h5" /></svg
+            >Paper</a
+          ><a href="https://github.com/LatkoNazar/edge-anomaly-detection"
+            >GitHub
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M5 19 19 5M6 5h13v13" /></svg
+          ></a>
+        </nav>
+      </div>
     </header>
-    <main>
-      <nav>
-        <div>
-          <small>LOCAL INFERENCE &nbsp; / &nbsp; MVTec AD</small>
-          <h1>Inspection station</h1>
-        </div>
+    <main class="wrap">
+      <div class="heading">
+        <h1>Visual inspection</h1>
         <div class="controls">
-          <select id="detector" aria-label="Detector">
-            <option value="edge" hidden>PatchCore · Edge 256</option>
-            <option value="patchcore">PatchCore · 256</option>
-            <option value="student_teacher">Student–Teacher · 256</option>
-            <option value="efficientad">EfficientAD · 256</option>
-            <option value="fast">PatchCore · 96 fast</option>
-          </select>
-          <select id="category" aria-label="Product category"></select
-          ><select id="mode" aria-label="Model precision">
-            <option value="int8">INT8</option>
-            <option value="fp32">FP32</option>
-          </select>
+          <button id="upload">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6" /></svg
+            >Upload image</button
+          ><input type="file" id="file" accept="image/*" hidden />
+          <button class="primary" id="camera">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 6h12v12H3z M15 10l6-3v10l-6-3" /></svg
+            ><span>Start camera</span>
+          </button>
         </div>
-      </nav>
-      <section id="desk">
-        <div class="monitor">
-          <div class="row">
-            <small id="source">TEST CAMERA</small>
-            <button id="record">Record</button>
-            <button id="save">Save frame ↓</button>
+      </div>
+      <section class="station">
+        <div class="settings">
+          <label
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"
+              /></svg
+            >Model<select id="detector" aria-label="Detector">
+              <option value="edge" hidden>PatchCore · Edge 256</option>
+              <option value="patchcore">PatchCore · 256</option>
+              <option value="student_teacher">Student–Teacher · 256</option>
+              <option value="efficientad">EfficientAD · 256</option>
+              <option value="fast">PatchCore · 96 fast</option>
+            </select></label
+          ><label
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"
+              /></svg
+            >Product<select
+              id="category"
+              aria-label="Product category"
+            ></select></label
+          ><label
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"
+              /></svg
+            >Precision<select id="mode" aria-label="Model precision">
+              <option value="int8">INT8</option>
+              <option value="fp32">FP32</option>
+            </select></label
+          >
+        </div>
+        <div id="desk">
+          <div class="monitor" id="viewer">
+            <div class="target">
+              <canvas
+                width="480"
+                height="480"
+                id="frame"
+                aria-label="Product with anomaly heatmap"
+              ></canvas>
+            </div>
+            <div class="tools">
+              <span id="source">MVTec AD</span>
+              <div class="controls">
+                <button id="record">Record</button>
+                <button
+                  id="save"
+                  aria-label="Download frame"
+                  title="Download frame"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5" />
+                  </svg>
+                </button>
+                <button
+                  id="expand"
+                  aria-label="Expand image"
+                  title="Expand image"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="tools lower">
+              <label class="switch"
+                ><input type="checkbox" id="overlay" checked />Heatmap</label
+              >
+              <div class="pager">
+                <button id="prev" aria-label="Previous sample">
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M15 6l-6 6 6 6" />
+                  </svg></button
+                ><span id="count"></span
+                ><button id="next" aria-label="Next sample">
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M9 6l6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
           </div>
-          <canvas
-            width="480"
-            height="480"
-            id="frame"
-            aria-label="Product with inspection overlay"
-          ></canvas>
-          <div class="row">
-            <label
-              ><input type="checkbox" id="overlay" checked /> Highlight
-              defects</label
-            ><small id="count"></small>
+          <div class="readout">
+            <div class="eyebrow">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M1 12h6l3-9 4 18 3-9h6" /></svg
+              >Inspection result
+            </div>
+            <div class="decision">
+              <i></i>
+              <h2 id="verdict" role="status">Preparing…</h2>
+              <span id="ratio"></span>
+            </div>
+            <div class="row reference">
+              <span>Ground truth</span><b id="truth">Loading…</b>
+            </div>
+            <div class="row score">
+              <span>Anomaly score</span><b id="score">—</b>
+            </div>
+            <div class="gauge"><div id="fill"></div></div>
+            <div class="axis">
+              <span>0</span><span id="limit"></span><span id="max"></span>
+            </div>
+            <div class="stats">
+              <div class="row">
+                <span
+                  ><svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path
+                      d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"
+                    /></svg
+                  >Inference time</span
+                ><b id="ms">—</b>
+              </div>
+              <div class="row">
+                <span
+                  ><svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path
+                      d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"
+                    /></svg
+                  >Normal percentile</span
+                ><b id="rank">—</b>
+              </div>
+              <div class="row" id="liveRow" hidden>
+                <span>Live FPS</span><b id="fps">—</b>
+              </div>
+              <div class="row" id="familyRow" hidden>
+                <span>Fault hint</span><b id="family">—</b>
+              </div>
+            </div>
+            <div id="status" role="status">Loading browser engine…</div>
           </div>
         </div>
-        <div class="readout">
-          <small id="status" role="status">LOADING SESSION</small>
-          <h2 id="verdict">Preparing…</h2>
-          <div class="row"><span>Anomaly score</span><b id="score">—</b></div>
-          <div class="gauge"><div id="fill"></div></div>
+        <div class="samples">
           <div class="row">
-            <span id="truth">Reference pending</span><span id="limit"></span>
+            <h3>Sample line</h3>
+            <div class="route">
+              <span id="pass"></span><span id="reject"></span>
+            </div>
+            <button id="play">
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M7 4l13 8-13 8z" /></svg
+              ><span>Run line</span>
+            </button>
           </div>
-          <div class="row">
-            <span>Normal percentile</span><b id="rank">—</b>
-          </div>
-          <div class="row" id="familyRow" hidden>
-            <span>Fault hypothesis</span><b id="family">—</b>
-          </div>
-          <div class="metrics">
-            <div><small>INFERENCE</small><strong id="ms">—</strong></div>
-            <div><small>LIVE FPS</small><strong id="fps">—</strong></div>
-          </div>
-          <div class="controls">
-            <button id="camera">Start camera</button
-            ><button id="upload">Open image ↑</button
-            ><input type="file" id="file" accept="image/*" hidden />
-          </div>
-          <p id="help">
-            Match the reference viewpoint and lighting. Percentile ranks the
-            score among normal calibration frames. Fault hints scored 31% on
-            mapped defects and use a synthetic training set. Their softmax
-            scores are not a calibrated probability.
-          </p>
+          <div class="rail" id="samples"></div>
+          <div id="history"></div>
         </div>
       </section>
-      <div class="row" id="hardware">
-        <small id="usage"
-          >WASM · Local hardware monitor available in Flask</small
-        ><small id="kernel"></small>
-      </div>
       <section class="comparison">
         <div class="row">
-          <h3>Same-frame comparison</h3>
-          <button id="precision">256 px · FP32 vs INT8</button>
-          <button id="compare">Run all three</button>
+          <h3>
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M3 5h7v14H3zM14 5h7v14h-7z" /></svg
+            >Compare models
+          </h3>
+          <div class="controls">
+            <button id="precision">FP32 vs INT8</button
+            ><button id="compare">Run all three</button>
+          </div>
         </div>
         <p id="note">
-          Orange marks high scores relative to each detector’s limit. A result
-          above 1× means reject. For high frame rates use the local GPU station
-          with a 60 FPS camera. Browser inference is slower.
+          Compare the same frame across three 256 px detectors or two precision
+          settings. Scores above 1× the threshold trigger rejection.
         </p>
         <div id="comparison" aria-live="polite"></div>
       </section>
-      <div class="row heading">
-        <h3>Sorting line</h3>
-        <button id="play">▶ Start line</button>
-      </div>
-      <div class="rail" id="samples"></div>
-      <div class="route">
-        <span id="pass">Pass · 0</span>
-        <div id="history"></div>
-        <span id="reject">Reject · 0</span>
-      </div>
       <details>
-        <summary>PatchCore Dual Live · 30 seconds · 60 FPS</summary>
+        <summary>How inspection works</summary>
+        <p>
+          Select the product that matches your image. Match the camera angle and
+          lighting of the samples. Frames stay on this device. The heatmap shows
+          relative anomaly strength, with red marking the strongest response. It
+          is not a segmentation mask.
+        </p>
+        <p id="help">
+          Match the reference viewpoint and lighting. Percentile ranks the score
+          among normal calibration frames. Fault hints scored 31% on mapped
+          defects and use a synthetic training set. Their softmax scores are not
+          a calibrated probability.
+        </p>
+        <p>
+          Browser inference is slower than the local GPU station shown in the
+          video.
+        </p>
+        <div id="hardware">
+          <span id="usage">WebAssembly · Browser CPU</span>
+          <span id="kernel"></span>
+        </div>
+      </details>
+      <dialog id="movie">
+        <div class="row">
+          <h3>PatchCore Dual Live</h3>
+          <button id="close" aria-label="Close video">
+            <svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M6 6l12 12M6 18 18 6" />
+            </svg>
+          </button>
+        </div>
         <video
-          style="width: 100%; margin-top: 16px"
-          preload="none"
           controls
           playsinline
+          preload="none"
           src="inspection-line.mp4?v=dual60"
         ></video>
-      </details>
+      </dialog>
       <footer>
         <a href="ORT-LICENSE.txt">ONNX Runtime</a> ·
         <a href="ThirdPartyNotices.txt">Notices</a> · MVTec AD · MVTec Software
