@@ -2,6 +2,8 @@
 
 [**Open the inspection station**](https://latkonazar.github.io/edge-anomaly-detection/) · [Paper (PDF)](paper/quality.pdf) · [Conveyor video](docs/inspection-line.mp4) · [Українською](README.uk.md)
 
+[Gemini Decision 2 pilot](paper/decisions.md) · The reviewer flagged all 44 known defects routed to novelty review and falsely flagged 6 of 30 good comparisons. No bank was activated.
+
 [Product change and return loop](paper/return-line.md) · A replay of 1,800 scenarios tests the buffer when a new product arrives damaged.
 
 [Severe damage audit](paper/online.md#severe-damage-versus-novelty) · An experimental second check recovered 22 of 44 known defects labeled unfamiliar, at the cost of 10 missed novelty alerts.

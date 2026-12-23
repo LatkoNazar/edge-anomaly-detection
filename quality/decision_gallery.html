@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="uk">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Gemini Decision 2 · Аудит</title>
+  <style>
+    body {
+      margin: 30px auto;
+      max-width: 1100px;
+      padding: 0 3%;
+      background: #f4f6f3;
+      color: #172f34;
+      font: 16px/1.5 system-ui;
+    }
+    header {
+      font: bold 13px monospace;
+      color: #13675c;
+      letter-spacing: 0.12em;
+    }
+    h1 {
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.05;
+      letter-spacing: -0.045em;
+      margin: 12px 0;
+    }
+    nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    button,
+    select {
+      background: white;
+      color: inherit;
+      font: inherit;
+      padding: 8px;
+      border: 1px solid #bbcdcf;
+      border-radius: 9px;
+      max-width: 100%;
+    }
+    button {
+      cursor: pointer;
+    }
+    section {
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      margin: 16px 0;
+    }
+    #photos,
+    #answers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    img {
+      width: 100%;
+      display: block;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+    #answers {
+      margin: 15px 0;
+    }
+    strong {
+      display: block;
+      font-size: 20px;
+    }
+    .bad {
+      color: #ae4326;
+    }
+    .ok {
+      color: #006854;
+    }
+    small,
+    footer {
+      color: #4c656b;
+      font-size: 14px;
+    }
+    #case {
+      font: 600 15px monospace;
+      overflow-wrap: anywhere;
+      margin-bottom: 14px;
+    }
+    #route {
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #f5efd8;
+    }
+    a {
+      color: #13675c;
+    }
+    @media (max-width: 690px) {
+      #photos {
+        grid-template-columns: 1fr 1fr;
+      }
+      #photos div:last-child {
+        grid-column: 1/-1;
+      }
+      #answers {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <header>MVTEC AD　 /　 GEMINI DECISION 2　 /　 89 ЗАПИТІВ</header>
+  <h1>Чи варто додавати цей виріб до еталонів?</h1>
+  <p>
+    Gemini бачила дві справні деталі з найближчого банку та один кадр із
+    конвеєра. Назви категорій і розмітку показано лише для аудиту.
+  </p>
+  <nav>
+    <select id="filter" aria-label="Вибір випадків">
+      <option value="all">Усі порівняння</option>
+      <option value="known_alert">Дефект помилково визнано новим</option>
+      <option value="unknown_good">Нові справні</option>
+      <option value="unknown_bad">Нові дефектні</option>
+      <option value="known_control">Відомі справні</option>
+      <option value="errors">Помилка або невизначеність Gemini</option>
+      <option value="candidate_only">Кандидати до банку</option></select
+    ><select id="category" aria-label="Виріб">
+      <option value="">Усі категорії</option>
+    </select>
+    <button id="prev" aria-label="Попередній">←</button><span id="count"></span
+    ><button id="next" aria-label="Наступний">→</button>
+  </nav>
+  <section id="panel">
+    <div id="case"></div>
+    <div id="photos"></div>
+    <div id="answers"></div>
+    <div id="route"></div>
+  </section>
+  <small
+    >Числа біля відповідей — оцінки моделі для вибраного варіанта. Немає
+    гарантії, що вони відповідають точності на виробництві. Час включає
+    HTTP-запит. Рішення про маршрут змодельоване локально. Жоден еталон не
+    записано автоматично.</small
+  >
+  <footer>
+    Джерело фото —
+    <a href="https://www.mvtec.com/company/research/datasets/mvtec-ad"
+      >MVTec AD</a
+    >. Зменшені копії зображень надано за
+    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      >CC BY-NC-SA 4.0</a
+    >.
+  </footer>
+  <script>
+    const [rows, photos] = PILOT_DATA,
+      $ = (x) => document.getElementById(x);
+    const names = {
+      same: "Той самий тип",
+      different: "Інший тип",
+      clear: "Дефектів не видно",
+      damaged: "Є дефект",
+      unsure: "Невизначено",
+    };
+    const actions = {
+      candidate_only:
+        "Додати в чергу кандидатів. Для навчання потрібне незалежне підтвердження справності.",
+      isolate_damage:
+        "Ізолювати як підозру на дефект. Не використовувати для адаптації.",
+      review: "Відкласти до повторної перевірки. Не оновлювати банк.",
+    };
+    let a = rows,
+      i = rows.findIndex((r) => r.path === "test/broken_large/003.png");
+    for (let c of [...new Set(rows.map((r) => r.product))].sort())
+      $("category").add(new Option(c, c));
+    function show() {
+      $("panel").hidden = !a.length;
+      $("count").textContent = a.length
+        ? i + 1 + " / " + a.length
+        : "Немає прикладів";
+      if (!a.length) return;
+      let r = a[i];
+      $("case").textContent =
+        r.product +
+        " / " +
+        r.path +
+        "　·　" +
+        Number(r.seconds).toFixed(2) +
+        " с";
+      $("photos").innerHTML = r.photos
+        .map(
+          (p, j) =>
+            "<div>" +
+            (j === 2
+              ? "Кандидат · " + r.product
+              : "Еталон " + (j + 1) + " · " + r.reference) +
+            '<img alt="' +
+            p +
+            '" src="' +
+            photos[p] +
+            '"></div>',
+        )
+        .join("");
+      $("answers").innerHTML =
+        ["identity", "condition"]
+          .map(
+            (k, j) =>
+              "<div>" +
+              ["Тип виробу", "Стан виробу"][j] +
+              '<strong class="' +
+              (r[k] === r["truth_" + k] ? "ok" : "bad") +
+              '">' +
+              names[r[k]] +
+              "</strong><small>Оцінка Gemini · " +
+              (100 * Number(r["p_" + k + "_" + r[k]])).toFixed(1) +
+              "%</small></div>",
+          )
+          .join("") +
+        "<div>Розмітка MVTec<strong>" +
+        names[r.truth_condition] +
+        "</strong><small>" +
+        names[r.truth_identity] +
+        "</small></div>";
+      $("route").textContent = actions[r.action];
+    }
+    function filter() {
+      let f = $("filter").value,
+        c = $("category").value;
+      a = rows.filter(
+        (r) =>
+          (!c || r.product === c) &&
+          (f === "all" ||
+            f === r.group ||
+            f === r.action ||
+            (f === "errors" &&
+              (r.identity !== r.truth_identity ||
+                r.condition !== r.truth_condition))),
+      );
+      i = 0;
+      show();
+    }
+    $("filter").onchange = $("category").onchange = filter;
+    for (let [k, d] of [
+      ["prev", -1],
+      ["next", 1],
+    ])
+      $(k).onclick = () => {
+        if (a.length) {
+          i = (i + a.length + d) % a.length;
+          show();
+        }
+      };
+    show();
+  </script>
+</html>

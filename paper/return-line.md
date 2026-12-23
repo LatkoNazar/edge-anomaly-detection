@@ -1,5 +1,7 @@
 # Inspection during a product change
 
+[Separate pilot with measured Gemini Decision 2 responses](decisions.md)
+
 [Scenario table](../benchmarks/return_line/trials.csv) · [Individual novelty alerts](../benchmarks/return_line/examples.csv) · [DINOv2 evidence](online.md)
 
 ![Inspection station with a return loop and separate quarantine](../docs/return-line.svg)
