@@ -4,22 +4,59 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="data:," />
+    <meta name="theme-color" content="#0d1117" />
     <title>Edge Inspect · Visual inspection</title>
-    <link rel="stylesheet" href="style.css?v=10" />
+    <link rel="stylesheet" href="style.css?v=12" />
     <script defer src="ort.wasm.min.js"></script>
     <script defer src="dual.js?v=7"></script>
-    <script defer src="app.js?v=10"></script>
+    <script defer src="app.js?v=12"></script>
   </head>
   <body>
     <header>
       <div class="wrap">
         <div class="brand">
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <path d="M1 11V2h9m12 0h9v9m0 10v9h-9m-12 0H1v-9" />
-            <path
-              d="M6 19 12 9h5l-6 10zm8 4 8-14h5l-8 14z"
-              fill="currentColor"
-              stroke="none"
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <ellipse
+              cx="20"
+              cy="20"
+              rx="18"
+              ry="7"
+              transform="rotate(0 20 20)"
+            />
+            <ellipse
+              cx="20"
+              cy="20"
+              rx="18"
+              ry="7"
+              transform="rotate(30 20 20)"
+            />
+            <ellipse
+              cx="20"
+              cy="20"
+              rx="18"
+              ry="7"
+              transform="rotate(60 20 20)"
+            />
+            <ellipse
+              cx="20"
+              cy="20"
+              rx="18"
+              ry="7"
+              transform="rotate(90 20 20)"
+            />
+            <ellipse
+              cx="20"
+              cy="20"
+              rx="18"
+              ry="7"
+              transform="rotate(120 20 20)"
+            />
+            <ellipse
+              cx="20"
+              cy="20"
+              rx="18"
+              ry="7"
+              transform="rotate(150 20 20)"
             /></svg
           >Edge Inspect
         </div>
@@ -46,89 +83,101 @@
     </header>
     <main class="wrap">
       <div class="heading">
-        <h1>Visual inspection</h1>
-        <div class="controls">
-          <button id="upload">
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6" /></svg
-            >Upload image</button
-          ><input type="file" id="file" accept="image/*" hidden />
-          <button class="primary" id="camera">
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M3 6h12v12H3z M15 10l6-3v10l-6-3" /></svg
-            ><span>Start camera</span>
-          </button>
+        <h1>Visual <em>inspection</em></h1>
+        <div class="edition">
+          MVTec AD &nbsp; / &nbsp; 15 categories<br />Industrial anomaly
+          detection
         </div>
       </div>
       <section class="station">
-        <div class="settings">
-          <label
-            ><svg aria-hidden="true" viewBox="0 0 24 24">
-              <path
-                d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"
-              /></svg
-            >Model<select id="detector" aria-label="Detector">
-              <option value="edge" hidden>PatchCore · Edge 256</option>
-              <option value="patchcore">PatchCore · 256</option>
-              <option value="student_teacher">Student–Teacher · 256</option>
-              <option value="efficientad">EfficientAD · 256</option>
-              <option value="fast">PatchCore · 96 fast</option>
-            </select></label
-          ><label
-            ><svg aria-hidden="true" viewBox="0 0 24 24">
-              <path
-                d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"
-              /></svg
-            >Product<select
-              id="category"
-              aria-label="Product category"
-            ></select></label
-          ><label
-            ><svg aria-hidden="true" viewBox="0 0 24 24">
-              <path
-                d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"
-              /></svg
-            >Precision<select id="mode" aria-label="Model precision">
-              <option value="int8">INT8</option>
-              <option value="fp32">FP32</option>
-            </select></label
-          >
-        </div>
         <div id="desk">
-          <div class="monitor" id="viewer">
-            <div class="target">
-              <canvas
-                width="480"
-                height="480"
-                id="frame"
-                aria-label="Product with anomaly heatmap"
-              ></canvas>
+          <div class="settings">
+            <h3><small>01</small>Setup</h3>
+            <label
+              ><svg aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"
+                /></svg
+              >Model<select id="detector" aria-label="Detector">
+                <option value="edge" hidden>PatchCore · Edge 256</option>
+                <option value="patchcore">PatchCore · 256</option>
+                <option value="student_teacher">Student–Teacher · 256</option>
+                <option value="efficientad">EfficientAD · 256</option>
+                <option value="fast">PatchCore · 96 fast</option>
+              </select></label
+            ><label
+              ><svg aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"
+                /></svg
+              >Product<select
+                id="category"
+                aria-label="Product category"
+              ></select></label
+            ><label
+              ><svg aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"
+                /></svg
+              >Precision<select id="mode" aria-label="Model precision">
+                <option value="int8">INT8</option>
+                <option value="fp32">FP32</option>
+              </select></label
+            >
+            <div class="inputs">Input source</div>
+            <div class="controls">
+              <button id="upload">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6" /></svg
+                >Upload image</button
+              ><input type="file" id="file" accept="image/*" hidden />
+              <button class="primary" id="camera">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M3 6h12v12H3z M15 10l6-3v10l-6-3" /></svg
+                ><span>Start camera</span>
+              </button>
             </div>
-            <div class="tools">
-              <span id="source">MVTec AD</span>
-              <div class="controls">
-                <button id="record">Record</button>
-                <button
-                  id="save"
-                  aria-label="Download frame"
-                  title="Download frame"
-                >
-                  <svg aria-hidden="true" viewBox="0 0 24 24">
-                    <path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5" />
-                  </svg>
-                </button>
-                <button
-                  id="expand"
-                  aria-label="Expand image"
-                  title="Expand image"
-                >
-                  <svg aria-hidden="true" viewBox="0 0 24 24">
-                    <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
-                  </svg>
-                </button>
+          </div>
+          <div class="monitor" id="viewer">
+            <div class="plate">
+              <div class="target">
+                <div class="image">
+                  <canvas
+                    width="480"
+                    height="480"
+                    id="frame"
+                    aria-label="Product with anomaly heatmap"
+                  ></canvas>
+                </div>
+                <div id="point" hidden></div>
+              </div>
+              <div class="tools">
+                <span id="source">MVTec AD</span>
+                <div class="controls">
+                  <button id="record">Record</button>
+                  <button
+                    id="save"
+                    aria-label="Download frame"
+                    title="Download frame"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5" />
+                    </svg>
+                  </button>
+                  <button
+                    id="expand"
+                    aria-label="Expand image"
+                    title="Expand image"
+                  >
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                      <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
             <div class="tools lower">
+              <span class="caption"><small>Fig. 1</small> Specimen</span>
               <label class="switch"
                 ><input type="checkbox" id="overlay" checked />Heatmap</label
               >
@@ -147,11 +196,7 @@
             </div>
           </div>
           <div class="readout">
-            <div class="eyebrow">
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="M1 12h6l3-9 4 18 3-9h6" /></svg
-              >Inspection result
-            </div>
+            <h3><small>02</small>Inspection result</h3>
             <div class="decision">
               <i></i>
               <h2 id="verdict" role="status">Preparing…</h2>
@@ -193,12 +238,23 @@
                 <span>Fault hint</span><b id="family">—</b>
               </div>
             </div>
+            <div class="plot">
+              <div class="caption">
+                <small>Fig. 2</small> Patch response <span id="shape"></span>
+              </div>
+              <canvas
+                id="profile"
+                width="720"
+                height="230"
+                aria-label="Patch distances by row, from top to bottom of the image"
+              ></canvas>
+            </div>
             <div id="status" role="status">Loading browser engine…</div>
           </div>
         </div>
         <div class="samples">
           <div class="row">
-            <h3>Sample line</h3>
+            <h3><small>03</small>Sample line</h3>
             <div class="route">
               <span id="pass"></span><span id="reject"></span>
             </div>
@@ -214,11 +270,7 @@
       </section>
       <section class="comparison">
         <div class="row">
-          <h3>
-            <svg aria-hidden="true" viewBox="0 0 24 24">
-              <path d="M3 5h7v14H3zM14 5h7v14h-7z" /></svg
-            >Compare models
-          </h3>
+          <h3><small>04</small>Compare models</h3>
           <div class="controls">
             <button id="precision">FP32 vs INT8</button
             ><button id="compare">Run all three</button>
@@ -236,7 +288,10 @@
           Select the product that matches your image. Match the camera angle and
           lighting of the samples. Frames stay on this device. The heatmap shows
           relative anomaly strength, with red marking the strongest response. It
-          is not a segmentation mask.
+          is not a segmentation mask. Figure 2 plots one trace per row of the
+          anomaly map, from the top of the frame to the bottom. Height shows
+          patch response relative to the strongest patch in this frame. Only the
+          image score determines the verdict.
         </p>
         <p id="help">
           Match the reference viewpoint and lighting. Percentile ranks the score

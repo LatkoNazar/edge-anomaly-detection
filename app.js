@@ -71,7 +71,56 @@ function draw() {
   brush.putImageData(pixels, 0, 0);
   ctx.drawImage(heat, 0, 0, 480, 480);
 }
+// Stack the rows in image order. Use the unthresholded map for the plot.
+const plot = $("profile"),
+  pen = plot.getContext("2d");
+function drawProfile(values) {
+  const n = Math.sqrt(values.length),
+    peak = Math.max(1e-8, ...values);
+  text("shape", n + " × " + n);
+  pen.clearRect(0, 0, plot.width, plot.height);
+  pen.lineWidth = 2.5;
+  pen.strokeStyle = "#ffbd5d";
+  pen.fillStyle = "#0d1117";
+  for (let row = 0; row < n; row++) {
+    const base = 82 + (142 * row) / (n - 1);
+    const height = (col) => base - (77 * values[row * n + col]) / peak;
+    const step = 708 / (n - 1);
+    pen.beginPath();
+    pen.moveTo(6, height(0));
+    for (let col = 1; col < n - 1; col++) {
+      pen.quadraticCurveTo(
+        6 + col * step,
+        height(col),
+        6 + (col + 0.5) * step,
+        (height(col) + height(col + 1)) / 2,
+      );
+    }
+    pen.lineTo(714, height(n - 1));
+    pen.stroke();
+    pen.lineTo(714, 230);
+    pen.lineTo(6, 230);
+    pen.fill();
+  }
+}
+const point = $("point");
+const target = document.querySelector(".target");
+target.onpointermove = (event) => {
+  if (!current || event.pointerType === "touch") return;
+  const rect = frame.getBoundingClientRect(),
+    n = Math.sqrt(current.values.length);
+  const x = Math.floor((n * (event.clientX - rect.left)) / rect.width);
+  const y = Math.floor((n * (event.clientY - rect.top)) / rect.height);
+  if (x < 0 || y < 0 || x >= n || y >= n) return;
+  point.hidden = false;
+  point.textContent =
+    "[" + x + ", " + y + "]  " + current.values[y * n + x].toFixed(3);
+};
+target.onpointerleave = () => (point.hidden = true);
 function resetResult() {
+  point.hidden = true;
+  pen.clearRect(0, 0, plot.width, plot.height);
+  text("shape", "");
   delete document.querySelector(".readout").dataset.state;
   for (const key of ["ratio", "max", "limit", "kernel"]) text(key, "");
   for (const key of ["ms", "score", "rank"]) text(key, "—");
@@ -326,6 +375,8 @@ async function infer(
       .querySelector("[aria-current=true]")
       ?.removeAttribute("aria-current");
   draw();
+  point.hidden = true;
+  drawProfile(current.values);
   const calibration =
     prediction.calibration ?? manifest[cat].calibration?.[prediction.tag];
   text(
@@ -516,6 +567,7 @@ async function load() {
       img.alt = s.name + " " + s.file;
       b.title = i + 1 + " · " + s.name.replaceAll("_", " ");
       b.append(img);
+      b.dataset.number = String(i + 1).padStart(2, "0");
       b.onclick = () => {
         stop();
         sample(i, token).catch(failure);
@@ -752,7 +804,7 @@ async function compare(pair) {
           " · " +
           (r.score / r.limit).toFixed(2) +
           "× limit";
-        score.style.color = r.bad ? "#b43519" : "#066d4d";
+        score.style.color = r.bad ? "var(--red)" : "var(--green)";
         timing.textContent =
           mode.toUpperCase() + " / " + r.elapsed.toFixed(1) + " ms";
         const view = document.createElement("canvas");
