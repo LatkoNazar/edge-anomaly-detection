@@ -6,9 +6,9 @@
 
 [Відкрити демо](https://latkonazar.github.io/edge-anomaly-detection/) · [Дослідження англійською](docs/paper.md) · [PDF](paper/quality.pdf) · [Локальний запуск](#локальний-запуск)
 
-[Відкрити програвач](https://latkonazar.github.io/edge-anomaly-detection/inspection-line.mp4?v=dual60) · [Завантажити MP4](https://raw.githubusercontent.com/LatkoNazar/edge-anomaly-detection/master/docs/inspection-line.mp4?v=dual60) · 30 секунд · 1600 × 900 · 60 FPS · без звуку
+[Відкрити програвач](https://latkonazar.github.io/edge-anomaly-detection/inspection-line.mp4?v=lab60) · [Завантажити MP4](https://raw.githubusercontent.com/LatkoNazar/edge-anomaly-detection/master/docs/inspection-line.mp4?v=lab60) · 30 секунд · 1600 × 900 · 60 FPS · без звуку
 
-https://github.com/user-attachments/assets/1af6e46e-5a0c-4c26-b520-beb4f9d8dfda
+https://github.com/user-attachments/assets/065e546e-847c-4f72-8c4d-8ae47919c9a1
 
 Конвеєр відтворює [24 рішення](benchmarks/edge/live.csv) **PatchCore Dual Live**. Після кожного сканування видно оцінку, поріг для виробу й виміряний час обробки на GPU. Рух стрічки сповільнено для наочності. Наприкінці порівнюємо [два 30-секундні прогони](benchmarks/edge/live_video.csv) на одному віртуальному джерелі 60 FPS.
 

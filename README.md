@@ -6,9 +6,9 @@ Choose a product, then inspect a photo or a webcam stream. PatchCore Dual compar
 
 [Try the web demo](https://latkonazar.github.io/edge-anomaly-detection/) · [Research paper](docs/paper.md) · [PDF](paper/quality.pdf) · [Run locally](#run-locally)
 
-[Watch with controls](https://latkonazar.github.io/edge-anomaly-detection/inspection-line.mp4?v=dual60) · [Download MP4](https://raw.githubusercontent.com/LatkoNazar/edge-anomaly-detection/master/docs/inspection-line.mp4?v=dual60) · 30 seconds · 1600 × 900 · 60 FPS · silent
+[Watch with controls](https://latkonazar.github.io/edge-anomaly-detection/inspection-line.mp4?v=lab60) · [Download MP4](https://raw.githubusercontent.com/LatkoNazar/edge-anomaly-detection/master/docs/inspection-line.mp4?v=lab60) · 30 seconds · 1600 × 900 · 60 FPS · silent
 
-https://github.com/user-attachments/assets/1af6e46e-5a0c-4c26-b520-beb4f9d8dfda
+https://github.com/user-attachments/assets/065e546e-847c-4f72-8c4d-8ae47919c9a1
 
 The conveyor replays [24 recorded decisions](benchmarks/edge/live.csv) from **PatchCore Dual Live**. Each scan shows the score, product threshold and measured GPU time. The animation slows the belt for readability. The final chart compares [two 30-second runs](benchmarks/edge/live_video.csv) on the same virtual 60 FPS source.
 

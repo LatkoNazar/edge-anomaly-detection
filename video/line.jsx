@@ -6,172 +6,212 @@ import {
   useVideoConfig,
   interpolate,
 } from "remotion";
-import data from "./cases.json";
-const { cases, stats } = data;
-const teal = "#53e1ba",
-  red = "#ff865f",
-  ink = "#0d1b23",
-  gray = "#a8bac4";
-const font = "DejaVu Sans, sans-serif",
-  mono = "DejaVu Sans Mono, monospace";
-const abs = (left, top, style = {}) => ({
+import { cases, stats } from "./cases.json";
+const amber = "#ffbd5d",
+  red = "#ff775d",
+  mint = "#73d9b0",
+  ink = "#0d1117",
+  white = "#f2efe6",
+  gray = "#a2adb9",
+  line = "#48515c";
+const serif = '"Times New Roman",serif',
+  mono = '"Liberation Mono",monospace';
+const at = (left, top, style = {}) => ({
   position: "absolute",
   left,
   top,
   ...style,
 });
-const label = { fontFamily: mono, fontSize: 21, letterSpacing: 2, color: gray };
+const label = { fontFamily: mono, color: gray, fontSize: 21, letterSpacing: 1 };
 const reject = (r) => r.score > r.limit;
-function lane(x, sign) {
-  const t = Math.min(1, Math.max(0, (x - 700) / 520));
-  return 455 + sign * 146 * t * t * (3 - 2 * t);
-}
-function Benchmark({ time }) {
-  const ease = (start) =>
-    interpolate(time, [start, start + 0.46], [0, 1], {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-    });
+const tone = (r) => (reject(r) ? red : mint);
+const num = (i) => String(i).padStart(2, "0");
+const stripe = (c) =>
+  "repeating-linear-gradient(90deg," + c + " 0 6px, transparent 6px 10px)";
+function Header({ scene }) {
   return (
-    <AbsoluteFill
-      style={{ background: ink, color: "#f5faf8", fontFamily: font }}
-    >
-      <div style={abs(90, 78, { ...label, color: teal })}>
-        /// LINE 01 &nbsp; / &nbsp; VIRTUAL CAMERA BENCHMARK
-      </div>
+    <>
+      <svg width="48" height="48" viewBox="0 0 40 40" style={at(56, 22)}>
+        {[0, 30, 60, 90, 120, 150].map((a) => (
+          <ellipse
+            key={a}
+            cx="20"
+            cy="20"
+            rx="18"
+            ry="7"
+            stroke={amber}
+            fill="none"
+            strokeWidth="1.4"
+            transform={`rotate(${a} 20 20)`}
+          />
+        ))}
+      </svg>
       <div
-        style={abs(86, 139, {
-          fontSize: 64,
-          fontWeight: 700,
-          letterSpacing: -2,
+        style={at(118, 30, {
+          fontWeight: 800,
+          fontSize: 29,
+          letterSpacing: -1,
         })}
       >
-        How fast can the station inspect?
+        EDGE INSPECT
       </div>
-      <div style={abs(91, 252, { color: gray, fontSize: 29 })}>
-        RTX 3050 Laptop · 640 × 480 input · 60 FPS · 30 seconds per run
+      <div
+        style={at(370, 34, {
+          ...label,
+          paddingLeft: 30,
+          borderLeft: "1px solid " + line,
+        })}
+      >
+        PATCHCORE DUAL LIVE
       </div>
+      <div
+        style={at(900, 34, {
+          ...label,
+          width: 644,
+          textAlign: "right",
+          color: amber,
+        })}
+      >
+        FIG. {num(scene + 1)} &nbsp; / &nbsp;{" "}
+        {scene === 3 ? "GPU BENCHMARK" : "INSPECTION REPLAY"}
+      </div>
+      <div
+        style={at(56, 90, { width: 1488, borderTop: "1px solid " + line })}
+      />
+      <div
+        style={at(53, 100, {
+          fontSize: 77,
+          letterSpacing: -3,
+          fontFamily: serif,
+        })}
+      >
+        {["Bottle", "Metal nut", "Hazelnut", "Inspection"][scene]}{" "}
+        <em>{scene === 3 ? "throughput" : "inspection"}</em>
+      </div>
+      <div
+        style={at(784, 127, {
+          ...label,
+          width: 760,
+          textAlign: "right",
+          lineHeight: 1.35,
+        })}
+      >
+        {scene === 3 ? (
+          <>
+            RTX 3050 LAPTOP &nbsp; / &nbsp; VIRTUAL CAMERA
+            <br />
+            640 × 480 &nbsp; / &nbsp; 60 FPS &nbsp; / &nbsp; 30 S PER RUN
+          </>
+        ) : (
+          <>
+            MVTec AD &nbsp; / &nbsp; 08 SPECIMENS
+            <br />
+            CUDA FP16 &nbsp; / &nbsp; INT8 STORAGE
+          </>
+        )}
+      </div>
+    </>
+  );
+}
+function Benchmark({ time }) {
+  return (
+    <>
+      <div style={at(56, 246, { ...label, color: amber })}>
+        COMPLETED DECISIONS PER SECOND
+      </div>
+      {[0, 15, 30, 45, 60].map((t) => (
+        <div
+          key={t}
+          style={at(345 + t * 15, 304, {
+            height: 291,
+            borderLeft: "1px dashed " + line,
+          })}
+        >
+          <span style={at(-10, 300, label)}>{t}</span>
+        </div>
+      ))}
       {["exhaustive", "live"].map((key, i) => {
-        const c = i ? teal : "#90bad0";
+        const c = i ? amber : gray,
+          progress = interpolate(time, [0, 0.55], [0, 1], {
+            extrapolateRight: "clamp",
+          });
         return (
-          <div
-            key={key}
-            style={abs(90, 365 + i * 138, { width: 1420, height: 98 })}
-          >
-            <div style={abs(0, 10, { fontWeight: 700, fontSize: 32 })}>
+          <div key={key} style={at(56, 340 + 142 * i, { width: 1488 })}>
+            <div style={at(0, 15, { fontSize: 36 })}>
               {i ? "Dual Live" : "Full search"}
             </div>
             <div
-              style={abs(283, 0, {
-                background: "#233640",
-                borderRadius: 8,
-                width: 830,
-                height: 65,
+              style={at(289, 0, {
+                width: 15 * stats[key] * progress,
+                height: 70,
+                background: stripe(c),
               })}
-            >
-              <div
-                style={{
-                  height: "100%",
-                  width: ((830 * stats[key]) / 60) * ease(i * 0.1),
-                  background: c,
-                  borderRadius: 8,
-                }}
-              />
-            </div>
+            />
             <div
-              style={abs(1160, 0, {
-                fontFamily: mono,
-                fontSize: 48,
-                color: c,
-                fontWeight: 700,
-              })}
+              style={at(1240, 6, { fontFamily: mono, fontSize: 52, color: c })}
             >
               {stats[key].toFixed(2)}
-              <span style={{ fontSize: 26 }}> / s</span>
             </div>
           </div>
         );
       })}
-      <div style={abs(90, 668, { fontSize: 36, fontWeight: 700 })}>
-        {stats.frames.toLocaleString("en-US")} decisions in 30 seconds
+      <div
+        style={at(56, 675, {
+          borderTop: "1px solid " + line,
+          width: 1488,
+          paddingTop: 26,
+          fontFamily: serif,
+          fontSize: 52,
+        })}
+      >
+        <span style={{ color: amber }}>
+          {stats.frames.toLocaleString("en-US")}
+        </span>{" "}
+        decisions in 30 seconds
       </div>
-      <div style={abs(90, 745, { fontSize: 26, color: gray })}>
+      <div style={at(56, 798, { fontSize: 28, color: gray })}>
         All 1,725 MVTec AD decisions matched full search · 95.36% accuracy
       </div>
-    </AbsoluteFill>
+    </>
   );
 }
-export const Line = () => {
-  const frame = useCurrentFrame(),
-    { fps, durationInFrames } = useVideoConfig();
-  const seconds = frame / fps;
-  if (seconds >= 27) return <Benchmark time={seconds - 27} />;
-  const scene = Math.floor(seconds / 9),
-    f = ((seconds - scene * 9) * 300) / 9;
-  const group = cases.slice(scene * 8, scene * 8 + 8);
-  const pos = (i) => f * 12.3 - 90 - i * 260;
-  const seen = group.filter((r, i) => pos(i) >= 580);
-  const r = seen.at(-1);
-  const color = r ? (reject(r) ? red : teal) : gray;
+const gate = 545;
+function lane(x, sign) {
+  const t = Math.min(1, Math.max(0, (x - 670) / 500));
+  return 444 + sign * 119 * t * t * (3 - 2 * t);
+}
+function Conveyor({ scene, time }) {
+  const group = cases.slice(8 * scene, 8 * scene + 8);
+  const pos = (i) => 490 + 360 * time - i * 285;
+  const seen = group.filter((_, i) => pos(i) >= gate);
+  const r = seen.at(-1),
+    color = r ? tone(r) : amber;
   const path = (s) =>
-    "M -20 455 L700 455 C873 455 1047 " +
-    (455 + s * 146) +
-    " 1220 " +
-    (455 + s * 146) +
-    " H1650";
+    `M0 444H670 C836.67 444 1003.33 ${444 + s * 119} 1170 ${444 + s * 119} H1600`;
+  const ratio = r ? r.score / r.limit : 0;
+  const max = Math.max(2, ratio * 1.1);
   return (
-    <AbsoluteFill
-      style={{
-        background: ink,
-        fontFamily: font,
-        color: "#f5faf8",
-        overflow: "hidden",
-      }}
-    >
-      <div style={abs(62, 43, { ...label, color: teal })}>
-        /// LINE 01 &nbsp; / &nbsp; INSPECTION REPLAY
-      </div>
-      <div
-        style={abs(58, 78, {
-          fontSize: 59,
-          fontWeight: 700,
-          letterSpacing: -2,
-        })}
-      >
-        {["Bottle", "Metal nut", "Hazelnut"][scene]} inspection
-      </div>
-      <div
-        style={abs(1080, 53, {
-          width: 455,
-          textAlign: "right",
-          fontSize: 31,
-          fontWeight: 700,
-        })}
-      >
-        PatchCore Dual · Live
-      </div>
-      <div style={abs(1080, 105, { ...label, width: 455, textAlign: "right" })}>
-        CUDA FP16 &nbsp; / &nbsp; INT8 STORAGE
-      </div>
-      <svg width="1600" height="900" style={abs(0, 0)}>
+    <>
+      <svg width="1600" height="900" style={at(0, 0)}>
         <defs>
           <pattern
-            id="dots"
-            width="24"
-            height="24"
+            id="grid"
+            width="30"
+            height="30"
             patternUnits="userSpaceOnUse"
           >
-            <circle cx="4" cy="4" r="1.4" fill="#233640" />
+            <path d="M0 30V0H30" stroke="#2a3747" fill="none" />
           </pattern>
         </defs>
-        <rect width="1600" height="539" y="166" fill="url(#dots)" />
-        {[192, 180, 166].map((w, k) =>
+        <rect y="210" width="1600" height="470" fill="#10161e" />
+        <rect y="210" width="1600" height="470" fill="url(#grid)" />
+        {[184, 180, 164].map((width, k) =>
           [-1, 1].map((s) => (
             <path
-              key={s + ":" + k}
+              key={k + ":" + s}
               d={path(s)}
-              stroke={["#445966", "#15232b", "#273944"][k]}
-              strokeWidth={w}
+              stroke={["#596574", ink, "#19212c"][k]}
+              strokeWidth={width}
               fill="none"
             />
           )),
@@ -180,119 +220,188 @@ export const Line = () => {
           <path
             key={s}
             d={path(s)}
-            stroke="#314650"
-            strokeWidth="154"
-            strokeDasharray="5 42"
-            strokeDashoffset={-f * 12.3}
+            stroke="#323f4d"
+            strokeDasharray="2 43"
+            strokeWidth="158"
+            strokeDashoffset={-360 * time}
             fill="none"
           />
         ))}
-        <path d="M 580 324 V586" stroke="#63c8fc" strokeWidth="3" />
-        <rect
-          x="503"
-          y="347"
-          width="154"
-          height="216"
-          fill="#63c8fc"
-          opacity=".08"
+        <path stroke={line} d="M0 210H1600M0 680H1600" />
+        <path
+          d="M443 365v-23h24m156 0h24v23m0 158v23h-24m-156 0h-24v-23"
+          stroke={amber}
+          strokeWidth="3"
+          fill="none"
         />
       </svg>
-      <div style={abs(488, 287, { ...label, color: "#89daff" })}>
-        SCAN &nbsp; GATE
+      <div
+        style={at(440, 283, {
+          ...label,
+          color: amber,
+          width: 210,
+          textAlign: "center",
+        })}
+      >
+        SCAN GATE
       </div>
-      {[-1, 1].map((s, i) => (
-        <div
-          key={s}
-          style={abs(1278, i ? 433 : 153, {
-            color: i ? red : teal,
-            fontSize: 30,
-            fontWeight: 700,
-          })}
-        >
-          {i ? "REJECT" : "PASS"} &nbsp;{" "}
-          {seen.filter((v) => reject(v) === Boolean(i)).length}
-        </div>
-      ))}
       {group.map((item, i) => {
         const x = pos(i),
-          active = x >= 580,
-          c = active ? (reject(item) ? red : teal) : "#627783";
+          c = x >= gate ? tone(item) : gray;
         return (
           <div
-            key={i}
-            style={abs(x - 76, lane(x, reject(item) ? 1 : -1) - 76, {
-              width: 152,
-              height: 152,
-              boxSizing: "border-box",
+            key={item.name}
+            style={at(x - 74, lane(x, reject(item) ? 1 : -1) - 74, {
+              height: 148,
+              width: 148,
               padding: 5,
-              background: "#12232e",
-              border: "4px solid " + c,
-              borderRadius: 14,
-              boxShadow: "0 8px 16px #07161d80",
+              border: "3px solid " + c,
+              background: ink,
+              boxSizing: "border-box",
             })}
           >
-            <Img style={{ width: "100%", borderRadius: 6 }} src={item.src} />
+            <Img src={item.src} style={{ width: "100%" }} />
             <div
-              style={abs(6, 6, {
+              style={at(4, 4, {
                 background: c,
-                color: active ? ink : "white",
+                color: ink,
                 fontFamily: mono,
-                fontSize: 17,
+                fontSize: 18,
                 fontWeight: 700,
-                padding: "2px 7px",
-                borderRadius: 4,
+                padding: "2px 5px",
               })}
             >
-              {String(i + 1).padStart(2, "0")}
+              {num(i + 1)}
             </div>
           </div>
         );
       })}
       <div
-        style={abs(578, 329, {
-          height: 252,
+        style={at(gate - 2, 320, {
           width: 4,
-          background: "#a2e6ff",
-          boxShadow: "0 0 16px 4px #4ac6ff",
+          height: 248,
+          background: amber,
+          boxShadow: "0 0 16px #ffbd5daa",
         })}
       />
+      {[false, true].map((bad, i) => (
+        <div
+          key={i}
+          style={at(i ? 1310 : 1045, 427, {
+            ...label,
+            color: bad ? red : mint,
+            fontSize: 27,
+            width: 230,
+            textAlign: "right",
+          })}
+        >
+          {bad ? "REJECT" : "PASS"} &nbsp;{" "}
+          {num(seen.filter((v) => reject(v) === bad).length)}
+        </div>
+      ))}
       {[
         "DECISION",
         "SCORE / LIMIT",
         r?.rechecked ? "FULL RECHECK" : "GPU INFERENCE",
         "GROUND TRUTH",
       ].map((title, i) => (
-        <div key={title} style={abs([62, 412, 858, 1190][i], 720)}>
+        <div
+          key={i}
+          style={at([56, 409, 873, 1214][i], 705, {
+            borderLeft: i ? "1px solid " + line : "none",
+            paddingLeft: i ? 30 : 0,
+            height: 105,
+          })}
+        >
           <div style={label}>{title}</div>
           <div
             style={{
-              marginTop: 8,
-              fontSize: 32,
-              fontWeight: 700,
-              color: i === 0 ? color : "white",
+              fontFamily: i ? mono : serif,
+              fontSize: i ? 33 : 53,
+              marginTop: i ? 14 : 3,
+              color: i ? white : color,
             }}
           >
             {r
               ? [
-                  (reject(r) ? "Reject" : "Pass") + "  #0" + seen.length,
+                  (reject(r) ? "Reject" : "Pass") + "  #" + num(seen.length),
                   r.score.toFixed(3) + " / " + r.limit.toFixed(3),
                   r.ms.toFixed(2) + " ms",
                   r.ref.replaceAll("_", " "),
                 ][i]
               : ["Scanning…", "—", "—", "—"][i]}
           </div>
+          {i === 1 && (
+            <div
+              style={{
+                width: 366,
+                height: 10,
+                marginTop: 11,
+                background: "#28303b",
+                position: "relative",
+              }}
+            >
+              <div
+                style={{
+                  width: (100 * ratio) / max + "%",
+                  height: 10,
+                  background: stripe(color),
+                }}
+              />
+              <div
+                style={at(366 / max, -4, {
+                  width: 2,
+                  height: 18,
+                  background: white,
+                })}
+              />
+            </div>
+          )}
         </div>
       ))}
-      <div style={abs(62, 844, { fontSize: 18, color: gray })}>
-        MVTec AD · MVTec Software GmbH · CC BY-NC-SA 4.0 · Resized samples with
-        measured decisions · Illustrative belt speed
+      <div style={at(56, 839, { fontSize: 19, color: gray })}>
+        MVTec AD · MVTec Software GmbH · CC BY-NC-SA 4.0 &nbsp; / &nbsp;
+        Measured decisions · Illustrative belt speed
       </div>
-      <div style={abs(1414, 840, label)}>0{scene + 1} / 03</div>
+      {group.map((item, i) => (
+        <div
+          key={i}
+          style={at(1250 + i * 37, 846, {
+            width: 29,
+            height: 8,
+            background: i < seen.length ? tone(item) : line,
+          })}
+        />
+      ))}
+    </>
+  );
+}
+export const Line = () => {
+  const frame = useCurrentFrame(),
+    { fps, durationInFrames } = useVideoConfig();
+  const seconds = frame / fps,
+    scene = Math.floor(seconds / 9),
+    time = seconds % 9;
+  return (
+    <AbsoluteFill
+      style={{
+        background: ink,
+        color: white,
+        fontFamily: "Arial, sans-serif",
+        overflow: "hidden",
+      }}
+    >
+      <Header scene={scene} />
+      {scene === 3 ? (
+        <Benchmark time={time} />
+      ) : (
+        <Conveyor scene={scene} time={time} />
+      )}
       <div
-        style={abs(0, 895, {
-          background: teal,
-          height: 5,
+        style={at(0, 896, {
+          height: 4,
           width: (1600 * (frame + 1)) / durationInFrames,
+          background: amber,
         })}
       />
     </AbsoluteFill>
