@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" href="data:," />
     <title>Line 01 · Visual inspection</title>
-    <link rel="stylesheet" href="style.css?v=2" />
+    <link rel="stylesheet" href="style.css?v=4" />
     <script defer src="ort.wasm.min.js"></script>
-    <script defer src="app.js?v=2"></script>
+    <script defer src="app.js?v=4"></script>
   </head>
   <body>
     <header>
@@ -24,6 +24,7 @@
         </div>
         <div class="controls">
           <select id="detector" aria-label="Detector">
+            <option value="edge" hidden>PatchCore · Edge 256</option>
             <option value="patchcore">PatchCore · 256</option>
             <option value="student_teacher">Student–Teacher · 256</option>
             <option value="efficientad">EfficientAD · 256</option>
@@ -32,15 +33,16 @@
           <select id="category" aria-label="Product category"></select
           ><select id="mode" aria-label="Model precision">
             <option value="int8">INT8</option>
-            <option value="fp32" selected>FP32</option>
+            <option value="fp32">FP32</option>
           </select>
         </div>
       </nav>
       <section id="desk">
         <div class="monitor">
           <div class="row">
-            <small id="source">TEST CAMERA</small
-            ><button id="save">Save frame ↓</button>
+            <small id="source">TEST CAMERA</small>
+            <button id="record">Record</button>
+            <button id="save">Save frame ↓</button>
           </div>
           <canvas
             width="480"
@@ -63,6 +65,12 @@
           <div class="row">
             <span id="truth">Reference pending</span><span id="limit"></span>
           </div>
+          <div class="row">
+            <span>Normal percentile</span><b id="rank">—</b>
+          </div>
+          <div class="row" id="familyRow" hidden>
+            <span>Fault hypothesis</span><b id="family">—</b>
+          </div>
           <div class="metrics">
             <div><small>INFERENCE</small><strong id="ms">—</strong></div>
             <div><small>LIVE FPS</small><strong id="fps">—</strong></div>
@@ -73,15 +81,22 @@
             ><input type="file" id="file" accept="image/*" hidden />
           </div>
           <p>
-            Frames stay on your device. Match the sample’s viewpoint and
-            lighting. The score measures distance from normal patches, not a
-            probability.
+            Match the reference viewpoint and lighting. Percentile ranks the
+            score among normal calibration frames. Fault hints scored 31% on
+            mapped defects and use a synthetic training set. Their softmax
+            scores are not a calibrated probability.
           </p>
         </div>
       </section>
+      <div class="row" id="hardware">
+        <small id="usage"
+          >WASM · Local hardware monitor available in Flask</small
+        ><small id="kernel"></small>
+      </div>
       <section class="comparison">
         <div class="row">
           <h3>Same-frame comparison</h3>
+          <button id="precision">256 px · FP32 vs INT8</button>
           <button id="compare">Run all three</button>
         </div>
         <p id="note">

@@ -325,3 +325,64 @@ summary {
 #comparison strong {
   font-size: 16px;
 }
+[hidden] {
+  display: none !important;
+}
+#hardware {
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.comparison > .row {
+  flex-wrap: wrap;
+}
+.comparison h3 {
+  margin-right: auto;
+}
+#family {
+  color: #8c3219;
+  text-align: right;
+}
+#familyRow {
+  padding: 7px 0;
+}
+#record {
+  margin-left: auto;
+}
+#record.active {
+  color: #ff986b;
+}
+#source {
+  overflow-wrap: anywhere;
+}
+#comparison small {
+  letter-spacing: 0;
+}
+#desk .readout .row {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+@media (max-width: 600px) {
+  .monitor {
+    padding: 10px 12px;
+  }
+  .monitor .row {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .monitor button {
+    font-size: 12px;
+  }
+  .comparison {
+    padding: 12px;
+  }
+  .comparison button {
+    font-size: 12px;
+    padding: 7px;
+  }
+  .comparison h3 {
+    width: 100%;
+  }
+  select {
+    min-width: 0;
+  }
+}
