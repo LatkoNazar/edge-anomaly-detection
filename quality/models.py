@@ -31,7 +31,9 @@ class Encoder(PatchCore):
                 pool(a),
                 F.interpolate(
                     pool(b),
-                    size=(self.grid, self.grid),
+                    size=self.grid
+                    if isinstance(self.grid, tuple)
+                    else (self.grid, self.grid),
                     mode="bilinear",
                     align_corners=False,
                 ),

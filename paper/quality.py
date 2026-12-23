@@ -9,6 +9,7 @@ from reportlab.lib.utils import simpleSplit
 from reportlab.pdfbase import pdfmetrics as fonts
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen.canvas import Canvas
+from sklearn.metrics import roc_auc_score
 
 
 def read(name):
@@ -61,7 +62,7 @@ def page(n, tag, head):
     txt(45, 94, head, 25, "B")
     rect(45, 793, 505, 1, "#C9D7D6")
     txt(45, 811, "NAZAR LATKO     /     EDGE ANOMALY DETECTION", 8, "M", gray)
-    txt(550, 811, f"{n:02d}   /   07", 8, "M", gray, True)
+    txt(550, 811, f"{n:02d}   /   08", 8, "M", gray, True)
 
 
 def table(y, heads, rows, cols, h=24):
@@ -118,7 +119,34 @@ def percentage(r):
     return f"{100 * number(r, 'pooled'):.2f}%"
 
 
-best = models["large_gpu"]
+dual = read("edge/relative")
+replay = read("edge/replay")
+assert len(dual) == len(replay) == 1725
+assert all(
+    (a["product"], a["path"], a["reject"]) == (b["product"], b["path"], b["reject"])
+    for a, b in zip(dual, replay)
+)
+timing = {
+    k: np.percentile([float(r[k]) for r in replay], [50, 95, 100])
+    for k in ("model_ms", "file_ms")
+}
+groups = [
+    [r for r in dual if r["product"] == cat]
+    for cat in sorted({r["product"] for r in dual})
+]
+macro = np.mean(
+    [
+        roc_auc_score(
+            [int(r["defect"]) for r in group], [float(r["score"]) for r in group]
+        )
+        for group in groups
+    ]
+)
+best = {
+    "pooled": sum(r["reject"] == r["defect"] for r in dual) / len(dual),
+    "image_auc": macro,
+    "p50": timing["model_ms"][0],
+}
 page(1, "Quality study", "How much detail is enough?")
 txt(
     45, 125, "Industrial anomaly detection across 15 MVTec AD categories", 13, "R", gray
@@ -134,7 +162,7 @@ txt(
 title(192, "Abstract")
 para(
     218,
-    "A 96-pixel pilot met the latency budget but missed small defects. We reworked three compact approaches at 256 pixels and added two DINOv2 retrieval references for a laptop GPU. All models learn category-specific normality without defect labels. The largest reference correctly classified 1,641 of 1,725 held-out images.",
+    "A 96-pixel pilot met the latency budget but missed small defects. We reworked three compact approaches at 256 pixels and added two DINOv2 retrieval references for a laptop GPU. All models learn category-specific normality without defect labels. Two-scale PatchCore correctly classified 1,645 of 1,725 test images with a 14.28 MB per-product bundle.",
 )
 rect(45, 302, 505, 92, ink)
 for x, val, lab in [
@@ -162,7 +190,7 @@ for j, (key, label) in enumerate(names.items()):
         txt(171 + width, y + dy + 3, fmt(r, "image_auc"), 8, "M")
 para(
     710,
-    "The 95% result is specific to DINOv2 at 560 px. The best compact FP32 model reached 88.52% pooled accuracy. Resolution, representation, bank size and scoring changed together. These comparisons evaluate pipelines rather than isolated architectural effects.",
+    "The headline figures describe the local CUDA detector on page 8. It stores weights and banks in INT8 and runs in FP16. The browser Edge 256 model reached 88.00%. Repeated inspection of this test set informed development. Independent validation remains open.",
 )
 page(2, "Methods", "Fitting and calibration")
 title(132, "01   Data boundaries")
@@ -433,5 +461,60 @@ para(
 para(
     715,
     "Use a line recipe or barcode to choose the bank. Hold uncertain items for review. Validate new normal references and thresholds separately before switching versions. No automatic enrollment or remote model is required for inspection.",
+)
+
+page(8, "Two-scale PatchCore", "One encoder, two views")
+para(
+    134,
+    "A frozen ResNet-18 processes a 256 px full frame and a 640 px detail view. For screws we rotate the long axis horizontally, place the head on the right and crop to 960 × 320. Capsules use a central 800 × 480 view. With seed 42 we sample up to 28,672 detail references across fit images and reuse the 1,024-vector context coreset.",
+)
+title(232, "Combining evidence")
+para(
+    258,
+    "We exclude three detail border cells and one context border cell. Each weighted top-four score is divided by its nominal median. For the five textures, we also divide by the ratio of current to nominal median patch distance. This can hide surface-wide defects. The final score is the Euclidean norm of the two scale scores.",
+)
+para(
+    346,
+    "Each calibration image is scored with statistics fitted to the other calibration images of its product. We take the 95th percentile of these scores, then estimate final statistics on all calibration normals. Test labels enter evaluation only. Error analysis informed design choices across runs.",
+)
+table(
+    420,
+    ["Experiment", "Correct / 1,725", "Accuracy"],
+    [
+        [label, f"{k:,}", f"{k / 1725:.2%}"]
+        for label, k in [
+            ("Edge 256", 1518),
+            ("Two views", 1632),
+            ("Clipped mean correction", 1636),
+            ("With cross-fitted calibration", 1638),
+            ("Cross-fitting and median correction", 1645),
+        ]
+    ],
+    [54, 406, 533],
+    21,
+)
+title(581, "Replay from saved weights")
+para(
+    608,
+    "The maximum 14.284 MB per product includes the CNN, both banks and calibration. INT8 convolution weights and descriptors expand for FP16 execution on RTX 3050 Laptop. The replay matched all 1,725 decisions. Of 1,258 defects, 38 passed. Of 467 normals, 42 failed, including 12 carpets. Precision was 96.67%, recall 96.98% and F1 96.83%.",
+    9.5,
+)
+table(
+    682,
+    ["Batch one, five warm-ups", "p50 ms", "p95 ms", "Max ms"],
+    [
+        [label, *[f"{v:.2f}" for v in timing[k]]]
+        for k, label in [
+            ("model_ms", "CUDA including transfers"),
+            ("file_ms", "PNG to decision"),
+        ]
+    ],
+    [55, 347, 438, 535],
+    21,
+)
+para(
+    767,
+    "File time excludes model load, camera acquisition, display and sorting hardware. See quality/dual.md.",
+    8.5,
 )
 c.save()

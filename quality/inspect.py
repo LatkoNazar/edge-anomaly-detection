@@ -1,0 +1,92 @@
+"""Inspect a local photo or replay the official test set from frozen bundles."""
+
+import argparse
+import csv
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+from PIL import Image
+
+from benchmark_report import save
+from quality.cache import CATS, OUT, ROOT
+from quality.detail import detail_view, load, score, unpack
+from quality.dual import combine
+from quality.models import inputs
+
+
+class Inspector:
+    def __init__(self, cat, root=OUT):
+        d = root / cat
+        self.cat = cat
+        state, q = torch.load(d / "detail.pt", map_location="cpu", weights_only=True)
+        self.model = load(state)
+        self.detail = unpack(q)
+        self.context = unpack(
+            torch.load(d / "context.pt", map_location="cpu", weights_only=True)
+        )
+        with np.load(d / "relative.npz") as f:
+            self.params = (f["wa"], f["wb"], f["baseline"])
+            self.limit = float(f["threshold"])
+
+    @torch.inference_mode()
+    def predict(self, path):
+        start = time.perf_counter()
+        with Image.open(path) as im:
+            rgb = im.convert("RGB")
+        x = inputs(detail_view(rgb, self.cat)[None])
+        y = inputs(np.asarray(rgb.resize((256, 256), Image.Resampling.BILINEAR))[None])
+        t = time.perf_counter()
+        a = score(self.model, self.detail, x)[:, 0].cpu().numpy()
+        b = score(self.model, self.context, y)[:, 0].cpu().numpy()
+        ms = (time.perf_counter() - t) * 1000
+        s = float(combine(a, b, *self.params)[0])
+        return {
+            "score": s,
+            "threshold": self.limit,
+            "reject": int(s > self.limit),
+            "model_ms": round(ms, 5),
+            "file_ms": round((time.perf_counter() - start) * 1000, 5),
+        }
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--root", type=Path, default=OUT)
+    p.add_argument("--category", choices=CATS)
+    group = p.add_mutually_exclusive_group(required=True)
+    group.add_argument("--inspect", type=Path)
+    group.add_argument("--replay", type=Path)
+    args = p.parse_args()
+    torch.set_num_threads(2)
+    if args.inspect:
+        if not args.category:
+            p.error("--category required for --inspect")
+        print(json.dumps(Inspector(args.category, args.root).predict(args.inspect)))
+        return
+    rows = []
+    with open("benchmarks/edge/relative.csv") as f:
+        expected = list(csv.DictReader(f))
+    for c in CATS:
+        engine = Inspector(c, args.root)
+        cases = [r for r in expected if r["product"] == c]
+        for _ in range(5):
+            engine.predict(ROOT / c / cases[0]["path"])
+        for r in cases:
+            result = engine.predict(ROOT / c / r["path"])
+            rows.append(dict(product=c, path=r["path"], **result))
+        print(
+            c,
+            sum(
+                int(x["reject"]) != int(y["reject"])
+                for x, y in zip(cases, rows[-len(cases) :])
+            ),
+            flush=True,
+        )
+    save(args.replay, rows)
+
+
+if __name__ == "__main__":
+    main()

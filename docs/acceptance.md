@@ -2,13 +2,13 @@
 
 [Station](https://latkonazar.github.io/edge-anomaly-detection/) · [Paper](../paper/quality.pdf) · [Raw CPU results](../benchmarks/edge/runs.csv) · [Training](../quality/README.md)
 
-Select a product by recipe. A frozen ResNet-18 encodes each frame, PatchCore compares patches with that product's normal references, and the four strongest weighted distances determine the decision. A separate CNN suggests a fault family after rejection. It cannot release a part or update the references.
+The following station description covers the browser and local 256 px demo. Use the separate [command line profile](../quality/dual.md) for the accuracy benchmark. Select a product by recipe. A frozen ResNet-18 encodes each frame, PatchCore compares patches with that product's normal references, and the four strongest weighted distances determine the decision. A separate CNN suggests a fault family after rejection. It cannot release a part or update the references.
 
 ## Evidence against the GlobalLogic brief
 
 | Requirement | Finding |
 |---|---|
-| Above 95% binary accuracy | Edge 256 scored **88.00%** on 1,725 images across 15 products. Precision 93.97%, recall 89.27%, F1 91.56%. 135 defects passed and 72 good parts failed. Only the separate DINOv2 560 reference reached 95.13%. It exceeds the size budget. |
+| Above 95% binary accuracy | Edge 256 scored **88.00%** on 1,725 images across 15 products. Precision 93.97%, recall 89.27%, F1 91.56%. 135 defects passed and 72 good parts failed. The [two-scale CUDA detector](../quality/dual.md) achieved **95.36%** with 14.284 MB per product, precision 96.67%, recall 96.98% and F1 96.83%. Its INT8 weights expand to FP16 for inference. The separate DINOv2 560 reference reached 95.13% and exceeds the size budget. |
 | Classify defects | [Four-family pilot](../benchmarks/edge/family_metrics.csv) scored 31.21% on 1,163 mapped defects. With 467 good items and the binary gate, 43.31% were correct. 95 defects were unmapped (55 combined, 30 generic defective, 10 poke_insulation). Collect independent real examples by fault type before relying on these labels. |
 | Under 15 MB and 4× smaller | Largest per-product graph 12.708 → 3.135 MB (4.05×). Excludes runtime, calibration, optional 102 KB family head and other products. Static INT8 convolutions, bank pruned from 1,024 to 704 vectors, stored INT8 and matched after dequantization. No convolution channels removed. ONNX Runtime graph optimization enabled. |
 | Over 2× faster within 2 percentage points | **Unmet together.** Ryzen 5 6600H, 4 threads, 256 px, FP32 9.89 ms → Edge 7.61 ms (1.30×), loss 0.52 pp. Single-thread FP32 was 37 ms. [192 px](../benchmarks/edge/small.csv) reached 4.22 ms and 84.70%, losing 3.83 pp against 256 FP32. |
@@ -68,3 +68,7 @@ docker run --rm -p 127.0.0.1:5050:5050 inspection-local
 3. Compare distances and decisions against native reference outputs. Rebuild calibration on verified normals from the target camera. Reserve separate real defects and normal parts for final testing.
 4. Sweep thread count and log sustained throughput, p95 trigger-to-output time, memory, temperature and dropped frames. For each skipped or missing trigger, hold that part for review. Check that latency plus actuator delay fits the distance to the sorter divided by belt speed.
 5. Validate in shadow mode with the diverter disabled. Version thresholds and banks together. Restore the previous validated version if false releases increase.
+
+## Local CUDA accuracy profile
+
+The [two-scale replay](../benchmarks/edge/replay.csv) on RTX 3050 Laptop used five warm-ups per category. CUDA p50/p95/max was 22.63/26.27/28.74 ms. From PNG file to decision the corresponding values were 62.01/72.17/101.63 ms. One of 1,725 files exceeded 100 ms. Camera, display and actuation remain unmeasured. Keep an Inspector instance loaded. A single cold first prediction in a fresh process took 369 ms excluding model construction. This profile is separate from the live browser and localhost demo selectors.

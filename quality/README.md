@@ -2,7 +2,9 @@
 
 [Report](../paper/quality.pdf) · [All results](../benchmarks/quality/overall.csv) · [Online inspection](https://latkonazar.github.io/edge-anomaly-detection/)
 
-The compact detectors operate at 256 px and share a ResNet-18 representation. DINOv2-S/14 at 448 and 560 px is a separate GPU-only retrieval reference. Its larger feature bank and transformer exceed the small-model budget. The earlier 96 px profile remains available for live video.
+[Two-scale PatchCore](dual.md) achieved 95.36% pooled binary accuracy with INT8 storage and CUDA FP16 execution. Follow its separate instructions for training and inference.
+
+The compact browser detectors operate at 256 px and share a ResNet-18 representation. DINOv2-S/14 at 448 and 560 px is a separate GPU-only retrieval reference. Its larger feature bank and transformer exceed the small-model budget. The earlier 96 px profile remains available for live video.
 
 ## Start with the published models
 
