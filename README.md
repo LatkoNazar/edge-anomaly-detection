@@ -1,88 +1,78 @@
-# Edge anomaly detection
+**English | [Українська](README.uk.md)**
 
-[**Open the inspection station**](https://latkonazar.github.io/edge-anomaly-detection/) · [Paper (PDF)](paper/quality.pdf) · [Conveyor video](docs/inspection-line.mp4) · [Українською](README.uk.md)
+# Visual defect detection · PatchCore Dual
 
-**[Production pilot](docs/acceptance.md#production-selection)** — PatchCore Dual uses one frozen bundle per known product. The same 1,725 images yielded **95.36% accuracy** on both devices. Median model latency was **99.27 ms on CPU** (max 178.65 ms) and **22.63 ms on GPU** (max 28.74 ms). On 75 matched frames, indexed CPU search was 5.80× faster than exhaustive FP32 and CUDA FP16 was 2.04× faster than CUDA FP32. [CPU replay](benchmarks/edge/indexed.csv) · [Local webcam setup](quality/dual.md#web-station). Browser-only inference is slower. Physical line validation remains open.
+Choose a product, then inspect a photo or a webcam stream. PatchCore Dual compares each part with examples of good parts, highlights suspicious regions and returns **Pass** or **Reject**. The same laptop can inspect 15 product categories by switching reference banks.
 
-**[DINOv2 + PatchCore](quality/vit.md)** reached **96.99%** pooled accuracy across 15 known products (1,673/1,725). The hybrid missed 17 defects and rejected 35 normal parts. DINOv2 alone reached 95.83%. The hybrid needs up to 75.15 MB per product. These exploratory CUDA results are separate from the browser demo. [All 17 profiles](benchmarks/vit/results.csv) · [Paired errors](benchmarks/vit/paired.csv)
+[Try the web demo](https://latkonazar.github.io/edge-anomaly-detection/) · [Research paper](docs/paper.md) · [PDF](paper/quality.pdf) · [Run locally](#run-locally)
 
-**[Two-scale PatchCore](quality/dual.md)** achieved **95.36%** binary accuracy (1,645/1,725) across 15 known categories. On GPU it missed 38 defects and rejected 42 normal items. The largest bundle is **14.284 MB** per product. Convolution weights and banks use INT8 storage with local CUDA FP16 execution. This exploratory result reflects repeated test-set analysis and needs independent validation. [PNG replay](benchmarks/edge/replay.csv).
+[![A conveyor routes bottles, metal nuts and hazelnuts to separate pass and reject lanes. Open the full video with playback controls.](docs/conveyor.webp)](https://latkonazar.github.io/edge-anomaly-detection/inspection-line.mp4)
 
-**PatchCore Edge 256** inspects a known product. Across 1,725 images from 15 categories, INT8 reached **88.00% accuracy**, **7.61 ms** median CPU inference on Ryzen 5 6600H and **3.14 MB** per product graph. With four threads it was 1.30× faster and 4.05× smaller than FP32.
+[Watch with controls](https://latkonazar.github.io/edge-anomaly-detection/inspection-line.mp4) · [Download MP4](https://raw.githubusercontent.com/LatkoNazar/edge-anomaly-detection/master/docs/inspection-line.mp4) · 30 seconds, silent
 
-[Requirements, 60-second demo and Docker](docs/acceptance.md) · [CPU benchmark](benchmarks/edge/runs.csv) · [Per-frame decisions](benchmarks/edge/decisions.csv)
+The animation replays [recorded decisions](video/prepare.py) from the original 96 px INT8 detector. Belt speed is illustrative. The live demo runs **PatchCore Dual** on each submitted frame.
 
-**Limits.** Severe damage can make known products look unfamiliar. Select the product by operator or line recipe and hold uncertain parts for review. A separate fault suggestion scored just 31.21% on 1,163 defects across four families. It needs labeled real examples and has no effect on sorting.
+On the MVTec AD test set, Dual classified **1,645 of 1,725 images correctly (95.36%)** with up to **14.284 MB per product**. Median inference took **99.27 ms on CPU** and **22.63 ms on GPU**. A larger DINOv2 hybrid reached 96.99% and needed up to 75.15 MB. [What the size limit costs](docs/paper.md#4-what-the-size-limit-costs)
 
-### Model comparison
+## Run locally
 
-The 560 px DINOv2 retrieval reference correctly classified 1,641 of 1,725 test images. In the browser, choose a product and click **Run all three** to compare the compact models and their heatmaps on one frame.
+For a first inspection, open the [station](https://latkonazar.github.io/edge-anomaly-detection/), select **bottle** and click **Start line**. Try **Open image** or **Start camera** with the part centered against a similar background. **Compare 256 px** runs three smaller detectors on the same frame.
 
-| Model | Image AUROC | Pooled accuracy | GPU median |
-|---|---:|---:|---:|
-| Student–Teacher 256 | 0.868 | 68.93% | 2.04 ms |
-| EfficientAD 256 | 0.871 | 72.17% | 2.69 ms |
-| PatchCore 256 | 0.960 | 88.52% | 1.89 ms |
-| DINOv2 448 | 0.988 | 94.26% | 17.66 ms |
-| DINOv2 560 | 0.990 | 95.13% | 31.09 ms |
-| PatchCore 256 + detail | 0.981 | 95.36% | 22.63 ms |
-| DINOv2 detail | 0.989 | 95.83% | — |
-| DINOv2 + PatchCore | 0.990 | **96.99%** | 72.39 ms |
-
-[Full benchmark](benchmarks/quality/overall.csv) · [GPU quick start and protocol](quality/README.md) · [Earlier report](paper/inspection.pdf)
-
-DINOv2 exceeds the 15 MB budget and runs separately on CUDA. It missed 39 defects, including 23 screws. Physical camera validation remains open. The conveyor and measurements below describe the original 96 px fast profile.
-
-[![Conveyor replay with bottle inspection, pass and reject lanes](docs/line.jpg)](docs/inspection-line.mp4)
-
-### Try it in a browser
-
-Select a category and choose **INT8** or **FP32**. Click a sample, run a 12-item sequence, open your own photo or enable a webcam. Center the part and match the sample lighting. Each frame stays on your device. The orange box marks high-scoring patches. The label is the dataset reference, independent of the model decision.
-
-The [30-second video](docs/inspection-line.mp4) replays actual native INT8 decisions for bottles, metal nuts and hazelnuts. Belt speed is illustrative. The live app runs fresh PatchCore inference in WebAssembly with a bank calibrated for that runtime.
-
-### Earlier 96 px results
-
-| Native model | Image AUROC | Pixel AUROC | F1 | CPU median |
-|---|---:|---:|---:|---:|
-| Student–Teacher FP32 | 0.827 | 0.864 | 0.655 | 29.19 ms |
-| EfficientAD variant FP32 | 0.786 | 0.848 | 0.594 | 30.63 ms |
-| PatchCore FP32 | **0.855** | **0.913** | 0.751 | 5.59 ms |
-| PatchCore INT8, original bank | 0.836 | 0.846 | 0.665 | **5.23 ms** |
-| PatchCore INT8, rebuilt bank | 0.834 | 0.901 | **0.756** | 5.26 ms |
-
-Metrics average categories equally. Latency pools 1,725 images per model on a Ryzen 5 6600H. [All precisions](benchmarks/overall.csv) · [Per-category errors](benchmarks/categories.csv) · [GPU timings](benchmarks/gpu.csv) · [Browser measurements](benchmarks/browser.json)
-
-**Limits.** Rebuilt INT8 reached 71.5% pooled binary accuracy. It missed 109 defective screws and one defective bottle. The 95% accuracy and 2× speedup targets remain unmet. The model requires a known product category and does not name the defect. A synthetic 30 FPS source verified the webcam path. Physical cameras, embedded boards and factory lighting remain untested.
-
-### Reproduce
-
-Follow the [Edge protocol](quality/README.md) for 256 px models or the [pilot protocol](PROJECT.md) for 96 px. For a quick local copy of the published demo, use Git and Python 3 without training.
+For a local copy with the models and samples included, use Git and Python 3. Open [localhost](http://127.0.0.1:5050/) after starting the server.
 
 ```bash
 git clone --depth 1 --branch gh-pages https://github.com/LatkoNazar/edge-anomaly-detection.git inspection-site
 python3 -m http.server 5050 --bind 127.0.0.1 --directory inspection-site
 ```
 
-Open [localhost:5050](http://127.0.0.1:5050). [Glossary](GLOSSARY.md) · [Migration map](docs/history.md) · [Original bottle pilot](paper/study.md)
+This runs inference inside the browser. For the measured laptop speeds, follow the [native CPU and CUDA setup](quality/dual.md#web-station) in the source checkout. With the trained product files in place, inspect a single image from the repository root.
 
-### Credits
+```bash
+.gpu/bin/python -m quality.inspect --category bottle --device cpu --inspect data/mvtec/bottle/test/good/000.png
+```
 
-Original project code uses the [MIT license](LICENSE). Resized samples, overlays and the conveyor replay use [MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) from MVTec Software GmbH via the [Voxel51 mirror](https://huggingface.co/datasets/Voxel51/mvtec-ad) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Respect the noncommercial dataset terms. Third-party weights, runtime libraries and earlier contributions retain their own terms.
+A score above the product threshold gives `reject = 1`. The normal percentile shows where the score falls among good calibration images. A high percentile alone cannot tell you the probability of a defect.
+
+## Evaluation and limitations
+
+We tested 15 known categories, with a separate bank and threshold for each. Defective parts are the positive class. The table pools all 1,725 test images. Timings cover warm model inference at batch size one on a Ryzen 5 6600H and an RTX 3050 Laptop.
+
+| Dual backend | Accuracy | Precision | Recall | F1 | Median | p95 |
+|---|---:|---:|---:|---:|---:|---:|
+| [CPU · indexed](benchmarks/edge/indexed.csv) | 95.36% | 96.82% | 96.82% | 96.82% | 99.27 ms | 143.53 ms |
+| [GPU · exhaustive](benchmarks/edge/replay.csv) | 95.36% | 96.67% | 96.98% | 96.83% | 22.63 ms | 26.27 ms |
+
+**The same accuracy hides different errors.** The CPU passed two good carpet samples that the GPU rejected. It also missed glue on a grid and a gray stroke on a tile. In total the CPU missed 40 defects and rejected 40 good parts. [Per-product results and failure cases](docs/paper.md#5-where-dual-fails)
+
+**Webcam throughput depends on the backend.** Local CUDA delivered 899 decisions in 30 seconds from a virtual 30 FPS feed. A simultaneous browser replay reduced that to 742. Browser-only inference delivered about 0.8 decisions/s in a short test. A physical camera and sorter still need validation. [Video timings](benchmarks/edge/dual_video.csv)
+
+## How Dual works
+
+A frozen ResNet-18 sees a 256 px overview and a higher-resolution detail view. Each patch votes by its distance to the closest normal example. We smooth the distances and combine the four strongest responses from each view. A product-specific limit turns the joint score into a decision.
+
+The CPU searches six of 512 groups, then checks the most suspicious neighborhoods against the entire bank. On 75 matched inputs this cut median time from 577.72 to 99.61 ms. Convolution weights and reference vectors use INT8 storage. CPU arithmetic is FP32 and GPU arithmetic is FP16. [Index and calibration](quality/dual.md) · [Paired controls](docs/acceptance.md#paired-execution-test)
+
+## Earlier approaches
+
+We compared Student–Teacher, EfficientAD and PatchCore under the same 256 px protocol. PatchCore led with 88.52% accuracy. Adding a detail view helped most on small defects. On screws, accuracy rose from 56.88% with the compact Edge model to 91.88% with Dual. [Model comparison](docs/paper.md#3-which-detector-to-start-with) · [DINOv2 experiments](quality/vit.md) · [Original bottle study](paper/study.md)
 
 <details>
-<summary>Exploratory mixed-product studies</summary>
+<summary>What if the next part belongs to an unknown category?</summary>
 
-[Gemini Decision 2 pilot](paper/decisions.md) · The reviewer flagged all 44 known defects routed to novelty review and falsely flagged 6 of 30 good comparisons. No bank was activated.
+A local defect can leave most patches recognizable. In [15 held-out category trials](paper/consensus.md), the median patch distance separated unfamiliar products from damaged known products with 0.9974 macro AUROC. The operating threshold still flagged 5.10% of known defects as unfamiliar.
 
-[Product change and return loop](paper/return-line.md) · A replay of 1,800 scenarios tests the buffer when a new product arrives damaged.
-
-[Severe damage audit](paper/online.md#severe-damage-versus-novelty) · An experimental second check recovered 22 of 44 known defects labeled unfamiliar, at the cost of 10 missed novelty alerts.
-
-[Incremental DINOv2 error audit](paper/online.md) · Learning groups one reference at a time yielded 15 banks. The full system corrected 184 prior errors and introduced 74 on the same 1,725 frames.
-
-[Automatic bank discovery](paper/stream.md) recovered 15 product groups from 2,900 shuffled normal images. Three-way inspection correctly handled 1,474 of 1,725 all-known test frames.
-
-[Open-set study on 15 held-out products](paper/consensus.md) · Median patch distance gave 0.9974 AUROC for unfamiliar products versus known defects. The proxy threshold flagged 5.10% of known defects as unfamiliar.
+[Automatic grouping](paper/stream.md) recovered 15 banks from 2,900 shuffled good images. [Incremental updates](paper/online.md), the [return loop](paper/return-line.md) and [visual review](paper/decisions.md) explore what happens when a new product arrives damaged. The live station keeps the selected bank fixed.
 
 </details>
+
+## Experiment setup
+
+We used seed 42, 2,900 normal training images to build the banks and 729 separate normals for calibration. We repeatedly examined the test set during development. Results are exploratory and need an independent production trial.
+
+[Dataset and baseline](PROJECT.md) · [Training](quality/README.md) · [Reproduce Dual](quality/dual.md#reproduce) · [Deployment and edge migration](docs/acceptance.md) · [Glossary](GLOSSARY.md)
+
+## Credits
+
+Nazar Latko developed the model experiments. Ivan Kharkivskyi contributed the original web application and GPU interface. [Project history and source snapshots](docs/history.md)
+
+The source code is [MIT licensed](LICENSE). Samples, overlays and the conveyor replay use [MVTec AD](https://www.mvtec.com/research-teaching/datasets/mvtec-ad) by MVTec Software GmbH via [Voxel51](https://huggingface.co/datasets/Voxel51/mvtec-ad) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Respect the noncommercial terms. Third-party weights and runtimes retain their own licenses.
