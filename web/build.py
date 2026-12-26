@@ -17,6 +17,8 @@ def build(out, modules):
     shutil.copy("docs/inspection-line.mp4", out / "inspection-line.mp4")
     for name in (
         "index.html",
+        "sitemap.xml",
+        "poster.jpg",
         "style.css",
         "dual.js",
         "dual-worker.js",
