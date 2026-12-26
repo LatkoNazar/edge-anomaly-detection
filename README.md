@@ -1,6 +1,6 @@
 **English | [Українська](README.uk.md)**
 
-# Visual defect detection · PatchCore Dual
+# Industrial anomaly detection on MVTec AD with PatchCore Dual
 
 Choose a product, then inspect a photo or a webcam stream. PatchCore Dual compares each part with examples of good parts, highlights suspicious regions and returns **Pass** or **Reject**. The same laptop can inspect 15 product categories by switching reference banks.
 
